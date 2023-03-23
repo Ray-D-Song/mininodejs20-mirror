@@ -1,0 +1,11 @@
+!revision
+branches: {
+  }
+fileChange:
+  /LICENSE:
+    newFile: !uuid '94a9ed024d3859793618152ea559a168bbcbb5e2'
+    oldFile: null
+gitCommitId: !uuid '9742da7a663ef2122fad7408e82bb32a52d85d0f'
+renames: {
+  }
+revisionId: 1
