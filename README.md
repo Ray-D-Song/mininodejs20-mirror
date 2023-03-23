@@ -1,8 +1,10 @@
-# mininode
+# Mininode
 
-mininode是一个使用quickjs替换v8后的精简nodejs。编译出的二进制文件相比原版，体积大幅减少，冷启动速度大幅提升。
+Mininode是一个使用quickjs替换v8后的精简nodejs。编译出的二进制文件相比原版，体积大幅减少，冷启动速度大幅提升。
 目前mininode的协议为GPL协议，如果有公司需要商业使用，可联系weolar@miniblink.net。
 个人使用就无所谓了。
+
+--
 
 # Node.js
 
