@@ -1,0 +1,34 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2022
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gtest", "gtest.vcxproj", "{766A8B69-7A47-6920-A4C2-85D0E4D2EA5B}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3C9ABA13-9181-AA7A-2749-4DD10EBFECAC} = {3C9ABA13-9181-AA7A-2749-4DD10EBFECAC}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gtest_main", "gtest_main.vcxproj", "{376F8D4A-013E-2AA4-3D79-AF903591D5CB}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gtest_prod", "gtest_prod.vcxproj", "{3C9ABA13-9181-AA7A-2749-4DD10EBFECAC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{376F8D4A-013E-2AA4-3D79-AF903591D5CB}.Debug|x64.ActiveCfg = Debug|x64
+		{376F8D4A-013E-2AA4-3D79-AF903591D5CB}.Debug|x64.Build.0 = Debug|x64
+		{376F8D4A-013E-2AA4-3D79-AF903591D5CB}.Release|x64.ActiveCfg = Release|x64
+		{376F8D4A-013E-2AA4-3D79-AF903591D5CB}.Release|x64.Build.0 = Release|x64
+		{3C9ABA13-9181-AA7A-2749-4DD10EBFECAC}.Debug|x64.ActiveCfg = Debug|x64
+		{3C9ABA13-9181-AA7A-2749-4DD10EBFECAC}.Debug|x64.Build.0 = Debug|x64
+		{3C9ABA13-9181-AA7A-2749-4DD10EBFECAC}.Release|x64.ActiveCfg = Release|x64
+		{3C9ABA13-9181-AA7A-2749-4DD10EBFECAC}.Release|x64.Build.0 = Release|x64
+		{766A8B69-7A47-6920-A4C2-85D0E4D2EA5B}.Debug|x64.ActiveCfg = Debug|x64
+		{766A8B69-7A47-6920-A4C2-85D0E4D2EA5B}.Debug|x64.Build.0 = Debug|x64
+		{766A8B69-7A47-6920-A4C2-85D0E4D2EA5B}.Release|x64.ActiveCfg = Release|x64
+		{766A8B69-7A47-6920-A4C2-85D0E4D2EA5B}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,10 @@
+prefix=G:/test/nodejs_test/nodejs/deps/llhttp/out/install/x64-Debug
+exec_prefix=G:/test/nodejs_test/nodejs/deps/llhttp/out/install/x64-Debug
+libdir=G:/test/nodejs_test/nodejs/deps/llhttp/out/install/x64-Debug/lib
+includedir=G:/test/nodejs_test/nodejs/deps/llhttp/out/install/x64-Debug/include
+
+Name: libllhttp
+Description: Node.js llhttp Library
+Version: 8.1.0
+Libs: -L${libdir} -lllhttp
+Cflags: -I${includedir}

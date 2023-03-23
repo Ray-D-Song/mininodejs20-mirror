@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{74A7ACA4-9758-F129-19C0-D2A53D6A8C3A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>brotli</RootNamespace>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+    <WindowsTargetPlatformVersion>10.0.20348.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Label="Locals">
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <ExecutablePath>$(ExecutablePath);$(MSBuildProjectDirectory)\.\bin\;$(MSBuildProjectDirectory)\.\bin\</ExecutablePath>
+    <OutDir>..\..\out\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetPath>$(OutDir)lib\$(ProjectName)$(TargetExt)</TargetPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>c\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>false</OmitFramePointers>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;DEBUG;_DEBUG;V8_ENABLE_CHECKS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>m.lib</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>c\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;DEBUG;_DEBUG;V8_ENABLE_CHECKS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>c\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>Full</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>m.lib</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>c\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="brotli.gyp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="c\common\constants.c">
+      <ObjectFileName>$(IntDir)\c\common\constants.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\common\context.c">
+      <ObjectFileName>$(IntDir)\c\common\context.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\common\dictionary.c">
+      <ObjectFileName>$(IntDir)\c\common\dictionary.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\common\platform.c">
+      <ObjectFileName>$(IntDir)\c\common\platform.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\common\transform.c">
+      <ObjectFileName>$(IntDir)\c\common\transform.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\dec\bit_reader.c">
+      <ObjectFileName>$(IntDir)\c\dec\bit_reader.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\dec\decode.c">
+      <ObjectFileName>$(IntDir)\c\dec\decode.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\dec\huffman.c">
+      <ObjectFileName>$(IntDir)\c\dec\huffman.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\dec\state.c">
+      <ObjectFileName>$(IntDir)\c\dec\state.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\backward_references.c">
+      <ObjectFileName>$(IntDir)\c\enc\backward_references.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\backward_references_hq.c">
+      <ObjectFileName>$(IntDir)\c\enc\backward_references_hq.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\bit_cost.c">
+      <ObjectFileName>$(IntDir)\c\enc\bit_cost.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\block_splitter.c">
+      <ObjectFileName>$(IntDir)\c\enc\block_splitter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\brotli_bit_stream.c">
+      <ObjectFileName>$(IntDir)\c\enc\brotli_bit_stream.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\cluster.c">
+      <ObjectFileName>$(IntDir)\c\enc\cluster.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\command.c">
+      <ObjectFileName>$(IntDir)\c\enc\command.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\compress_fragment.c">
+      <ObjectFileName>$(IntDir)\c\enc\compress_fragment.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\compress_fragment_two_pass.c">
+      <ObjectFileName>$(IntDir)\c\enc\compress_fragment_two_pass.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\dictionary_hash.c">
+      <ObjectFileName>$(IntDir)\c\enc\dictionary_hash.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\encode.c">
+      <ObjectFileName>$(IntDir)\c\enc\encode.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\encoder_dict.c">
+      <ObjectFileName>$(IntDir)\c\enc\encoder_dict.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\entropy_encode.c">
+      <ObjectFileName>$(IntDir)\c\enc\entropy_encode.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\fast_log.c">
+      <ObjectFileName>$(IntDir)\c\enc\fast_log.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\histogram.c">
+      <ObjectFileName>$(IntDir)\c\enc\histogram.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\literal_cost.c">
+      <ObjectFileName>$(IntDir)\c\enc\literal_cost.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\memory.c">
+      <ObjectFileName>$(IntDir)\c\enc\memory.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\metablock.c">
+      <ObjectFileName>$(IntDir)\c\enc\metablock.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\static_dict.c">
+      <ObjectFileName>$(IntDir)\c\enc\static_dict.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="c\enc\utf8_util.c">
+      <ObjectFileName>$(IntDir)\c\enc\utf8_util.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

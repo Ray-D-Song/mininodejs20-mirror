@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{6DB72AC4-A9E1-4137-84DB-3F3DF2BC0EA7}</ProjectGuid>
+    <RootNamespace>libuv</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <IntDir>$(ProjectDir)..\..\build\out\obj\debug\cares</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <IntDir>$(ProjectDir)..\..\build\out\obj\release\cares</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;_WIN32_WINNT=0x0600;_GNU_SOURCE;DEFLATE_SLIDE_HASH_SSE2;INFLATE_CHUNK_READ_64LE;INFLATE_CHUNK_SIMD_SSE2;ADLER32_SIMD_SSSE3;X86_WINDOWS;CRC32_SIMD_SSE42_PCLMUL;CARES_STATICLIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\deps\cares\include;$(ProjectDir)..\..\deps\cares\config\win32;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Lib>
+      <OutputFile>$(ProjectDir)..\out\debug\$(TargetName)$(TargetExt)</OutputFile>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;_WIN32_WINNT=0x0600;_GNU_SOURCE;DEFLATE_SLIDE_HASH_SSE2;INFLATE_CHUNK_READ_64LE;INFLATE_CHUNK_SIMD_SSE2;ADLER32_SIMD_SSSE3;X86_WINDOWS;CRC32_SIMD_SSE42_PCLMUL;CARES_STATICLIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\deps\cares\include;$(ProjectDir)..\..\deps\cares\config\win32;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>MaxSpeed</Optimization>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Lib>
+      <OutputFile>$(ProjectDir)..\out\release\$(TargetName)$(TargetExt)</OutputFile>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\deps\cares\include\ares.h" />
+    <ClInclude Include="..\..\deps\cares\include\ares_build.h" />
+    <ClInclude Include="..\..\deps\cares\include\ares_dns.h" />
+    <ClInclude Include="..\..\deps\cares\include\ares_nameser.h" />
+    <ClInclude Include="..\..\deps\cares\include\ares_rules.h" />
+    <ClInclude Include="..\..\deps\cares\include\ares_version.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_android.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_data.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_getenv.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_inet_net_pton.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_iphlpapi.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_ipv6.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_library_init.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_llist.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_nowarn.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_platform.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_private.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_setup.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_strcasecmp.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_strdup.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_strsplit.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_writev.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\bitncmp.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\config-dos.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\config-win32.h" />
+    <ClInclude Include="..\..\deps\cares\src\lib\setup_once.h" />
+    <ClInclude Include="..\..\deps\cares\src\tools\ares_getopt.h" />
+    <ClInclude Include="framework.h" />
+    <ClInclude Include="pch.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_android.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_cancel.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_create_query.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_data.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_destroy.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_expand_name.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_expand_string.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_fds.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_freeaddrinfo.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_free_hostent.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_free_string.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_getaddrinfo.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_getenv.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_gethostbyaddr.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_gethostbyname.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_getnameinfo.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_getsock.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_init.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_library_init.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_llist.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_mkquery.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_nowarn.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_options.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_aaaa_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_a_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_caa_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_mx_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_naptr_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_ns_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_ptr_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_soa_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_srv_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_txt_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_uri_reply.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_platform.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_process.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_query.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_search.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_send.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_strcasecmp.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_strdup.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_strerror.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_strsplit.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_timeout.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_version.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_writev.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__addrinfo2hostent.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__addrinfo_localhost.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__close_sockets.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__get_hostent.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__parse_into_addrinfo.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__readaddrinfo.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__read_line.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__sortaddrinfo.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__timeval.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\bitncmp.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\inet_net_pton.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\inet_ntop.c" />
+    <ClCompile Include="..\..\deps\cares\src\lib\windows_port.c" />
+    <ClCompile Include="..\..\deps\cares\src\tools\ares_getopt.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\deps\cares\src\lib\ares_config.h.cmake" />
+    <None Include="..\..\deps\cares\src\lib\ares_config.h.in" />
+    <None Include="..\..\deps\cares\src\lib\Makefile.am" />
+    <None Include="..\..\deps\cares\src\lib\Makefile.in" />
+    <None Include="..\..\deps\cares\src\lib\Makefile.inc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\..\deps\cares\src\lib\cares.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\deps\cares\src\lib\CMakeLists.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

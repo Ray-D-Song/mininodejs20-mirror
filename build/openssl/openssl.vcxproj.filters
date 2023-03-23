@@ -1,0 +1,3995 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="openssl">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="openssl\crypto">
+      <UniqueIdentifier>{ed4b35d6-4622-40f1-9060-517d6e763c82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\aes">
+      <UniqueIdentifier>{fbdfffbe-511c-49fa-8c51-5435e0705bc3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\aria">
+      <UniqueIdentifier>{cf469e77-35d3-4373-b223-14aee2f1c66d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\asn1">
+      <UniqueIdentifier>{53e92ce4-55d3-422e-b8c2-0e5ff24800a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\async">
+      <UniqueIdentifier>{5066d094-cb3a-4332-808b-6975d1d5d5ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\async\arch">
+      <UniqueIdentifier>{b8570f0a-3b3a-4a04-b2e4-8871076e039e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\bf">
+      <UniqueIdentifier>{4d6f3fa8-97bd-4828-99e8-99c77311b668}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\bio">
+      <UniqueIdentifier>{379ad590-32f3-43c1-827b-e7f9860acd2c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\bn">
+      <UniqueIdentifier>{62a9099f-993c-4aea-85ad-3520faf048c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\buffer">
+      <UniqueIdentifier>{3cd59bbd-7b97-485d-b5e6-31d2d2e05ec9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\camellia">
+      <UniqueIdentifier>{2d82ec40-280b-4cf3-91b8-5545a0a87a93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\cast">
+      <UniqueIdentifier>{0bfb8763-fcc8-45e0-b331-8d4990cd3fcb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\chacha">
+      <UniqueIdentifier>{e73c8b13-bafe-458c-b55e-820dbd59e573}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\cmac">
+      <UniqueIdentifier>{1478ada6-c725-455c-ae34-f2db5474ab43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\cmp">
+      <UniqueIdentifier>{b6994f06-8ac5-456c-93b2-affc16d9bde1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\cms">
+      <UniqueIdentifier>{42664c2f-b2a9-41b0-b748-a594364d2376}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\conf">
+      <UniqueIdentifier>{affdeb25-b7ea-403c-a2e1-aab9bb6cd905}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\crmf">
+      <UniqueIdentifier>{61f730ab-ca4d-4eee-ba72-d5e4dc44edc1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ct">
+      <UniqueIdentifier>{1942476c-51f5-4ba3-8d17-9e841e4fad5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\des">
+      <UniqueIdentifier>{c6aee2e9-1953-4421-9aa1-5ed92567180d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\dh">
+      <UniqueIdentifier>{e69a53d4-9540-46a0-a56d-8141f571ee0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\dsa">
+      <UniqueIdentifier>{27ea84fd-bfbe-41fc-968c-2d6da57a703c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\dso">
+      <UniqueIdentifier>{9c4b3860-0b67-4de1-aae5-0fa8c6945e06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ec">
+      <UniqueIdentifier>{6f153613-dd84-473a-91c6-ae6aca6cea3f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ec\curve448">
+      <UniqueIdentifier>{e7259b0a-325a-43ed-9a11-0250a055005a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ec\curve448\arch_32">
+      <UniqueIdentifier>{80ae683c-a865-4160-9884-0e896bb6dff7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ec\curve448\arch_64">
+      <UniqueIdentifier>{4d1b8ef3-b29b-42af-b8fb-29ba60d97070}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\encode_decode">
+      <UniqueIdentifier>{71283685-d259-47c4-bd1b-cb7f1d37cfe5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\engine">
+      <UniqueIdentifier>{88830d36-e401-48b3-8092-e6b662266e1b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\err">
+      <UniqueIdentifier>{8ce8d9ce-09b1-446a-bf85-be7fd93a0c37}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ess">
+      <UniqueIdentifier>{48fb5481-c799-4faa-b1cc-de09e98c8110}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\evp">
+      <UniqueIdentifier>{8c873dbe-c16c-4cd7-84d1-1603a1eae7ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ffc">
+      <UniqueIdentifier>{ae0ce9f0-4d7f-4e37-80b3-584e40211aae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\hmac">
+      <UniqueIdentifier>{4b8374c5-4528-46f4-b4fb-f8cdcd1db146}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\http">
+      <UniqueIdentifier>{e015d532-dc63-45b7-8932-e7c6da372b15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\idea">
+      <UniqueIdentifier>{eb767dab-0ed0-442c-8640-d0c367fcaa77}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\kdf">
+      <UniqueIdentifier>{6abb2af1-3033-47b3-9431-9300a881c2a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\lhash">
+      <UniqueIdentifier>{8f2864c5-c231-4ecc-ab38-ccfba4b0ce31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\md4">
+      <UniqueIdentifier>{bb8a4ee4-4d9c-4030-a7be-c0e2cf4760f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\md5">
+      <UniqueIdentifier>{77c55fbd-d7fc-4832-ad28-2c444eda8ea4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\mdc2">
+      <UniqueIdentifier>{e2c92bb5-b2b4-4808-a9a6-b38400eca85f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\modes">
+      <UniqueIdentifier>{49f2c28e-a8d2-4be6-8273-0b39a9b001d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\objects">
+      <UniqueIdentifier>{5a3d85d2-fd89-47d5-b647-ec7d024882f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ocsp">
+      <UniqueIdentifier>{5e0ffdd1-9280-4f20-8968-88dddc0cdac3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\pem">
+      <UniqueIdentifier>{33b4aaf1-aa83-4cf0-855d-c6288667da09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\pkcs7">
+      <UniqueIdentifier>{30f0fa8d-48c8-4363-b464-d36809a2e9ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\pkcs12">
+      <UniqueIdentifier>{47fb7d83-6043-4409-94b6-2daa09ce9bc8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\poly1305">
+      <UniqueIdentifier>{cf95cf93-4a91-46fd-82a8-d3ef12f07b67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\property">
+      <UniqueIdentifier>{f9b4b069-4a70-46de-8a47-9bf0450c763b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\rand">
+      <UniqueIdentifier>{c6a190e4-3bf7-4575-89c5-0441965f0703}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\rc2">
+      <UniqueIdentifier>{698d3dc7-a4b1-4ed5-9a10-b50b3cf8d0be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\rc4">
+      <UniqueIdentifier>{d3bfc798-4f12-4c10-9c8a-591b742d27f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ripemd">
+      <UniqueIdentifier>{0896ff9c-7010-488c-ab77-d2845aa46b9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\rsa">
+      <UniqueIdentifier>{a3a7e798-e565-4018-ae4d-e5f4462dc05d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\seed">
+      <UniqueIdentifier>{ba52c7ca-493d-4923-bcf5-ace93670900d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\sha">
+      <UniqueIdentifier>{3dec2989-f5b2-41d2-a381-8264038ec8ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\siphash">
+      <UniqueIdentifier>{212812d0-ef4b-403f-b657-6e3ead4df1e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\sm2">
+      <UniqueIdentifier>{c5da2380-b88a-40b8-982b-9a15e2bd23e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\sm3">
+      <UniqueIdentifier>{7e1fcfed-34d2-4db1-941a-293bfcaf75b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\sm4">
+      <UniqueIdentifier>{e6e806c0-84ed-4c03-ad08-992bc7c82070}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\srp">
+      <UniqueIdentifier>{185db4b6-1fde-48f9-a780-c384f5af7f20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\stack">
+      <UniqueIdentifier>{233174ca-b49d-491e-99a8-12cf57d7b272}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\store">
+      <UniqueIdentifier>{a7d8e8de-0429-4306-8db4-6019ac4b3b57}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ts">
+      <UniqueIdentifier>{5d3bbb6c-bcd2-4a1a-b4d6-546b515d2758}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\txt_db">
+      <UniqueIdentifier>{fad66ccd-e2b3-45be-bead-6ff27a8f9a2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\ui">
+      <UniqueIdentifier>{99fb8359-a47f-401e-b1c0-f90ecc593195}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\whrlpool">
+      <UniqueIdentifier>{85d2aeac-a5ec-4a86-9a20-dfa818a5b419}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\x509">
+      <UniqueIdentifier>{f22b5332-c95e-4a90-8719-6cb7fa158c0a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\crypto\r5">
+      <UniqueIdentifier>{b9c3941c-b497-4188-939f-7807987582d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\engines">
+      <UniqueIdentifier>{e3701fda-fff2-4a36-9fcf-ae0d8b5758aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers">
+      <UniqueIdentifier>{a516d0dd-fce6-4d23-814d-ae7d03a80d4f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\common">
+      <UniqueIdentifier>{9a359f3b-1caa-467f-a24a-03423ae38924}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\common\der">
+      <UniqueIdentifier>{bb5dcd51-397a-4780-b251-bd8b94810820}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\common\include">
+      <UniqueIdentifier>{2162660f-87ee-4653-82dd-ae06a394d5a8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\common\include\prov">
+      <UniqueIdentifier>{719adc16-a00d-45c5-bb7f-3816dffd6c87}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations">
+      <UniqueIdentifier>{6c5ed1bf-2fd7-4d84-896f-bc18cda01621}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\asymciphers">
+      <UniqueIdentifier>{a0bbc12a-290d-48fc-a742-bfcbec448f5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\ciphers">
+      <UniqueIdentifier>{53d49fd4-219b-439c-8cd7-1578eb137e4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\digests">
+      <UniqueIdentifier>{736275b2-08e5-43a1-81ff-2c941d9f1fd3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\encode_decode">
+      <UniqueIdentifier>{970f01ec-d626-4211-9c33-f7f573e4ee02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\exchange">
+      <UniqueIdentifier>{85624b0e-16b7-48b5-9ca5-faa71a8de837}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\include">
+      <UniqueIdentifier>{3f0d3b8c-6a89-4837-bcdd-832bcdb40ab3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\include\prov">
+      <UniqueIdentifier>{3812b694-9b1f-404c-9867-14bdfbb2f743}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\kdfs">
+      <UniqueIdentifier>{1675cbe8-bdb3-4132-9751-9ea781462866}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\kem">
+      <UniqueIdentifier>{94fbc442-e722-44aa-aa07-0550745db1eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\keymgmt">
+      <UniqueIdentifier>{0fce8faf-4b41-4b68-8c86-9d5e92238a7a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\macs">
+      <UniqueIdentifier>{34b4e902-1c48-42bd-b19c-17b0a5fb1b8e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\rands">
+      <UniqueIdentifier>{5e594938-a7d0-4a65-8e3d-ed430d8830f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\rands\seeding">
+      <UniqueIdentifier>{fa07b6af-21c8-4240-b500-88a88003ec35}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\signature">
+      <UniqueIdentifier>{39fd8875-d777-4a37-b720-d600c28c6714}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\providers\implementations\storemgmt">
+      <UniqueIdentifier>{0548d6a6-9d4a-42d5-b63e-04906cfed26f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\ssl">
+      <UniqueIdentifier>{09ff1aad-2785-4aab-8ab5-d625e23a4f7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\ssl\record">
+      <UniqueIdentifier>{dc80e219-25c9-4c27-be5c-8759467c1d16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\ssl\statem">
+      <UniqueIdentifier>{1b72bd60-433a-4cbc-bb9d-41c33d704c42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="openssl\config">
+      <UniqueIdentifier>{6860e8d4-bc30-4ab5-8c1a-ca9c9ac62c53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config">
+      <UniqueIdentifier>{414a1581-7f33-4fd0-84e9-77f290c54f5a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config\archs">
+      <UniqueIdentifier>{5368ecd9-dd45-4272-bc23-f83b94d43066}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config\archs\VC-WIN32">
+      <UniqueIdentifier>{d293213d-1138-4187-8d7f-785ebc29ded4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config\archs\VC-WIN32\no-asm">
+      <UniqueIdentifier>{5cbb4a23-1ac9-4d11-a380-bbc048ecd20d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config\archs\VC-WIN32\no-asm\providers">
+      <UniqueIdentifier>{6246a71d-3f36-4c15-9b08-f41a9bfcbfdb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config\archs\VC-WIN32\no-asm\providers\common">
+      <UniqueIdentifier>{fec559fe-3f3e-4c8b-beea-dde00ce9023c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config\archs\VC-WIN32\no-asm\providers\common\der">
+      <UniqueIdentifier>{9dc27379-24c2-466e-a75f-df2d3a8ab199}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config\archs\VC-WIN32\no-asm\providers\common\include">
+      <UniqueIdentifier>{e6b7afdb-9666-4b49-b184-d17e908a10cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="config\archs\VC-WIN32\no-asm\providers\common\include\prov">
+      <UniqueIdentifier>{a2949688-85d4-4b73-9bd3-ae3c08777b28}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\zutil.h">
+      <Filter>openssl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\aes\aes_local.h">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\asn1\tbl_standard.h">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\asn1\asn1_item_list.h">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\asn1\asn1_local.h">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\asn1\charmap.h">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\asn1\standard_methods.h">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\async\async_local.h">
+      <Filter>openssl\crypto\async</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\async\arch\async_win.h">
+      <Filter>openssl\crypto\async\arch</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\async\arch\async_null.h">
+      <Filter>openssl\crypto\async\arch</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\bf\bf_local.h">
+      <Filter>openssl\crypto\bf</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\bf\bf_pi.h">
+      <Filter>openssl\crypto\bf</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\bio\bio_local.h">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\bn\rsaz_exp.h">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\bn\bn_local.h">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\bn\bn_prime.h">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\camellia\cmll_local.h">
+      <Filter>openssl\crypto\camellia</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\cast\cast_s.h">
+      <Filter>openssl\crypto\cast</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\cast\cast_local.h">
+      <Filter>openssl\crypto\cast</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_local.h">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\cms\cms_local.h">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\conf\conf_local.h">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\conf\conf_def.h">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\crmf\crmf_local.h">
+      <Filter>openssl\crypto\crmf</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ct\ct_local.h">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\des\des_local.h">
+      <Filter>openssl\crypto\des</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\des\spr.h">
+      <Filter>openssl\crypto\des</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\dh\dh_local.h">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_local.h">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\dso\dso_local.h">
+      <Filter>openssl\crypto\dso</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\ec_local.h">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\ecx_backend.h">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\curve448_local.h">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\curve448utils.h">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\ed448.h">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\field.h">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\point_448.h">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\word.h">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\arch_32\arch_intrinsics.h">
+      <Filter>openssl\crypto\ec\curve448\arch_32</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\arch_32\f_impl.h">
+      <Filter>openssl\crypto\ec\curve448\arch_32</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\arch_64\arch_intrinsics.h">
+      <Filter>openssl\crypto\ec\curve448\arch_64</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ec\curve448\arch_64\f_impl.h">
+      <Filter>openssl\crypto\ec\curve448\arch_64</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\encode_decode\encoder_local.h">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\engine\eng_local.h">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\err\err_local.h">
+      <Filter>openssl\crypto\err</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\evp\evp_local.h">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\evp\legacy_meth.h">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\hmac\hmac_local.h">
+      <Filter>openssl\crypto\hmac</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\idea\idea_local.h">
+      <Filter>openssl\crypto\idea</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\lhash\lhash_local.h">
+      <Filter>openssl\crypto\lhash</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\md4\md4_local.h">
+      <Filter>openssl\crypto\md4</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\md5\md5_local.h">
+      <Filter>openssl\crypto\md5</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\objects\obj_local.h">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\objects\obj_xref.h">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\objects\obj_compat.h">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\objects\obj_dat.h">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_local.h">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\pem\pem_local.h">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\pkcs7\pk7_local.h">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_local.h">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\property\property_local.h">
+      <Filter>openssl\crypto\property</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\rand\rand_local.h">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\rc2\rc2_local.h">
+      <Filter>openssl\crypto\rc2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\rc4\rc4_local.h">
+      <Filter>openssl\crypto\rc4</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\rc5\rc5_local.h">
+      <Filter>openssl\crypto\r5</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ripemd\rmd_local.h">
+      <Filter>openssl\crypto\ripemd</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ripemd\rmdconst.h">
+      <Filter>openssl\crypto\ripemd</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_local.h">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\seed\seed_local.h">
+      <Filter>openssl\crypto\seed</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\sha\sha_local.h">
+      <Filter>openssl\crypto\sha</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\sm3\sm3_local.h">
+      <Filter>openssl\crypto\sm3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\store\store_local.h">
+      <Filter>openssl\crypto\store</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ts\ts_local.h">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\ui\ui_local.h">
+      <Filter>openssl\crypto\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\whrlpool\wp_local.h">
+      <Filter>openssl\crypto\whrlpool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\x509\ext_dat.h">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\x509\pcy_local.h">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\x509\standard_exts.h">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\x509\v3_admis.h">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\x509\x509_local.h">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\common\include\prov\__DECC_INCLUDE_PROLOGUE.H">
+      <Filter>openssl\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\common\include\prov\bio.h">
+      <Filter>openssl\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\common\include\prov\proverr.h">
+      <Filter>openssl\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\common\include\prov\provider_ctx.h">
+      <Filter>openssl\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\common\include\prov\provider_util.h">
+      <Filter>openssl\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\common\include\prov\providercommon.h">
+      <Filter>openssl\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\common\include\prov\securitycheck.h">
+      <Filter>openssl\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\common\include\prov\__DECC_INCLUDE_EPILOGUE.H">
+      <Filter>openssl\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_cbc_hmac_sha.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ccm.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_gcm.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ocb.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_siv.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_xts.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria_ccm.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria_gcm.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_blowfish.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_camellia.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_cast.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_chacha20.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_chacha20_poly1305.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_cts.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_des.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_idea.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc2.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc4.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc4_hmac_md5.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc5.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_seed.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_sm4.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes_default.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\ciphercommon_local.h">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\digests\blake2_impl.h">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\endecoder_local.h">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\__DECC_INCLUDE_EPILOGUE.H">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\__DECC_INCLUDE_PROLOGUE.H">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\blake2.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\ciphercommon.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\ciphercommon_aead.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\ciphercommon_ccm.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\ciphercommon_gcm.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\digestcommon.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\implementations.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\kdfexchange.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\macsignature.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\md5_sha1.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\names.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\include\prov\seeding.h">
+      <Filter>openssl\providers\implementations\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\pbkdf2.h">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\rands\drbg_local.h">
+      <Filter>openssl\providers\implementations\rands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\providers\implementations\storemgmt\file_store_local.h">
+      <Filter>openssl\providers\implementations\storemgmt</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\ssl\record\record.h">
+      <Filter>openssl\ssl\record</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\ssl\record\record_local.h">
+      <Filter>openssl\ssl\record</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\ssl\statem\statem.h">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\ssl\statem\statem_local.h">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\ssl\sslerr.h">
+      <Filter>openssl\ssl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\ssl\ssl_cert_table.h">
+      <Filter>openssl\ssl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\ssl\ssl_local.h">
+      <Filter>openssl\ssl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\vms_rms.h">
+      <Filter>openssl\crypto</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\mips_arch.h">
+      <Filter>openssl\crypto</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\openssl\crypto\provider_local.h">
+      <Filter>openssl\crypto</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509v3_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\asn1.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\asn1_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\asn1_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\asn1t.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\asn1t_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\asn1t_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\bio.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\bio_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\bio_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\bn_conf.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\bn_conf_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\bn_conf_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\cmp.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\cmp_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\cmp_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\cms.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\cms_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\cms_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\conf.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\conf_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\conf_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\configuration.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\configuration_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\configuration_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\crmf.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\crmf_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\crmf_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\crypto.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\crypto_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\crypto_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ct.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ct_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ct_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\dso_conf.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\dso_conf_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\dso_conf_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\err.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\err_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\err_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ess.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ess_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ess_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\fipskey.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\fipskey_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\fipskey_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\lhash.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\lhash_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\lhash_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ocsp.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ocsp_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ocsp_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\opensslconf_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\opensslv.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\opensslv_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\opensslv_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\pkcs7.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\pkcs7_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\pkcs7_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\pkcs12.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\pkcs12_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\pkcs12_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\safestack.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\safestack_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\safestack_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\srp.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\srp_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\srp_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ssl.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ssl_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ssl_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ui.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ui_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\ui_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\undefwincrypt.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509_vfy.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509_vfy_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509_vfy_no-asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509v3.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\x509v3_asm.h">
+      <Filter>config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\include\prov\der_dsa.h">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\include\prov\der_ec.h">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\include\prov\der_ecx.h">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\include\prov\der_rsa.h">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\include\prov\der_sm2.h">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\include\prov\der_wrap.h">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\include\prov</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\include\prov\der_digests.h">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\include\prov</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aes\aes_cfb.c">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aes\aes_core.c">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aes\aes_ecb.c">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aes\aes_ige.c">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aes\aes_misc.c">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aes\aes_ofb.c">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aes\aes_wrap.c">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aes\aes_cbc.c">
+      <Filter>openssl\crypto\aes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\aria\aria.c">
+      <Filter>openssl\crypto\aria</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\tasn_scn.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\tasn_typ.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\tasn_utl.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_algor.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_bignum.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_info.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_int64.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_long.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_pkey.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_sig.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_spki.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\x_val.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_bitstr.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_d2i_fp.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_digest.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_dup.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_gentm.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_i2d_fp.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_int.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_mbstr.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_object.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_octet.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_print.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_sign.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_strex.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_strnid.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_time.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_type.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_utctm.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_utf8.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\a_verify.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\ameth_lib.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn_mime.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn_moid.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn_mstbl.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn_pack.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn1_err.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn1_gen.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn1_item_list.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn1_lib.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\asn1_parse.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\bio_asn1.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\bio_ndef.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\d2i_param.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\d2i_pr.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\d2i_pu.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\evp_asn1.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\f_int.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\f_string.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\i2d_evp.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\n_pkey.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\nsseq.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\p5_pbe.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\p5_pbev2.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\p5_scrypt.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\p8_pkey.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\t_bitst.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\t_pkey.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\t_spki.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\tasn_dec.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\tasn_enc.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\tasn_fre.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\tasn_new.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1\tasn_prn.c">
+      <Filter>openssl\crypto\asn1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\async\async_err.c">
+      <Filter>openssl\crypto\async</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\async\async_wait.c">
+      <Filter>openssl\crypto\async</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\async\async.c">
+      <Filter>openssl\crypto\async</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\async\arch\async_win.c">
+      <Filter>openssl\crypto\async\arch</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\async\arch\async_null.c">
+      <Filter>openssl\crypto\async\arch</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bf\bf_ecb.c">
+      <Filter>openssl\crypto\bf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bf\bf_enc.c">
+      <Filter>openssl\crypto\bf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bf\bf_ofb64.c">
+      <Filter>openssl\crypto\bf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bf\bf_skey.c">
+      <Filter>openssl\crypto\bf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bf\bf_cfb64.c">
+      <Filter>openssl\crypto\bf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_sock.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\ossl_core_bio.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bf_buff.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bf_lbuf.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bf_nbio.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bf_null.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bf_prefix.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bf_readbuff.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_addr.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_cb.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_dump.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_err.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_lib.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_meth.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_print.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_sock.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bio_sock2.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_acpt.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_bio.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_conn.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_core.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_dgram.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_fd.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_file.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_log.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_mem.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bio\bss_null.c">
+      <Filter>openssl\crypto\bio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_sqr.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_sqrt.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_srp.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_word.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_x931p.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\rsaz_exp.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\rsaz_exp_x2.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_add.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_asm.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_blind.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_const.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_conv.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_ctx.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_depr.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_dh.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_div.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_err.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_exp.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_exp2.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_gcd.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_gf2m.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_intern.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_kron.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_lib.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_mod.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_mont.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_mpi.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_mul.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_nist.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_prime.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_print.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_rand.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_recp.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_rsa_fips186_4.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bn\bn_shift.c">
+      <Filter>openssl\crypto\bn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\buffer\buffer.c">
+      <Filter>openssl\crypto\buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\buffer\buf_err.c">
+      <Filter>openssl\crypto\buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\camellia\cmll_misc.c">
+      <Filter>openssl\crypto\camellia</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\camellia\cmll_ofb.c">
+      <Filter>openssl\crypto\camellia</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\camellia\camellia.c">
+      <Filter>openssl\crypto\camellia</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\camellia\cmll_cbc.c">
+      <Filter>openssl\crypto\camellia</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\camellia\cmll_cfb.c">
+      <Filter>openssl\crypto\camellia</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\camellia\cmll_ctr.c">
+      <Filter>openssl\crypto\camellia</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\camellia\cmll_ecb.c">
+      <Filter>openssl\crypto\camellia</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cast\c_cfb64.c">
+      <Filter>openssl\crypto\cast</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cast\c_ecb.c">
+      <Filter>openssl\crypto\cast</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cast\c_enc.c">
+      <Filter>openssl\crypto\cast</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cast\c_ofb64.c">
+      <Filter>openssl\crypto\cast</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cast\c_skey.c">
+      <Filter>openssl\crypto\cast</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\chacha\chacha_enc.c">
+      <Filter>openssl\crypto\chacha</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmac\cmac.c">
+      <Filter>openssl\crypto\cmac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_protect.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_server.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_status.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_util.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_vfy.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_asn.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_client.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_ctx.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_err.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_hdr.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_http.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cmp\cmp_msg.c">
+      <Filter>openssl\crypto\cmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_ec.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_enc.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_env.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_err.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_ess.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_io.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_kari.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_lib.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_pwri.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_rsa.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_sd.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_smime.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_asn1.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_att.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_cd.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_dd.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cms\cms_dh.c">
+      <Filter>openssl\crypto\cms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\conf\conf_err.c">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\conf\conf_lib.c">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\conf\conf_mall.c">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\conf\conf_mod.c">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\conf\conf_sap.c">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\conf\conf_ssl.c">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\conf\conf_api.c">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\conf\conf_def.c">
+      <Filter>openssl\crypto\conf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\crmf\crmf_pbm.c">
+      <Filter>openssl\crypto\crmf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\crmf\crmf_asn.c">
+      <Filter>openssl\crypto\crmf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\crmf\crmf_err.c">
+      <Filter>openssl\crypto\crmf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\crmf\crmf_lib.c">
+      <Filter>openssl\crypto\crmf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_log.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_oct.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_policy.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_prn.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_sct.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_sct_ctx.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_vfy.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_x509v3.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_b64.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ct\ct_err.c">
+      <Filter>openssl\crypto\ct</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\cfb_enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\cfb64ede.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\cfb64enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\des_enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\ecb_enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\ecb3_enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\fcrypt.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\fcrypt_b.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\ofb_enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\ofb64ede.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\ofb64enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\pcbc_enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\qud_cksm.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\rand_key.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\set_key.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\str2key.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\xcbc_enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\cbc_cksm.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\des\cbc_enc.c">
+      <Filter>openssl\crypto\des</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_gen.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_group_params.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_kdf.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_key.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_lib.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_meth.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_pmeth.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_prn.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_rfc5114.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_ameth.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_asn1.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_backend.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_check.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_depr.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dh\dh_err.c">
+      <Filter>openssl\crypto\dh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_backend.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_check.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_depr.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_err.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_gen.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_key.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_lib.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_meth.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_ossl.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_pmeth.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_prn.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_sign.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_vrf.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_ameth.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dsa\dsa_asn1.c">
+      <Filter>openssl\crypto\dsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dso\dso_err.c">
+      <Filter>openssl\crypto\dso</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dso\dso_lib.c">
+      <Filter>openssl\crypto\dso</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dso\dso_openssl.c">
+      <Filter>openssl\crypto\dso</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dso\dso_vms.c">
+      <Filter>openssl\crypto\dso</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dso\dso_win32.c">
+      <Filter>openssl\crypto\dso</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dso\dso_dl.c">
+      <Filter>openssl\crypto\dso</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dso\dso_dlfcn.c">
+      <Filter>openssl\crypto\dso</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_check.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_curve.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_cvt.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_deprecated.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_err.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_key.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_kmeth.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_lib.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_mult.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_oct.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_pmeth.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_print.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec2_oct.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec2_smpl.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecdh_kdf.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecdh_ossl.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecdsa_ossl.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecdsa_sign.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecdsa_vrf.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\eck_prn.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecp_mont.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecp_nist.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecp_oct.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecp_smpl.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecx_backend.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecx_key.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecx_meth.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ecx_s390x.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\curve25519.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_ameth.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_asn1.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\ec_backend.c">
+      <Filter>openssl\crypto\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\curve448\curve448_tables.c">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\curve448\eddsa.c">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\curve448\f_generic.c">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\curve448\scalar.c">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\curve448\curve448.c">
+      <Filter>openssl\crypto\ec\curve448</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\curve448\arch_32\f_impl32.c">
+      <Filter>openssl\crypto\ec\curve448\arch_32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ec\curve448\arch_64\f_impl64.c">
+      <Filter>openssl\crypto\ec\curve448\arch_64</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\encode_decode\decoder_meth.c">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\encode_decode\decoder_pkey.c">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\encode_decode\encoder_err.c">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\encode_decode\encoder_lib.c">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\encode_decode\encoder_meth.c">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\encode_decode\encoder_pkey.c">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\encode_decode\decoder_err.c">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\encode_decode\decoder_lib.c">
+      <Filter>openssl\crypto\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_dyn.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_err.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_fat.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_init.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_lib.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_list.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_openssl.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_pkey.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_rdrand.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_table.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_asnmth.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_cipher.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_dh.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_digest.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_dsa.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_eckey.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_pkmeth.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_rand.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\tb_rsa.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_all.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_cnf.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\engine\eng_ctrl.c">
+      <Filter>openssl\crypto\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\err\err_prn.c">
+      <Filter>openssl\crypto\err</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\err\err.c">
+      <Filter>openssl\crypto\err</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\err\err_all.c">
+      <Filter>openssl\crypto\err</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\err\err_all_legacy.c">
+      <Filter>openssl\crypto\err</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\err\err_blocks.c">
+      <Filter>openssl\crypto\err</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ess\ess_asn1.c">
+      <Filter>openssl\crypto\ess</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ess\ess_err.c">
+      <Filter>openssl\crypto\ess</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ess\ess_lib.c">
+      <Filter>openssl\crypto\ess</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_chacha20_poly1305.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_des.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_des3.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_idea.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_null.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_old.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_rc2.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_rc4.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_rc4_hmac_md5.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_rc5.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_seed.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_sm4.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_xcbc_d.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\ec_ctrl.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\ec_support.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\encode.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_cnf.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_enc.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_err.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_fetch.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_key.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_lib.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_pbe.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_pkey.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_rand.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\evp_utils.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\exchange.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\kdf_lib.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\kdf_meth.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\kem.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\keymgmt_lib.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\keymgmt_meth.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\legacy_blake2.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\legacy_md4.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\legacy_md5.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\legacy_md5_sha1.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\legacy_mdc2.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\legacy_ripemd.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\legacy_sha.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\legacy_wp.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\m_null.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\m_sigver.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\mac_lib.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\mac_meth.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\names.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p_dec.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p_enc.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p_legacy.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p_lib.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p_open.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p_seal.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p_sign.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p_verify.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p5_crpt.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\p5_crpt2.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\pbe_scrypt.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\pmeth_check.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\pmeth_gn.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\pmeth_lib.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\signature.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\asymcipher.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\bio_b64.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\bio_enc.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\bio_md.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\bio_ok.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\c_allc.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\c_alld.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\cmeth_lib.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\ctrl_params_translate.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\dh_ctrl.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\dh_support.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\digest.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\dsa_ctrl.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_aes.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_aes_cbc_hmac_sha1.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_aes_cbc_hmac_sha256.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_aria.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_bf.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_camellia.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\evp\e_cast.c">
+      <Filter>openssl\crypto\evp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ffc\ffc_dh.c">
+      <Filter>openssl\crypto\ffc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ffc\ffc_key_generate.c">
+      <Filter>openssl\crypto\ffc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ffc\ffc_key_validate.c">
+      <Filter>openssl\crypto\ffc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ffc\ffc_params.c">
+      <Filter>openssl\crypto\ffc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ffc\ffc_params_generate.c">
+      <Filter>openssl\crypto\ffc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ffc\ffc_params_validate.c">
+      <Filter>openssl\crypto\ffc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ffc\ffc_backend.c">
+      <Filter>openssl\crypto\ffc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\hmac\hmac.c">
+      <Filter>openssl\crypto\hmac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\http\http_lib.c">
+      <Filter>openssl\crypto\http</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\http\http_client.c">
+      <Filter>openssl\crypto\http</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\http\http_err.c">
+      <Filter>openssl\crypto\http</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\idea\i_cbc.c">
+      <Filter>openssl\crypto\idea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\idea\i_cfb64.c">
+      <Filter>openssl\crypto\idea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\idea\i_ecb.c">
+      <Filter>openssl\crypto\idea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\idea\i_ofb64.c">
+      <Filter>openssl\crypto\idea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\idea\i_skey.c">
+      <Filter>openssl\crypto\idea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\kdf\kdf_err.c">
+      <Filter>openssl\crypto\kdf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\lhash\lh_stats.c">
+      <Filter>openssl\crypto\lhash</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\lhash\lhash.c">
+      <Filter>openssl\crypto\lhash</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\md4\md4_one.c">
+      <Filter>openssl\crypto\md4</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\md4\md4_dgst.c">
+      <Filter>openssl\crypto\md4</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\md5\md5_one.c">
+      <Filter>openssl\crypto\md5</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\md5\md5_sha1.c">
+      <Filter>openssl\crypto\md5</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\md5\md5_dgst.c">
+      <Filter>openssl\crypto\md5</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\mdc2\mdc2dgst.c">
+      <Filter>openssl\crypto\mdc2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\mdc2\mdc2_one.c">
+      <Filter>openssl\crypto\mdc2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\cfb128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\ctr128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\cts128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\gcm128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\ocb128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\ofb128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\siv128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\wrap128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\xts128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\cbc128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\modes\ccm128.c">
+      <Filter>openssl\crypto\modes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\objects\obj_err.c">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\objects\obj_lib.c">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\objects\obj_xref.c">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\objects\o_names.c">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\objects\obj_dat.c">
+      <Filter>openssl\crypto\objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_srv.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_vfy.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\v3_ocsp.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_asn.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_cl.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_err.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_ext.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_http.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_lib.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ocsp\ocsp_prn.c">
+      <Filter>openssl\crypto\ocsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_all.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_err.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_info.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_lib.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_oth.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_pk8.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_pkey.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_sign.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_x509.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pem_xaux.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pem\pvkfmt.c">
+      <Filter>openssl\crypto\pem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs7\pkcs7err.c">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs7\bio_pk7.c">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs7\pk7_asn1.c">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs7\pk7_attr.c">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs7\pk7_doit.c">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs7\pk7_lib.c">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs7\pk7_mime.c">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs7\pk7_smime.c">
+      <Filter>openssl\crypto\pkcs7</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_mutl.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_npas.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_p8d.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_p8e.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_sbag.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_utl.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\pk12err.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_add.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_asn.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_attr.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_crpt.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_crt.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_decr.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_init.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_key.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\pkcs12\p12_kiss.c">
+      <Filter>openssl\crypto\pkcs12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\poly1305\poly1305.c">
+      <Filter>openssl\crypto\poly1305</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\property\property_string.c">
+      <Filter>openssl\crypto\property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\property\defn_cache.c">
+      <Filter>openssl\crypto\property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\property\property.c">
+      <Filter>openssl\crypto\property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\property\property_err.c">
+      <Filter>openssl\crypto\property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\property\property_parse.c">
+      <Filter>openssl\crypto\property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\property\property_query.c">
+      <Filter>openssl\crypto\property</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rand\rand_deprecated.c">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rand\rand_egd.c">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rand\rand_err.c">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rand\rand_lib.c">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rand\rand_meth.c">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rand\rand_pool.c">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rand\randfile.c">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rand\prov_seed.c">
+      <Filter>openssl\crypto\rand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rc2\rc2_cbc.c">
+      <Filter>openssl\crypto\rc2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rc2\rc2_ecb.c">
+      <Filter>openssl\crypto\rc2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rc2\rc2_skey.c">
+      <Filter>openssl\crypto\rc2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rc2\rc2cfb64.c">
+      <Filter>openssl\crypto\rc2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rc2\rc2ofb64.c">
+      <Filter>openssl\crypto\rc2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rc4\rc4_skey.c">
+      <Filter>openssl\crypto\rc4</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rc4\rc4_enc.c">
+      <Filter>openssl\crypto\rc4</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ripemd\rmd_dgst.c">
+      <Filter>openssl\crypto\ripemd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ripemd\rmd_one.c">
+      <Filter>openssl\crypto\ripemd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_ameth.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_asn1.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_backend.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_chk.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_crpt.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_depr.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_err.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_gen.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_lib.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_meth.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_mp.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_mp_names.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_none.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_oaep.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_ossl.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_pk1.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_pmeth.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_prn.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_pss.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_saos.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_schemes.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_sign.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_sp800_56b_check.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_sp800_56b_gen.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_x931.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\rsa\rsa_x931g.c">
+      <Filter>openssl\crypto\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\seed\seed.c">
+      <Filter>openssl\crypto\seed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\seed\seed_cbc.c">
+      <Filter>openssl\crypto\seed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\seed\seed_cfb.c">
+      <Filter>openssl\crypto\seed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\seed\seed_ecb.c">
+      <Filter>openssl\crypto\seed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\seed\seed_ofb.c">
+      <Filter>openssl\crypto\seed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sha\keccak1600.c">
+      <Filter>openssl\crypto\sha</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sha\sha_ppc.c">
+      <Filter>openssl\crypto\sha</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sha\sha1_one.c">
+      <Filter>openssl\crypto\sha</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sha\sha1dgst.c">
+      <Filter>openssl\crypto\sha</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sha\sha3.c">
+      <Filter>openssl\crypto\sha</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sha\sha256.c">
+      <Filter>openssl\crypto\sha</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sha\sha512.c">
+      <Filter>openssl\crypto\sha</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\siphash\siphash.c">
+      <Filter>openssl\crypto\siphash</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sm2\sm2_crypt.c">
+      <Filter>openssl\crypto\sm2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sm2\sm2_err.c">
+      <Filter>openssl\crypto\sm2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sm2\sm2_key.c">
+      <Filter>openssl\crypto\sm2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sm2\sm2_sign.c">
+      <Filter>openssl\crypto\sm2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sm3\legacy_sm3.c">
+      <Filter>openssl\crypto\sm3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sm3\sm3.c">
+      <Filter>openssl\crypto\sm3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sm4\sm4.c">
+      <Filter>openssl\crypto\sm4</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\srp\srp_lib.c">
+      <Filter>openssl\crypto\srp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\srp\srp_vfy.c">
+      <Filter>openssl\crypto\srp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\stack\stack.c">
+      <Filter>openssl\crypto\stack</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\store\store_err.c">
+      <Filter>openssl\crypto\store</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\store\store_init.c">
+      <Filter>openssl\crypto\store</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\store\store_lib.c">
+      <Filter>openssl\crypto\store</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\store\store_meth.c">
+      <Filter>openssl\crypto\store</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\store\store_register.c">
+      <Filter>openssl\crypto\store</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\store\store_result.c">
+      <Filter>openssl\crypto\store</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\store\store_strings.c">
+      <Filter>openssl\crypto\store</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_asn1.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_conf.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_err.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_lib.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_req_print.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_req_utils.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_rsp_print.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_rsp_sign.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_rsp_utils.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_rsp_verify.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ts\ts_verify_ctx.c">
+      <Filter>openssl\crypto\ts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\txt_db\txt_db.c">
+      <Filter>openssl\crypto\txt_db</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ui\ui_err.c">
+      <Filter>openssl\crypto\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ui\ui_lib.c">
+      <Filter>openssl\crypto\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ui\ui_null.c">
+      <Filter>openssl\crypto\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ui\ui_openssl.c">
+      <Filter>openssl\crypto\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ui\ui_util.c">
+      <Filter>openssl\crypto\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\whrlpool\wp_block.c">
+      <Filter>openssl\crypto\whrlpool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\whrlpool\wp_dgst.c">
+      <Filter>openssl\crypto\whrlpool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\by_dir.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\by_file.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\by_store.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\pcy_cache.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\pcy_data.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\pcy_lib.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\pcy_map.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\pcy_node.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\pcy_tree.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\t_crl.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\t_req.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\t_x509.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_addr.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_admis.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_akeya.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_akid.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_asid.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_bcons.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_bitst.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_conf.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_cpols.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_crld.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_enum.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_extku.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_genn.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_ia5.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_info.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_int.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_ist.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_lib.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_ncons.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_pci.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_pcia.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_pcons.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_pku.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_pmaps.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_prn.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_purp.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_san.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_skid.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_sxnet.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_tlsf.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_utf8.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3_utl.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\v3err.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_all.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_attrib.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_crl.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_exten.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_name.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_pubkey.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_req.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_x509.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x_x509a.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_att.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_cmp.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_d2.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_def.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_err.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_ext.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_lu.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_meth.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_obj.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_r2x.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_req.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_set.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_trust.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_txt.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_v3.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_vfy.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509_vpm.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509cset.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509name.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509rset.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509spki.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\x509\x509type.c">
+      <Filter>openssl\crypto\x509</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\engines\e_capi.c">
+      <Filter>openssl\engines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\engines\e_padlock.c">
+      <Filter>openssl\engines</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_dsa_key.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_dsa_sig.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_ec_key.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_ec_sig.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_ecx_key.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_rsa_key.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_rsa_sig.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_sm2_key.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\der\der_sm2_sig.c">
+      <Filter>openssl\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\capabilities.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\digest_to_nid.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\provider_ctx.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\provider_err.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\provider_seeding.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\provider_util.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\securitycheck.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\bio_prov.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\baseprov.c">
+      <Filter>openssl\providers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\defltprov.c">
+      <Filter>openssl\providers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\legacyprov.c">
+      <Filter>openssl\providers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\nullprov.c">
+      <Filter>openssl\providers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\prov_running.c">
+      <Filter>openssl\providers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\asymciphers\rsa_enc.c">
+      <Filter>openssl\providers\implementations\asymciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\asymciphers\sm2_enc.c">
+      <Filter>openssl\providers\implementations\asymciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_cbc_hmac_sha.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_cbc_hmac_sha1_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_cbc_hmac_sha256_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ccm.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ccm_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_gcm.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_gcm_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ocb.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ocb_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_siv.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_siv_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_wrp.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_xts.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_xts_fips.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_xts_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria_ccm.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria_ccm_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria_gcm.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria_gcm_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aria_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_blowfish.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_blowfish_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_camellia.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_camellia_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_cast5.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_cast5_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_chacha20.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_chacha20_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_chacha20_poly1305.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_chacha20_poly1305_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_cts.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_des.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_des_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_desx.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_desx_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_idea.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_idea_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_null.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc2.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc2_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc4.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc4_hmac_md5.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc4_hmac_md5_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_rc4_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_seed.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_seed_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_sm4.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_sm4_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes_common.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes_default.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes_default_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes_wrap.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_tdes_wrap_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\ciphercommon.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\ciphercommon_block.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\ciphercommon_ccm.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\ciphercommon_ccm_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\ciphercommon_gcm.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\ciphercommon_gcm_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\ciphercommon_hw.c">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\blake2s_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\digestcommon.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\md4_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\md5_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\md5_sha1_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\mdc2_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\null_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\ripemd_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\sha2_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\sha3_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\sm3_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\wp_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\blake2_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\digests\blake2b_prov.c">
+      <Filter>openssl\providers\implementations\digests</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\decode_der2key.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\decode_epki2pki.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\decode_msblob2key.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\decode_pem2der.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\decode_pvk2key.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\decode_spki2typespki.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\encode_key2any.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\encode_key2blob.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\encode_key2ms.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\encode_key2text.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\encode_decode\endecoder_common.c">
+      <Filter>openssl\providers\implementations\encode_decode</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\exchange\dh_exch.c">
+      <Filter>openssl\providers\implementations\exchange</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\exchange\ecdh_exch.c">
+      <Filter>openssl\providers\implementations\exchange</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\exchange\ecx_exch.c">
+      <Filter>openssl\providers\implementations\exchange</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\exchange\kdf_exch.c">
+      <Filter>openssl\providers\implementations\exchange</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\hkdf.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\kbkdf.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\krb5kdf.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\pbkdf1.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\pbkdf2.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\pbkdf2_fips.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\pkcs12kdf.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\scrypt.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\sshkdf.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\sskdf.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\tls1_prf.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kdfs\x942kdf.c">
+      <Filter>openssl\providers\implementations\kdfs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\kem\rsa_kem.c">
+      <Filter>openssl\providers\implementations\kem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\keymgmt\dh_kmgmt.c">
+      <Filter>openssl\providers\implementations\keymgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\keymgmt\dsa_kmgmt.c">
+      <Filter>openssl\providers\implementations\keymgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\keymgmt\ec_kmgmt.c">
+      <Filter>openssl\providers\implementations\keymgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\keymgmt\ecx_kmgmt.c">
+      <Filter>openssl\providers\implementations\keymgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\keymgmt\kdf_legacy_kmgmt.c">
+      <Filter>openssl\providers\implementations\keymgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\keymgmt\mac_legacy_kmgmt.c">
+      <Filter>openssl\providers\implementations\keymgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\keymgmt\rsa_kmgmt.c">
+      <Filter>openssl\providers\implementations\keymgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\macs\cmac_prov.c">
+      <Filter>openssl\providers\implementations\macs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\macs\gmac_prov.c">
+      <Filter>openssl\providers\implementations\macs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\macs\hmac_prov.c">
+      <Filter>openssl\providers\implementations\macs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\macs\kmac_prov.c">
+      <Filter>openssl\providers\implementations\macs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\macs\poly1305_prov.c">
+      <Filter>openssl\providers\implementations\macs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\macs\siphash_prov.c">
+      <Filter>openssl\providers\implementations\macs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\macs\blake2b_mac.c">
+      <Filter>openssl\providers\implementations\macs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\macs\blake2s_mac.c">
+      <Filter>openssl\providers\implementations\macs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\crngt.c">
+      <Filter>openssl\providers\implementations\rands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\drbg.c">
+      <Filter>openssl\providers\implementations\rands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\drbg_ctr.c">
+      <Filter>openssl\providers\implementations\rands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\drbg_hash.c">
+      <Filter>openssl\providers\implementations\rands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\drbg_hmac.c">
+      <Filter>openssl\providers\implementations\rands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\seed_src.c">
+      <Filter>openssl\providers\implementations\rands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\test_rng.c">
+      <Filter>openssl\providers\implementations\rands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\seeding\rand_win.c">
+      <Filter>openssl\providers\implementations\rands\seeding</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\rands\seeding\rand_cpu_x86.c">
+      <Filter>openssl\providers\implementations\rands\seeding</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\signature\dsa_sig.c">
+      <Filter>openssl\providers\implementations\signature</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\signature\ecdsa_sig.c">
+      <Filter>openssl\providers\implementations\signature</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\signature\eddsa_sig.c">
+      <Filter>openssl\providers\implementations\signature</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\signature\mac_legacy_sig.c">
+      <Filter>openssl\providers\implementations\signature</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\signature\rsa_sig.c">
+      <Filter>openssl\providers\implementations\signature</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\signature\sm2_sig.c">
+      <Filter>openssl\providers\implementations\signature</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\storemgmt\file_store.c">
+      <Filter>openssl\providers\implementations\storemgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\implementations\storemgmt\file_store_any2obj.c">
+      <Filter>openssl\providers\implementations\storemgmt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\record\rec_layer_d1.c">
+      <Filter>openssl\ssl\record</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\record\rec_layer_s3.c">
+      <Filter>openssl\ssl\record</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\record\ssl3_buffer.c">
+      <Filter>openssl\ssl\record</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\record\ssl3_record.c">
+      <Filter>openssl\ssl\record</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\record\ssl3_record_tls13.c">
+      <Filter>openssl\ssl\record</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\record\tls_pad.c">
+      <Filter>openssl\ssl\record</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\record\dtls1_bitmap.c">
+      <Filter>openssl\ssl\record</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\extensions_srvr.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\statem.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\statem_clnt.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\statem_dtls.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\statem_lib.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\statem_quic.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\statem_srvr.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\extensions.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\extensions_clnt.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\statem\extensions_cust.c">
+      <Filter>openssl\ssl\statem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_utst.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\t1_enc.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\t1_lib.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\t1_trce.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\tls_depr.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\tls_srp.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\tls13_enc.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\bio_ssl.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\d1_lib.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\d1_msg.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\d1_srtp.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ktls.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\methods.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\pqueue.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\s3_cbc.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\s3_enc.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\s3_lib.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\s3_msg.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_asn1.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_cert.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_ciph.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_conf.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_err.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_err_legacy.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_init.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_lib.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_mcnf.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_quic.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_rsa.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_rsa_legacy.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_sess.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_stat.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\ssl\ssl_txt.c">
+      <Filter>openssl\ssl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\threads_none.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\threads_win.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\trace.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\uid.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\asn1_dsa.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\bsearch.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\context.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\core_algorithm.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\core_fetch.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\core_namemap.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cpt_err.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cpuid.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cryptlib.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ctype.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\cversion.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\der_writer.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\dllmain.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ebcdic.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\ex_data.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\getenv.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\info.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\init.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\initthread.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\mem.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\mem_clr.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\mem_sec.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\o_dir.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\o_fopen.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\o_init.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\o_str.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\o_time.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\packet.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\param_build.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\param_build_set.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\params.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\params_dup.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\params_from_text.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\passphrase.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\provider.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\provider_child.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\provider_conf.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\provider_core.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\provider_predefined.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\punycode.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\self_test_core.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\sparse_array.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\crypto\threads_lib.c">
+      <Filter>openssl\crypto</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\der\der_dsa_gen.c">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\der\der_ec_gen.c">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\der\der_ecx_gen.c">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\der\der_rsa_gen.c">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\der\der_sm2_gen.c">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\der\der_wrap_gen.c">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\config\archs\VC-WIN32\no-asm\providers\common\der\der_digests_gen.c">
+      <Filter>config\archs\VC-WIN32\no-asm\providers\common\der</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\openssl\openssl\providers\common\securitycheck_default.c">
+      <Filter>openssl\providers\common</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\deps\openssl\openssl\crypto\asn1\build.info">
+      <Filter>openssl\crypto\asn1</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\asn1\charmap.pl">
+      <Filter>openssl\crypto\asn1</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\bn\build.info">
+      <Filter>openssl\crypto\bn</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\bn\README.pod">
+      <Filter>openssl\crypto\bn</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\bn\bn_prime.pl">
+      <Filter>openssl\crypto\bn</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\camellia\build.info">
+      <Filter>openssl\crypto\camellia</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\engine\README.md">
+      <Filter>openssl\crypto\engine</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\err\openssl.ec">
+      <Filter>openssl\crypto\err</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\evp\build.info">
+      <Filter>openssl\crypto\evp</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\crypto\objects\obj_dat.pl">
+      <Filter>openssl\crypto\objects</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\decoders.inc">
+      <Filter>openssl\providers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\encoders.inc">
+      <Filter>openssl\providers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ccm_hw_aesni.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ccm_hw_s390x.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_ccm_hw_t4.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_cts.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_gcm_hw_aesni.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_gcm_hw_armv8.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_gcm_hw_s390x.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_gcm_hw_t4.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_hw_aesni.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_hw_s390x.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_aes_hw_t4.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_camellia_cts.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\ciphers\cipher_camellia_hw_t4.inc">
+      <Filter>openssl\providers\implementations\ciphers</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\providers\implementations\keymgmt\ec_kmgmt_imexport.inc">
+      <Filter>openssl\providers\implementations\keymgmt</Filter>
+    </None>
+    <None Include="..\..\deps\openssl\openssl\ssl\build.info">
+      <Filter>openssl\ssl</Filter>
+    </None>
+  </ItemGroup>
+</Project>

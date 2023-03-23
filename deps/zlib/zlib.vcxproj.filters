@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="contrib">
+      <UniqueIdentifier>{FFE401C3-86F9-30B5-D273-E3FA16649863}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="contrib\optimizations">
+      <UniqueIdentifier>{6B7F51F6-7104-FCD7-265C-3393875A2FE0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="adler32.c"/>
+    <ClInclude Include="chromeconf.h"/>
+    <ClCompile Include="compress.c"/>
+    <ClInclude Include="contrib\optimizations\insert_string.h">
+      <Filter>contrib\optimizations</Filter>
+    </ClInclude>
+    <ClCompile Include="cpu_features.c"/>
+    <ClInclude Include="cpu_features.h"/>
+    <ClCompile Include="crc32.c"/>
+    <ClInclude Include="crc32.h"/>
+    <ClCompile Include="deflate.c"/>
+    <ClInclude Include="deflate.h"/>
+    <ClCompile Include="gzclose.c"/>
+    <ClInclude Include="gzguts.h"/>
+    <ClCompile Include="gzlib.c"/>
+    <ClCompile Include="gzread.c"/>
+    <ClCompile Include="gzwrite.c"/>
+    <ClCompile Include="infback.c"/>
+    <ClCompile Include="inffast.c"/>
+    <ClInclude Include="inffast.h"/>
+    <ClInclude Include="inffixed.h"/>
+    <ClInclude Include="inflate.h"/>
+    <ClCompile Include="inftrees.c"/>
+    <ClInclude Include="inftrees.h"/>
+    <ClCompile Include="trees.c"/>
+    <ClInclude Include="trees.h"/>
+    <ClCompile Include="uncompr.c"/>
+    <ClInclude Include="zconf.h"/>
+    <ClInclude Include="zlib.h"/>
+    <ClCompile Include="zutil.c"/>
+    <ClInclude Include="zutil.h"/>
+    <ClInclude Include="slide_hash_simd.h"/>
+    <None Include="zlib.gyp"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3">
+      <UniqueIdentifier>{D771214D-925C-DEB6-99FB-A949552AE80F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="nghttp3\lib">
+      <UniqueIdentifier>{2739B19F-16DF-601C-060A-FF86F6A40045}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="nghttp3\lib\nghttp3_balloc.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_buf.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_conn.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_conv.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_debug.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_err.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_frame.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_gaptr.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_http.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_idtr.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_ksl.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_map.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_mem.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_objalloc.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_opl.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_pq.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_qpack.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_qpack_huffman.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_qpack_huffman_data.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_range.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_rcbuf.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_ringbuf.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_str.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_stream.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_tnode.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_vec.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="nghttp3\lib\nghttp3_version.c">
+      <Filter>nghttp3\lib</Filter>
+    </ClCompile>
+    <None Include="ngtcp2.gyp"/>
+  </ItemGroup>
+</Project>

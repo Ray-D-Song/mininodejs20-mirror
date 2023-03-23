@@ -1,0 +1,61 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2022
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base64", "base64.vcxproj", "{0EBCE946-A826-DD3F-1020-587652C754C3}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base64_avx", "base64_avx.vcxproj", "{BE8B3BD9-ECB3-9422-7141-CA132B419879}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base64_avx2", "base64_avx2.vcxproj", "{CE6CAD10-0ED2-0055-4CC1-62C220BEA426}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base64_neon32", "base64_neon32.vcxproj", "{ACE77756-027A-4F1B-DF2E-648FDD5B7DC3}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base64_neon64", "base64_neon64.vcxproj", "{555FCD19-EA65-598E-1E4B-26CABA1511C2}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base64_sse41", "base64_sse41.vcxproj", "{97E242EA-2DE1-4772-F010-BF536AFA4CE9}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base64_sse42", "base64_sse42.vcxproj", "{0A5D8D89-8F7A-369C-F479-384720D7D22C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base64_ssse3", "base64_ssse3.vcxproj", "{EFE1807D-4F67-B3D6-6B6D-60DA368201AB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0A5D8D89-8F7A-369C-F479-384720D7D22C}.Debug|x64.ActiveCfg = Debug|x64
+		{0A5D8D89-8F7A-369C-F479-384720D7D22C}.Debug|x64.Build.0 = Debug|x64
+		{0A5D8D89-8F7A-369C-F479-384720D7D22C}.Release|x64.ActiveCfg = Release|x64
+		{0A5D8D89-8F7A-369C-F479-384720D7D22C}.Release|x64.Build.0 = Release|x64
+		{0EBCE946-A826-DD3F-1020-587652C754C3}.Debug|x64.ActiveCfg = Debug|x64
+		{0EBCE946-A826-DD3F-1020-587652C754C3}.Debug|x64.Build.0 = Debug|x64
+		{0EBCE946-A826-DD3F-1020-587652C754C3}.Release|x64.ActiveCfg = Release|x64
+		{0EBCE946-A826-DD3F-1020-587652C754C3}.Release|x64.Build.0 = Release|x64
+		{555FCD19-EA65-598E-1E4B-26CABA1511C2}.Debug|x64.ActiveCfg = Debug|x64
+		{555FCD19-EA65-598E-1E4B-26CABA1511C2}.Debug|x64.Build.0 = Debug|x64
+		{555FCD19-EA65-598E-1E4B-26CABA1511C2}.Release|x64.ActiveCfg = Release|x64
+		{555FCD19-EA65-598E-1E4B-26CABA1511C2}.Release|x64.Build.0 = Release|x64
+		{97E242EA-2DE1-4772-F010-BF536AFA4CE9}.Debug|x64.ActiveCfg = Debug|x64
+		{97E242EA-2DE1-4772-F010-BF536AFA4CE9}.Debug|x64.Build.0 = Debug|x64
+		{97E242EA-2DE1-4772-F010-BF536AFA4CE9}.Release|x64.ActiveCfg = Release|x64
+		{97E242EA-2DE1-4772-F010-BF536AFA4CE9}.Release|x64.Build.0 = Release|x64
+		{ACE77756-027A-4F1B-DF2E-648FDD5B7DC3}.Debug|x64.ActiveCfg = Debug|x64
+		{ACE77756-027A-4F1B-DF2E-648FDD5B7DC3}.Debug|x64.Build.0 = Debug|x64
+		{ACE77756-027A-4F1B-DF2E-648FDD5B7DC3}.Release|x64.ActiveCfg = Release|x64
+		{ACE77756-027A-4F1B-DF2E-648FDD5B7DC3}.Release|x64.Build.0 = Release|x64
+		{BE8B3BD9-ECB3-9422-7141-CA132B419879}.Debug|x64.ActiveCfg = Debug|x64
+		{BE8B3BD9-ECB3-9422-7141-CA132B419879}.Debug|x64.Build.0 = Debug|x64
+		{BE8B3BD9-ECB3-9422-7141-CA132B419879}.Release|x64.ActiveCfg = Release|x64
+		{BE8B3BD9-ECB3-9422-7141-CA132B419879}.Release|x64.Build.0 = Release|x64
+		{CE6CAD10-0ED2-0055-4CC1-62C220BEA426}.Debug|x64.ActiveCfg = Debug|x64
+		{CE6CAD10-0ED2-0055-4CC1-62C220BEA426}.Debug|x64.Build.0 = Debug|x64
+		{CE6CAD10-0ED2-0055-4CC1-62C220BEA426}.Release|x64.ActiveCfg = Release|x64
+		{CE6CAD10-0ED2-0055-4CC1-62C220BEA426}.Release|x64.Build.0 = Release|x64
+		{EFE1807D-4F67-B3D6-6B6D-60DA368201AB}.Debug|x64.ActiveCfg = Debug|x64
+		{EFE1807D-4F67-B3D6-6B6D-60DA368201AB}.Debug|x64.Build.0 = Debug|x64
+		{EFE1807D-4F67-B3D6-6B6D-60DA368201AB}.Release|x64.ActiveCfg = Release|x64
+		{EFE1807D-4F67-B3D6-6B6D-60DA368201AB}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,3 @@
+#undef PKCS7_SIGNER_INFO
+#undef X509_NAME
+#undef X509_EXTENSIONS

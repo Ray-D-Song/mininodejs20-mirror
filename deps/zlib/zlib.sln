@@ -1,0 +1,43 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2022
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib", "zlib.vcxproj", "{7FF6F247-3828-69AF-7EDB-FB0A9FF393E1}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib_adler32_simd", "zlib_adler32_simd.vcxproj", "{75E802C5-BE72-298C-3E76-8417B297FF4C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib_arm_crc32", "zlib_arm_crc32.vcxproj", "{575C0BE2-F345-BDE2-BC99-02EADF0FAC0E}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib_crc32_simd", "zlib_crc32_simd.vcxproj", "{C232DAB1-DEE4-DA74-C2D1-5AED9C470A2C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib_inflate_chunk_simd", "zlib_inflate_chunk_simd.vcxproj", "{E12C2B71-2AF7-942C-44DE-FCCE063648C3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{575C0BE2-F345-BDE2-BC99-02EADF0FAC0E}.Debug|x64.ActiveCfg = Debug|x64
+		{575C0BE2-F345-BDE2-BC99-02EADF0FAC0E}.Debug|x64.Build.0 = Debug|x64
+		{575C0BE2-F345-BDE2-BC99-02EADF0FAC0E}.Release|x64.ActiveCfg = Release|x64
+		{575C0BE2-F345-BDE2-BC99-02EADF0FAC0E}.Release|x64.Build.0 = Release|x64
+		{75E802C5-BE72-298C-3E76-8417B297FF4C}.Debug|x64.ActiveCfg = Debug|x64
+		{75E802C5-BE72-298C-3E76-8417B297FF4C}.Debug|x64.Build.0 = Debug|x64
+		{75E802C5-BE72-298C-3E76-8417B297FF4C}.Release|x64.ActiveCfg = Release|x64
+		{75E802C5-BE72-298C-3E76-8417B297FF4C}.Release|x64.Build.0 = Release|x64
+		{7FF6F247-3828-69AF-7EDB-FB0A9FF393E1}.Debug|x64.ActiveCfg = Debug|x64
+		{7FF6F247-3828-69AF-7EDB-FB0A9FF393E1}.Debug|x64.Build.0 = Debug|x64
+		{7FF6F247-3828-69AF-7EDB-FB0A9FF393E1}.Release|x64.ActiveCfg = Release|x64
+		{7FF6F247-3828-69AF-7EDB-FB0A9FF393E1}.Release|x64.Build.0 = Release|x64
+		{C232DAB1-DEE4-DA74-C2D1-5AED9C470A2C}.Debug|x64.ActiveCfg = Debug|x64
+		{C232DAB1-DEE4-DA74-C2D1-5AED9C470A2C}.Debug|x64.Build.0 = Debug|x64
+		{C232DAB1-DEE4-DA74-C2D1-5AED9C470A2C}.Release|x64.ActiveCfg = Release|x64
+		{C232DAB1-DEE4-DA74-C2D1-5AED9C470A2C}.Release|x64.Build.0 = Release|x64
+		{E12C2B71-2AF7-942C-44DE-FCCE063648C3}.Debug|x64.ActiveCfg = Debug|x64
+		{E12C2B71-2AF7-942C-44DE-FCCE063648C3}.Debug|x64.Build.0 = Debug|x64
+		{E12C2B71-2AF7-942C-44DE-FCCE063648C3}.Release|x64.ActiveCfg = Release|x64
+		{E12C2B71-2AF7-942C-44DE-FCCE063648C3}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

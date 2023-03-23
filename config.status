@@ -1,0 +1,3 @@
+#!/bin/sh
+set -x
+exec ./configure --with-ltcg --dest-cpu=x64 --openssl-no-asm

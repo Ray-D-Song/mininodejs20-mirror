@@ -1,0 +1,1549 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{520B643B-29E1-1DC9-3F23-0CCAA4C17F9B}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>v8_compiler_opt</RootNamespace>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+    <WindowsTargetPlatformVersion>10.0.20348.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+  <PropertyGroup Label="Configuration">
+    <CharacterSet>Unicode</CharacterSet>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Label="Locals">
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props"/>
+  <ImportGroup Label="ExtensionSettings"/>
+  <ImportGroup Label="PropertySheets">
+    <Import Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"/>
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros"/>
+  <PropertyGroup>
+    <ExecutablePath>$(ExecutablePath);$(MSBuildProjectDirectory)\.\bin\;$(MSBuildProjectDirectory)\.\bin\</ExecutablePath>
+    <OutDir>..\..\out\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetPath>$(OutDir)lib\$(ProjectName)$(TargetExt)</TargetPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;$(OutDir)obj\global_intermediate\generate-bytecode-output-root;$(OutDir)obj\global_intermediate;..\..\deps\icu-small\source\i18n;..\..\deps\icu-small\source\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;4129;4245;4324;4506;4661;4701;4702;4703;4709;4714;4715;4718;4723;4724;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>v8_pch.h</ForcedIncludeFiles>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>false</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>v8_pch.h</PrecompiledHeaderFile>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING=&quot;-node.8&quot;;ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;DEBUG;_DEBUG;V8_ENABLE_CHECKS;V8_TRACE_MAPS;V8_ENABLE_ALLOCATION_TIMEOUT;V8_ENABLE_FORCE_SLOW_PATH;ENABLE_HANDLE_ZAPPING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>dbghelp.lib;winmm.lib;ws2_32.lib;advapi32.lib</AdditionalDependencies>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <OptimizeReferences>true</OptimizeReferences>
+      <StackReserveSize>2097152</StackReserveSize>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;$(OutDir)obj\global_intermediate\generate-bytecode-output-root;$(OutDir)obj\global_intermediate;..\..\deps\icu-small\source\i18n;..\..\deps\icu-small\source\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING=&quot;-node.8&quot;;ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;DEBUG;_DEBUG;V8_ENABLE_CHECKS;V8_TRACE_MAPS;V8_ENABLE_ALLOCATION_TIMEOUT;V8_ENABLE_FORCE_SLOW_PATH;ENABLE_HANDLE_ZAPPING;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;$(OutDir)obj\global_intermediate\generate-bytecode-output-root;$(OutDir)obj\global_intermediate;..\..\deps\icu-small\source\i18n;..\..\deps\icu-small\source\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;4129;4245;4324;4506;4661;4701;4702;4703;4709;4714;4715;4718;4723;4724;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>v8_pch.h</ForcedIncludeFiles>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>v8_pch.h</PrecompiledHeaderFile>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING=&quot;-node.8&quot;;ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>dbghelp.lib;winmm.lib;ws2_32.lib;advapi32.lib</AdditionalDependencies>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <OptimizeReferences>true</OptimizeReferences>
+      <StackReserveSize>2097152</StackReserveSize>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;$(OutDir)obj\global_intermediate\generate-bytecode-output-root;$(OutDir)obj\global_intermediate;..\..\deps\icu-small\source\i18n;..\..\deps\icu-small\source\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING=&quot;-node.8&quot;;ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="v8.gyp"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\tools\msvs\pch\v8_pch.h"/>
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\generate-bytecode-output-root\builtins-generated\bytecodes-builtins-list.h"/>
+    <ClInclude Include="..\..\deps\v8\include\cppgc\common.h"/>
+    <ClInclude Include="..\..\deps\v8\include\v8-inspector-protocol.h"/>
+    <ClInclude Include="..\..\deps\v8\include\v8-inspector.h"/>
+    <ClInclude Include="..\..\deps\v8\include\v8-metrics.h"/>
+    <ClInclude Include="..\..\deps\v8\include\v8-unwinder-state.h"/>
+    <ClInclude Include="..\..\deps\v8\include\v8-wasm-trap-handler-posix.h"/>
+    <ClInclude Include="..\..\deps\v8\src\api\api-arguments-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\api\api-arguments.h"/>
+    <ClInclude Include="..\..\deps\v8\src\api\api-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\api\api-macros-undef.h"/>
+    <ClInclude Include="..\..\deps\v8\src\api\api-macros.h"/>
+    <ClInclude Include="..\..\deps\v8\src\api\api-natives.h"/>
+    <ClInclude Include="..\..\deps\v8\src\api\api.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\ast-function-literal-id-reindexer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\ast-source-ranges.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\ast-traversal-visitor.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\ast-value-factory.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\ast.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\modules.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\prettyprinter.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\scopes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\source-range-ast-visitor.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ast\variables.h"/>
+    <ClInclude Include="..\..\deps\v8\src\baseline\baseline-assembler-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\baseline\baseline-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\baseline\baseline-batch-compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\baseline\baseline-compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\baseline\baseline.h"/>
+    <ClInclude Include="..\..\deps\v8\src\baseline\bytecode-offset-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\accessors.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\builtins-constructor.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\builtins-definitions.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\builtins-descriptors.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\builtins-promise.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\builtins-utils-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\builtins-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\builtins.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\constants-table-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\builtins\profile-data-reader.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\aligned-slot-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\assembler-arch.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\assembler-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\atomic-memory-order.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\background-merge-task.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\bailout-reason.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\callable.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\code-comments.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\code-desc.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\code-factory.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\code-reference.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\compilation-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\constant-pool.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\constants-arch.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\cpu-features.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\external-reference-encoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\external-reference-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\external-reference.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\flush-instruction-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\handler-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\interface-descriptors-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\interface-descriptors.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\label.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\machine-type.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\macro-assembler-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\macro-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\maglev-safepoint-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\optimized-compilation-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\pending-optimization-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\register-arch.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\register-base.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\register-configuration.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\register.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\reglist-base.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\reglist.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\reloc-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\safepoint-table-base.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\safepoint-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\script-details.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\signature.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\source-position-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\source-position.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\tick-counter.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\tnode.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\turbo-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\unoptimized-compilation-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\assert-scope.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\checks.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\code-memory-access-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\code-memory-access.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\high-allocation-throughput-scope.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\message-template.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\operation.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\ptr-compr-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\ptr-compr.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler-dispatcher\lazy-compile-dispatcher.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler-dispatcher\optimizing-compile-dispatcher.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\access-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\access-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\add-type-assertions-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\all-nodes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\allocation-builder-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\allocation-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\bitcast-elider.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\code-generator-impl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\code-generator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\frame-elider.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\gap-resolver.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\instruction-codes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\instruction-scheduler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\instruction-selector-impl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\instruction-selector.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\instruction.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\jump-threading.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\mid-tier-register-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\move-optimizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\register-allocation.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\register-allocator-verifier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\register-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\spill-placer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\unwinding-info-writer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\basic-block-instrumentor.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\branch-condition-duplicator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\branch-elimination.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\bytecode-analysis.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\bytecode-graph-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\bytecode-liveness-map.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\checkpoint-elimination.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\code-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\common-node-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\common-operator-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\common-operator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\compilation-dependencies.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\compiler-source-position-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\constant-folding-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\control-equivalence.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\control-flow-optimizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\control-path-state.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\csa-load-elimination.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\dead-code-elimination.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\decompression-optimizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\diamond.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\effect-control-linearizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\escape-analysis-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\escape-analysis.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\fast-api-calls.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\feedback-source.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\frame-states.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\frame.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\functional-list.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\globals.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\graph-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\graph-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\graph-trimmer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\graph-visualizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\graph-zone-traits.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\graph.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\heap-refs.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-call-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-context-specialization.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-create-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-generic-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-graph.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-heap-broker.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-inlining-heuristic.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-inlining.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-intrinsic-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-native-context-specialization.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-operator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-type-hint-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\js-typed-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\late-escape-analysis.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\linkage.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\load-elimination.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\loop-analysis.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\loop-peeling.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\loop-unrolling.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\loop-variable-optimizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\machine-graph-verifier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\machine-graph.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\machine-operator-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\machine-operator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\map-inference.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\memory-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\memory-optimizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\node-aux-data.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\node-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\node-marker.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\node-matchers.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\node-observer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\node-origin-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\node-properties.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\node.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\opcodes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\operation-typer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\operator-properties.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\operator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\osr.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\per-isolate-compiler-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\persistent-map.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\pipeline-statistics.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\pipeline.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\processed-feedback.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\property-access-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\raw-machine-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\redundancy-elimination.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\refs-map.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\representation-change.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\schedule.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\scheduler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\select-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\simplified-lowering-verifier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\simplified-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\simplified-operator-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\simplified-operator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\state-values-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\store-store-elimination.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\decompression-optimization.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\deopt-data.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\fast-hash.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\graph-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\graph-visualizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\graph.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\machine-optimization-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\operation-matching.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\operations.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\optimization-phase.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\recreate-schedule.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\representations.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\select-lowering-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\sidetable.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\simplify-tf-loops.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\snapshot-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\turboshaft\value-numbering-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\type-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\type-narrowing-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\typed-optimization.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\typer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\types.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\use-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\value-numbering-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\verifier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\write-barrier-kind.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\zone-stats.h"/>
+    <ClInclude Include="..\..\deps\v8\src\date\date.h"/>
+    <ClInclude Include="..\..\deps\v8\src\date\dateparser-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\date\dateparser.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-coverage.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-evaluate.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-frames.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-interface.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-property-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-scope-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-scopes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-stack-trace-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\interface-types.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\liveedit-diff.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\liveedit.h"/>
+    <ClInclude Include="..\..\deps\v8\src\deoptimizer\deoptimize-reason.h"/>
+    <ClInclude Include="..\..\deps\v8\src\deoptimizer\deoptimized-frame-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\deoptimizer\deoptimizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\deoptimizer\frame-description.h"/>
+    <ClInclude Include="..\..\deps\v8\src\deoptimizer\materialized-object-store.h"/>
+    <ClInclude Include="..\..\deps\v8\src\deoptimizer\translated-state.h"/>
+    <ClInclude Include="..\..\deps\v8\src\deoptimizer\translation-array.h"/>
+    <ClInclude Include="..\..\deps\v8\src\deoptimizer\translation-opcode.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\basic-block-profiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\code-tracer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\compilation-statistics.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\disasm.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\disassembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\eh-frame.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\gdb-jit.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\perf-jit.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\unwinder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\arguments-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\arguments.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\clobber-registers.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\embedder-state.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\encoded-c-signature.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\execution.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\frame-constants.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\frames-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\frames.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\futex-emulation.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\interrupts-scope.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\isolate-data.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\isolate-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\isolate-utils-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\isolate-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\isolate.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\local-isolate-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\local-isolate.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\messages.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\microtask-queue.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\pointer-authentication.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\protectors-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\protectors.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\shared-mutex-guard-if-off-thread.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\simulator-base.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\simulator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\stack-guard.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\thread-id.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\thread-local-top.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\tiering-manager.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\v8threads.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\vm-state-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\vm-state.h"/>
+    <ClInclude Include="..\..\deps\v8\src\extensions\cputracemark-extension.h"/>
+    <ClInclude Include="..\..\deps\v8\src\extensions\externalize-string-extension.h"/>
+    <ClInclude Include="..\..\deps\v8\src\extensions\gc-extension.h"/>
+    <ClInclude Include="..\..\deps\v8\src\extensions\ignition-statistics-extension.h"/>
+    <ClInclude Include="..\..\deps\v8\src\extensions\statistics-extension.h"/>
+    <ClInclude Include="..\..\deps\v8\src\extensions\trigger-failure-extension.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\global-handles-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\global-handles.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\handles-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\handles.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\local-handles-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\local-handles.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\maybe-handles-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\maybe-handles.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\persistent-handles.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\shared-object-conveyor-handles.h"/>
+    <ClInclude Include="..\..\deps\v8\src\handles\traced-handles.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\allocation-observer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\allocation-result.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\allocation-stats.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\array-buffer-sweeper.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\base-space.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\basic-memory-chunk.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\code-object-registry.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\code-range.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\code-stats.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\collection-barrier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\combined-heap.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\concurrent-allocator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\concurrent-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\concurrent-marking.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\cppgc-js\cpp-heap.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\cppgc-js\cpp-marking-state-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\cppgc-js\cpp-marking-state.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\cppgc-js\cpp-snapshot.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\cppgc-js\unified-heap-marking-state-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\cppgc-js\unified-heap-marking-state.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\cppgc-js\unified-heap-marking-verifier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\cppgc-js\unified-heap-marking-visitor.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\embedder-tracing-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\embedder-tracing.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\evacuation-allocator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\evacuation-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\evacuation-verifier-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\evacuation-verifier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\factory-base-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\factory-base.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\factory-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\factory.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\finalization-registry-cleanup-task.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\free-list-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\free-list.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\gc-callbacks.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\gc-idle-time-handler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\gc-tracer-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\gc-tracer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\global-handle-marking-visitor.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\heap-allocator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\heap-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\heap-controller.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\heap-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\heap-layout-tracer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\heap-write-barrier-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\heap-write-barrier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\heap.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\incremental-marking-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\incremental-marking-job.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\incremental-marking.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\index-generator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\invalidated-slots-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\invalidated-slots.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\large-spaces.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\linear-allocation-area.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\list.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\local-factory-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\local-factory.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\local-heap-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\local-heap.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\mark-compact-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\mark-compact.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking-barrier-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking-barrier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking-state-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking-state.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking-visitor-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking-visitor.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking-worklist-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking-worklist.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\marking.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\memory-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\memory-chunk-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\memory-chunk-layout.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\memory-chunk.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\memory-measurement-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\memory-measurement.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\memory-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\new-spaces-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\new-spaces.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\object-stats.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\objects-visiting-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\objects-visiting.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\paged-spaces-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\paged-spaces.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\parallel-work-item.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\parked-scope.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\pretenuring-handler-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\pretenuring-handler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\progress-bar.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\read-only-heap-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\read-only-heap.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\read-only-spaces.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\remembered-set-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\remembered-set.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\safepoint.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\scavenge-job.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\scavenger-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\scavenger.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\slot-set.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\spaces-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\spaces.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\stress-marking-observer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\stress-scavenge-observer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\sweeper.h"/>
+    <ClInclude Include="..\..\deps\v8\src\heap\weak-object-worklists.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ic\call-optimization.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ic\handler-configuration-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ic\handler-configuration.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ic\ic-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ic\ic-stats.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ic\ic.h"/>
+    <ClInclude Include="..\..\deps\v8\src\ic\stub-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\init\bootstrapper.h"/>
+    <ClInclude Include="..\..\deps\v8\src\init\heap-symbols.h"/>
+    <ClInclude Include="..\..\deps\v8\src\init\icu_util.h"/>
+    <ClInclude Include="..\..\deps\v8\src\init\isolate-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\init\setup-isolate.h"/>
+    <ClInclude Include="..\..\deps\v8\src\init\startup-data-util.h"/>
+    <ClInclude Include="..\..\deps\v8\src\init\v8.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\block-coverage-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-array-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-array-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-array-random-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-array-writer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-decoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-flags.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-generator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-jump-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-label.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-node.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-operands.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-register-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-register-optimizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-register.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-source-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecode-traits.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\bytecodes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\constant-array-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\control-flow-builders.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\handler-table-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\interpreter-generator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\interpreter-intrinsics.h"/>
+    <ClInclude Include="..\..\deps\v8\src\interpreter\interpreter.h"/>
+    <ClInclude Include="..\..\deps\v8\src\json\json-parser.h"/>
+    <ClInclude Include="..\..\deps\v8\src\json\json-stringifier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\libsampler\sampler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\code-events.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\counters-definitions.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\counters-scopes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\counters.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\local-logger.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\log-file.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\log-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\log.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\metrics.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\runtime-call-stats-scope.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\runtime-call-stats.h"/>
+    <ClInclude Include="..\..\deps\v8\src\logging\tracing-flags.h"/>
+    <ClInclude Include="..\..\deps\v8\src\numbers\conversions-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\numbers\conversions.h"/>
+    <ClInclude Include="..\..\deps\v8\src\numbers\hash-seed-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\numbers\math-random.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\all-objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\allocation-site-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\allocation-site-scopes-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\allocation-site-scopes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\allocation-site.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\api-callbacks-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\api-callbacks.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\arguments-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\arguments.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\backing-store.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\bigint-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\bigint.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\call-site-info-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\call-site-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\cell-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\cell.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\code-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\code-kind.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\code.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\compilation-cache-table-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\compilation-cache-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\compressed-slots-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\compressed-slots.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\contexts-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\contexts.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\data-handler-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\data-handler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\debug-objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\debug-objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\descriptor-array-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\descriptor-array.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\dictionary-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\dictionary.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\elements-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\elements-kind.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\elements.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\embedder-data-array-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\embedder-data-array.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\embedder-data-slot-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\embedder-data-slot.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\feedback-cell-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\feedback-cell.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\feedback-vector-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\feedback-vector.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\field-index-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\field-index.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\field-type.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\fixed-array-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\fixed-array.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\foreign-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\foreign.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\free-space-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\free-space.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\function-kind.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\function-syntax-kind.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\hash-table-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\hash-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\heap-number-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\heap-number.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\heap-object-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\heap-object.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\instance-type-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\instance-type.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\internal-index.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-array-buffer-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-array-buffer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-array-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-array.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-atomics-synchronization-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-atomics-synchronization.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-collection-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-collection-iterator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-collection-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-collection.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-function-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-function.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-generator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-generator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-promise-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-promise.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-proxy-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-proxy.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-raw-json-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-raw-json.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-regexp-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-regexp-string-iterator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-regexp-string-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-regexp.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-segments-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-segments.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-shadow-realm-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-shadow-realm.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-shared-array-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-shared-array.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-struct-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-struct.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-temporal-objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-temporal-objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-weak-refs-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-weak-refs.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\keys.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\literal-objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\literal-objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\lookup-cache-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\lookup-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\lookup-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\lookup.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\managed-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\managed.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\map-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\map-updater.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\map.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\maybe-object-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\maybe-object.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\megadom-handler-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\megadom-handler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\microtask-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\microtask.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\module-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\module.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\name-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\name.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\object-list-macros.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\object-macros-undef.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\object-macros.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\object-type.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\objects-body-descriptors-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\objects-body-descriptors.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\objects-definitions.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\oddball-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\oddball.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\option-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\ordered-hash-table-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\ordered-hash-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\primitive-heap-object-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\primitive-heap-object.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\promise-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\promise.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property-array-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property-array.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property-cell-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property-cell.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property-descriptor-object-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property-descriptor-object.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property-descriptor.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property-details.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\property.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\prototype-info-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\prototype-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\prototype-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\prototype.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\regexp-match-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\scope-info-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\scope-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\script-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\script.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\shared-function-info-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\shared-function-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\simd.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\slots-atomic-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\slots-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\slots.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\smi-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\smi.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\source-text-module-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\source-text-module.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-comparator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-forwarding-table-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-forwarding-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-set-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-set.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-table-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\string.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\struct-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\struct.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\swiss-hash-table-helpers.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\swiss-name-dictionary-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\swiss-name-dictionary.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\synthetic-module-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\synthetic-module.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\tagged-field-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\tagged-field.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\tagged-impl-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\tagged-impl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\tagged-index.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\tagged-value-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\tagged-value.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\template-objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\template-objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\templates-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\templates.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\torque-defined-classes-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\torque-defined-classes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\transitions-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\transitions.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\turbofan-types-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\turbofan-types.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\type-hints.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\value-serializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\visitors-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\visitors.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\expression-scope.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\func-name-inferrer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\import-assertions.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\keywords-gen.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\literal-buffer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\parse-info.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\parser-base.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\parser.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\parsing.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\pending-compilation-error-handler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\preparse-data-impl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\preparse-data.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\preparser-logger.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\preparser.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\rewriter.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\scanner-character-streams.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\scanner-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\scanner.h"/>
+    <ClInclude Include="..\..\deps\v8\src\parsing\token.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\allocation-tracker.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\circular-queue-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\circular-queue.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\cpu-profiler-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\cpu-profiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\heap-profiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\heap-snapshot-generator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\heap-snapshot-generator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\output-stream-writer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\profile-generator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\profile-generator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\profiler-listener.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\profiler-stats.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\sampling-heap-profiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\strings-storage.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\symbolizer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\tick-sample.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\tracing-cpu-profiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\profiler\weak-code-registry.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\experimental\experimental-bytecode.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\experimental\experimental-compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\experimental\experimental-interpreter.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\experimental\experimental.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-ast.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-bytecode-generator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-bytecode-generator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-bytecode-peephole.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-bytecodes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-dotprinter.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-error.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-flags.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-interpreter.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-macro-assembler-arch.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-macro-assembler-tracer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-macro-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-nodes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-parser.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-stack.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\regexp.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\special-case.h"/>
+    <ClInclude Include="..\..\deps\v8\src\roots\roots-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\roots\roots.h"/>
+    <ClInclude Include="..\..\deps\v8\src\runtime\runtime-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\runtime\runtime.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\bounded-size-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\bounded-size.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\external-pointer-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\external-pointer-table-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\external-pointer-table.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\external-pointer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\sandbox.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\sandboxed-pointer-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\sandboxed-pointer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\sandbox\testing.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\code-serializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\context-deserializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\context-serializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\deserializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\embedded\embedded-data-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\embedded\embedded-data.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\embedded\embedded-file-writer-interface.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\object-deserializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\read-only-deserializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\read-only-serializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\references.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\roots-serializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\serializer-deserializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\serializer-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\serializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\shared-heap-deserializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\shared-heap-serializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\snapshot-data.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\snapshot-source-sink.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\snapshot-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\snapshot.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\startup-deserializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\snapshot\startup-serializer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\char-predicates-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\char-predicates.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\string-builder-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\string-case.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\string-hasher-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\string-hasher.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\string-search.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\string-stream.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\unicode-decoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\unicode-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\unicode.h"/>
+    <ClInclude Include="..\..\deps\v8\src\strings\uri.h"/>
+    <ClInclude Include="..\..\deps\v8\src\tasks\cancelable-task.h"/>
+    <ClInclude Include="..\..\deps\v8\src\tasks\operations-barrier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\tasks\task-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\temporal\temporal-parser.h"/>
+    <ClInclude Include="..\..\deps\v8\src\third_party\siphash\halfsiphash.h"/>
+    <ClInclude Include="..\..\deps\v8\src\third_party\utf8-decoder\utf8-decoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\torque\runtime-macro-shims.h"/>
+    <ClInclude Include="..\..\deps\v8\src\tracing\trace-event.h"/>
+    <ClInclude Include="..\..\deps\v8\src\tracing\traced-value.h"/>
+    <ClInclude Include="..\..\deps\v8\src\tracing\tracing-category-observer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\address-map.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\allocation.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\bit-vector.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\boxed-float.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\detachable-vector.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\hex-format.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\identity-map.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\locked-queue-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\locked-queue.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\memcopy.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\ostreams.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\scoped-list.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\sha-256.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\sparse-bit-vector.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\utils-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\utils\version.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\accounting-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\compressed-zone-ptr.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\type-stats.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-allocator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-chunk-list.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-compression.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-containers.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-handle-set.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-hashmap.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-list-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-list.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-segment.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-type-traits.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone-utils.h"/>
+    <ClInclude Include="..\..\deps\v8\src\zone\zone.h"/>
+    <ClInclude Include="..\..\deps\v8\src\asmjs\asm-js.h"/>
+    <ClInclude Include="..\..\deps\v8\src\asmjs\asm-names.h"/>
+    <ClInclude Include="..\..\deps\v8\src\asmjs\asm-parser.h"/>
+    <ClInclude Include="..\..\deps\v8\src\asmjs\asm-scanner.h"/>
+    <ClInclude Include="..\..\deps\v8\src\asmjs\asm-types.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\int64-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-compiler-definitions.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-escape-analysis.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-gc-lowering.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-gc-operator-reducer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-graph-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-inlining.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-loop-peeling.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\wasm-typer.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-wasm-objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\debug\debug-wasm-objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\third_party\utf8-decoder\generalized-utf8-decoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\trap-handler\trap-handler-internal.h"/>
+    <ClInclude Include="..\..\deps\v8\src\trap-handler\trap-handler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\assembler-buffer-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\baseline\liftoff-assembler-defs.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\baseline\liftoff-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\baseline\liftoff-compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\baseline\liftoff-register.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\canonical-types.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\code-space-access.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\compilation-environment.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\constant-expression-interface.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\constant-expression.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\decoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\function-body-decoder-impl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\function-body-decoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\function-compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\graph-builder-interface.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\jump-table-assembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\leb-helper.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\local-decl-encoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\memory-tracing.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\module-compiler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\module-decoder-impl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\module-decoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\module-instantiate.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\names-provider.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\object-access.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\pgo.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\simd-shuffle.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\stacks.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\streaming-decoder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\string-builder-multiline.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\string-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\struct-types.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\value-type.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-arguments.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-code-manager.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-debug.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-disassembler-impl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-disassembler.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-engine.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-external-refs.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-feature-flags.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-features.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-import-wrapper-cache.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-init-expr.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-js.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-linkage.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-module-builder.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-module-sourcemap.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-module.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-objects-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-opcodes-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-opcodes.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-result.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-serialization.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-subtyping.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-tier.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-value.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\intl-objects.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-break-iterator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-break-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-collator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-collator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-date-time-format-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-date-time-format.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-display-names-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-display-names.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-duration-format-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-duration-format.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-list-format-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-list-format.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-locale-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-locale.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-number-format-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-number-format.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-plural-rules-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-plural-rules.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-relative-time-format-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-relative-time-format.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-segment-iterator-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-segment-iterator.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-segmenter-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-segmenter.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\pointer-authentication-dummy.h"/>
+    <ClInclude Include="..\..\deps\v8\src\baseline\x64\baseline-assembler-x64-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\baseline\x64\baseline-compiler-x64-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\shared-ia32-x64\macro-assembler-shared-ia32-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\assembler-x64-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\assembler-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\constants-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\fma-instr.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\interface-descriptors-x64-inl.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\macro-assembler-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\register-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\reglist-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\codegen\x64\sse-instr.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\x64\instruction-codes-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\compiler\backend\x64\unwinding-info-writer-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\execution\x64\frame-constants-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\regexp\x64\regexp-macro-assembler-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\third_party\valgrind\valgrind.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\baseline\x64\liftoff-assembler-x64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\diagnostics\unwinding-info-win64.h"/>
+    <ClInclude Include="..\..\deps\v8\src\trap-handler\handler-inside-win.h"/>
+    <ClInclude Include="..\..\deps\v8\src\common\globals.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-constants.h"/>
+    <ClInclude Include="..\..\deps\v8\src\wasm\wasm-limits.h"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\deps\v8\src\compiler\access-builder.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\access-builder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\access-info.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\access-info.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\add-type-assertions-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\add-type-assertions-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\all-nodes.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\all-nodes.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\bitcast-elider.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\bitcast-elider.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\code-generator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\code-generator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\frame-elider.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\frame-elider.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\gap-resolver.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\gap-resolver.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\instruction-scheduler.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\instruction-scheduler.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\instruction-selector.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\instruction-selector.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\instruction.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\instruction.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\jump-threading.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\jump-threading.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\mid-tier-register-allocator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\mid-tier-register-allocator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\move-optimizer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\move-optimizer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\register-allocator-verifier.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\register-allocator-verifier.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\register-allocator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\register-allocator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\backend\spill-placer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\backend\spill-placer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\basic-block-instrumentor.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\basic-block-instrumentor.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\branch-condition-duplicator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\branch-condition-duplicator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\branch-elimination.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\branch-elimination.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\bytecode-analysis.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\bytecode-analysis.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\bytecode-graph-builder.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\bytecode-graph-builder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\bytecode-liveness-map.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\bytecode-liveness-map.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\c-linkage.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\c-linkage.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\checkpoint-elimination.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\checkpoint-elimination.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\code-assembler.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\code-assembler.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\common-node-cache.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\common-node-cache.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\common-operator-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\common-operator-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\common-operator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\common-operator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\compilation-dependencies.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\compilation-dependencies.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\compiler-source-position-table.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\compiler-source-position-table.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\constant-folding-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\constant-folding-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\control-equivalence.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\control-equivalence.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\control-flow-optimizer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\control-flow-optimizer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\csa-load-elimination.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\csa-load-elimination.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\dead-code-elimination.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\dead-code-elimination.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\decompression-optimizer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\decompression-optimizer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\effect-control-linearizer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\effect-control-linearizer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\escape-analysis-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\escape-analysis-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\escape-analysis.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\escape-analysis.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\fast-api-calls.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\fast-api-calls.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\feedback-source.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\feedback-source.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\frame-states.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\frame-states.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\frame.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\frame.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\graph-assembler.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\graph-assembler.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\graph-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\graph-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\graph-trimmer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\graph-trimmer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\graph-visualizer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\graph-visualizer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\graph.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\graph.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\heap-refs.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\heap-refs.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-call-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-call-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-context-specialization.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-context-specialization.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-create-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-create-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-generic-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-generic-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-graph.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-graph.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-heap-broker.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-heap-broker.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-inlining-heuristic.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-inlining-heuristic.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-inlining.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-inlining.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-intrinsic-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-intrinsic-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-native-context-specialization.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-native-context-specialization.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-operator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-operator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-type-hint-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-type-hint-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\js-typed-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\js-typed-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\late-escape-analysis.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\late-escape-analysis.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\linkage.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\linkage.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\load-elimination.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\load-elimination.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\loop-analysis.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\loop-analysis.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\loop-peeling.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\loop-peeling.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\loop-unrolling.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\loop-unrolling.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\loop-variable-optimizer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\loop-variable-optimizer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\machine-graph-verifier.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\machine-graph-verifier.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\machine-graph.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\machine-graph.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\machine-operator-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\machine-operator-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\machine-operator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\machine-operator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\map-inference.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\map-inference.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\memory-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\memory-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\memory-optimizer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\memory-optimizer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\node-marker.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\node-marker.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\node-matchers.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\node-matchers.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\node-observer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\node-observer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\node-origin-table.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\node-origin-table.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\node-properties.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\node-properties.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\node.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\node.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\opcodes.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\opcodes.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\operation-typer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\operation-typer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\operator-properties.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\operator-properties.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\operator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\operator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\osr.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\osr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\pipeline-statistics.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\pipeline-statistics.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\pipeline.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\pipeline.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\property-access-builder.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\property-access-builder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\raw-machine-assembler.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\raw-machine-assembler.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\redundancy-elimination.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\redundancy-elimination.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\refs-map.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\refs-map.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\representation-change.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\representation-change.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\schedule.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\schedule.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\scheduler.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\scheduler.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\select-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\select-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\simplified-lowering-verifier.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\simplified-lowering-verifier.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\simplified-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\simplified-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\simplified-operator-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\simplified-operator-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\simplified-operator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\simplified-operator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\state-values-utils.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\state-values-utils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\store-store-elimination.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\store-store-elimination.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\type-cache.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\type-cache.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\type-narrowing-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\type-narrowing-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\typed-optimization.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\typed-optimization.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\typer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\typer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\types.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\types.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\value-numbering-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\value-numbering-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\verifier.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\verifier.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\zone-stats.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\zone-stats.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\utils\hex-format.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\utils\hex-format.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\utils\sha-256.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\utils\sha-256.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\decompression-optimization.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\decompression-optimization.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\graph-builder.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\graph-builder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\graph-visualizer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\graph-visualizer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\graph.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\graph.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\operations.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\operations.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\optimization-phase.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\optimization-phase.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\recreate-schedule.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\recreate-schedule.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\representations.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\representations.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\simplify-tf-loops.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\simplify-tf-loops.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\turboshaft\utils.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\turboshaft\utils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\int64-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\int64-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\wasm-compiler.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\wasm-compiler.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\wasm-escape-analysis.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\wasm-escape-analysis.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\wasm-gc-lowering.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\wasm-gc-lowering.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\wasm-gc-operator-reducer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\wasm-gc-operator-reducer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\wasm-graph-assembler.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\wasm-graph-assembler.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\wasm-inlining.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\wasm-inlining.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\wasm-loop-peeling.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\wasm-loop-peeling.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\compiler\wasm-typer.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\compiler\wasm-typer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\tools\msvs\pch\v8_pch.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <ObjectFileName>$(IntDir)\tools\msvs\pch\v8_pch.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="generate_bytecode_builtins_list.vcxproj">
+      <Project>{19A6E91A-8D4B-99ED-5354-3E6CD094AD33}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="run_torque.vcxproj">
+      <Project>{29B838FF-8506-4AF4-372A-3A23C62DBAC9}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="v8_maybe_icu.vcxproj">
+      <Project>{CCC28D82-FBD1-AF84-6191-3437EAF23757}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="v8_internal_headers.vcxproj">
+      <Project>{6D967BE0-3F75-88A9-2248-7FB770A78CD7}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="v8_shared_internal_headers.vcxproj">
+      <Project>{E012F4A6-0D3F-5EFA-22DD-ACD7528A5084}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets"/>
+  <ImportGroup Label="ExtensionTargets"/>
+</Project>

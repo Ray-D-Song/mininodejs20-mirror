@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D6680FD1-4EF0-F2DD-6DF3-258478E3B01D}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>v8_libbase</RootNamespace>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+    <WindowsTargetPlatformVersion>10.0.20348.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <CharacterSet>Unicode</CharacterSet>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Label="Locals">
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <ExecutablePath>$(ExecutablePath);$(MSBuildProjectDirectory)\.\bin\;$(MSBuildProjectDirectory)\.\bin\</ExecutablePath>
+    <OutDir>..\..\out\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetPath>$(OutDir)lib\$(ProjectName)$(TargetExt)</TargetPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;4129;4245;4324;4506;4661;4701;4702;4703;4709;4714;4715;4718;4723;4724;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>false</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING="-node.8";ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;BUILDING_V8_BASE_SHARED;_CRT_RAND_S;DEBUG;_DEBUG;V8_ENABLE_CHECKS;V8_TRACE_MAPS;V8_ENABLE_ALLOCATION_TIMEOUT;V8_ENABLE_FORCE_SLOW_PATH;ENABLE_HANDLE_ZAPPING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <OptimizeReferences>true</OptimizeReferences>
+      <StackReserveSize>2097152</StackReserveSize>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING="-node.8";ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;BUILDING_V8_BASE_SHARED;_CRT_RAND_S;DEBUG;_DEBUG;V8_ENABLE_CHECKS;V8_TRACE_MAPS;V8_ENABLE_ALLOCATION_TIMEOUT;V8_ENABLE_FORCE_SLOW_PATH;ENABLE_HANDLE_ZAPPING;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;4129;4245;4324;4506;4661;4701;4702;4703;4709;4714;4715;4718;4723;4724;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING="-node.8";ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;BUILDING_V8_BASE_SHARED;_CRT_RAND_S;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <OptimizeReferences>true</OptimizeReferences>
+      <StackReserveSize>2097152</StackReserveSize>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING="-node.8";ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;BUILDING_V8_BASE_SHARED;_CRT_RAND_S;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="v8.gyp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\deps\v8\src\base\address-region.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\atomic-utils.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\atomicops.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\base-export.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\bit-field.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\bits-iterator.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\bits.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\bounded-page-allocator.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\bounds.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\build_config.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\compiler-specific.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\container-utils.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\cpu.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\debug\stack_trace.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\division-by-constant.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\emulated-virtual-address-subspace.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\enum-set.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\export-template.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\file-utils.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\flags.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\free_deleter.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\functional.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\hashmap-entry.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\hashmap.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\ieee754.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\immediate-crash.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\iterator.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\lazy-instance.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\logging.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\macros.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\memory.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\bignum-dtoa.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\bignum.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\cached-powers.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\diy-fp.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\double.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\dtoa.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\fast-dtoa.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\fixed-dtoa.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\numbers\strtod.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\once.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\optional.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\overflowing-math.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\page-allocator.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\condition-variable.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\elapsed-timer.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\memory-protection-key.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\memory.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\mutex.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\platform.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\semaphore.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\time.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\wrappers.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\platform\yield-processor.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\pointer-with-payload.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\region-allocator.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\ring-buffer.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\safe_conversions.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\safe_conversions_arm_impl.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\safe_conversions_impl.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\sanitizer\asan.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\sanitizer\lsan-page-allocator.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\sanitizer\lsan-virtual-address-space.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\sanitizer\lsan.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\sanitizer\msan.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\sanitizer\tsan.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\small-vector.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\string-format.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\strings.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\sys-info.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\template-utils.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\threaded-list.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\timezone-cache.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\utils\random-number-generator.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\v8-fallthrough.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\vector.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\virtual-address-space-page-allocator.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\virtual-address-space.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\vlq-base64.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\vlq.h" />
+    <ClInclude Include="..\..\deps\v8\src\base\win32-headers.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-array-buffer.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-callbacks.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-container.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-context.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-cppgc.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-data.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-date.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-debug.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-embedder-heap.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-embedder-state-scope.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-exception.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-extension.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-external.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-fast-api-calls.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-forward.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-function-callback.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-function.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-initialization.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-internal.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-isolate.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-json.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-local-handle.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-locker.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-maybe.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-memory-span.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-message.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-microtask-queue.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-microtask.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-object.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-persistent-handle.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-primitive-object.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-primitive.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-profiler.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-promise.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-proxy.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-regexp.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-script.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-snapshot.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-statistics.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-template.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-traced-handle.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-typed-array.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-unwinder.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-util.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-value-serializer.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-value.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-wasm.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-weak-callback-info.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-wasm-trap-handler-posix.h" />
+    <ClInclude Include="..\..\deps\v8\include\v8-wasm-trap-handler-win.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\deps\v8\src\base\bits.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\bits.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\bounded-page-allocator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\bounded-page-allocator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\cpu.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\cpu.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\debug\stack_trace.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\debug\stack_trace.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\division-by-constant.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\division-by-constant.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\emulated-virtual-address-subspace.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\emulated-virtual-address-subspace.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\file-utils.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\file-utils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\ieee754.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\ieee754.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\logging.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\logging.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\numbers\bignum-dtoa.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\numbers\bignum-dtoa.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\numbers\bignum.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\numbers\bignum.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\numbers\cached-powers.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\numbers\cached-powers.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\numbers\diy-fp.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\numbers\diy-fp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\numbers\dtoa.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\numbers\dtoa.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\numbers\fast-dtoa.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\numbers\fast-dtoa.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\numbers\fixed-dtoa.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\numbers\fixed-dtoa.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\numbers\strtod.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\numbers\strtod.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\once.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\once.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\page-allocator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\page-allocator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\platform\condition-variable.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\platform\condition-variable.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\platform\memory-protection-key.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\platform\memory-protection-key.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\platform\mutex.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\platform\mutex.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\platform\semaphore.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\platform\semaphore.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\platform\time.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\platform\time.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\region-allocator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\region-allocator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\sanitizer\lsan-page-allocator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\sanitizer\lsan-page-allocator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\sanitizer\lsan-virtual-address-space.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\sanitizer\lsan-virtual-address-space.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\strings.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\strings.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\sys-info.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\sys-info.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\utils\random-number-generator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\utils\random-number-generator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\virtual-address-space-page-allocator.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\virtual-address-space-page-allocator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\virtual-address-space.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\virtual-address-space.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\vlq-base64.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\vlq-base64.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\debug\stack_trace_win.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\debug\stack_trace_win.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\base\platform\platform-win32.cc">
+      <ObjectFileName>$(IntDir)\deps\v8\src\base\platform\platform-win32.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="v8_headers.vcxproj">
+      <Project>{451D6ED8-7491-6B1B-3245-56DD59394251}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

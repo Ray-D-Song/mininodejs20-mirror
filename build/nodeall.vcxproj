@@ -1,0 +1,1140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{a05f5d6b-666c-4c57-aa31-1bef5dd90f0d}</ProjectGuid>
+    <RootNamespace>nodeall</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <IntDir>$(ProjectDir)..\build\out\obj\release\node</IntDir>
+    <OutDir>$(ProjectDir)..\build\out\release\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <IntDir>$(ProjectDir)..\build\out\obj\debug\node</IntDir>
+    <OutDir>$(ProjectDir)..\build\out\debug\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;NODE_ARCH="x64";NODE_WANT_INTERNALS=1;V8_DEPRECATION_WARNINGS=1;NODE_OPENSSL_SYSTEM_CERT_PATH="";NODE_USE_NODE_CODE_CACHE=1;HAVE_INSPECTOR=1;FD_SETSIZE=1024;NODE_PLATFORM="win32";NOMINMAX;_UNICODE=1;NODE_USE_V8_PLATFORM=1;NODE_V8_SHARED_RO_HEAP;NO_NODE_HAVE_I18N_SUPPORT=1;HAVE_OPENSSL=1;OPENSSL_API_COMPAT=0x10100000L;BASE64_STATIC_DEFINE;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;NGHTTP2_STATICLIB;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;NGTCP2_STATICLIB;NGHTTP3_STATICLIB;HAVE_SSSE3;HAVE_SSSE41;HAVE_SSSE42;%(PreprocessorDefinitions);_DEBUG;_CONSOLE</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\tools\msvs\pch;$(ProjectDir)..\src;$(OutDir)obj\global_intermediate;$(OutDir)obj\global_intermediate\include;$(OutDir)obj\global_intermediate\src;$(ProjectDir)..\deps\base64\base64\include;$(ProjectDir)..\deps\googletest\include;$(ProjectDir)..\deps\histogram\src;$(ProjectDir)..\deps\uvwasi\include;$(ProjectDir)..\deps\simdutf;$(ProjectDir)..\deps\miniv8\include;$(ProjectDir)..\deps\icu-small\source\i18n;$(ProjectDir)..\deps\icu-small\source\common;$(ProjectDir)..\deps\zlib;$(ProjectDir)..\deps\llhttp\include;$(ProjectDir)..\deps\cares\include;$(ProjectDir)..\deps\uv\include;$(ProjectDir)..\deps\nghttp2\lib\includes;$(ProjectDir)..\deps\brotli\c\include;$(ProjectDir)..\deps\openssl\openssl\include;$(ProjectDir)..\deps\openssl\openssl\crypto\include;$(ProjectDir)..\deps\openssl\config\archs\VC-WIN64A\no-asm\include;$(ProjectDir)..\deps\openssl\config\archs\VC-WIN64A\no-asm;$(ProjectDir)..\deps\ngtcp2;$(ProjectDir)..\deps\ngtcp2\ngtcp2\lib\includes;$(ProjectDir)..\deps\ngtcp2\ngtcp2\crypto\includes;$(ProjectDir)..\deps\ngtcp2\ngtcp2\crypto;$(ProjectDir)..\deps\ngtcp2\nghttp3\lib\includes;$(ProjectDir)..\out\Release\obj\global_intermediate\src;$(ProjectDir)..\out\Release\obj\global_intermediate;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>node_pch.h</ForcedIncludeFiles>
+      <PrecompiledHeaderFile>node_pch.h</PrecompiledHeaderFile>
+      <DisableSpecificWarnings>4251;4275;</DisableSpecificWarnings>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)out\debug\</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libuv.lib;openssl.lib;zlib.lib;cares.lib;Ws2_32.lib;Dbghelp.lib;Crypt32.lib;Iphlpapi.lib;Psapi.lib;Userenv.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(ProjectDir)out\debug\$(TargetName)$(TargetExt)</OutputFile>
+      <ProgramDatabaseFile>$(ProjectDir)out\debug\$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;NODE_ARCH="x64";NODE_WANT_INTERNALS=1;V8_DEPRECATION_WARNINGS=1;NODE_OPENSSL_SYSTEM_CERT_PATH="";NODE_USE_NODE_CODE_CACHE=1;HAVE_INSPECTOR=1;FD_SETSIZE=1024;NODE_PLATFORM="win32";NOMINMAX;_UNICODE=1;NODE_USE_V8_PLATFORM=1;NODE_V8_SHARED_RO_HEAP;NO_NODE_HAVE_I18N_SUPPORT=1;HAVE_OPENSSL=1;OPENSSL_API_COMPAT=0x10100000L;BASE64_STATIC_DEFINE;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;NGHTTP2_STATICLIB;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;NGTCP2_STATICLIB;NGHTTP3_STATICLIB;HAVE_SSSE3;HAVE_SSSE41;HAVE_SSSE42;%(PreprocessorDefinitions);NDEBUG;_CONSOLE</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\tools\msvs\pch;$(ProjectDir)..\src;$(OutDir)obj\global_intermediate;$(OutDir)obj\global_intermediate\include;$(OutDir)obj\global_intermediate\src;$(ProjectDir)..\deps\base64\base64\include;$(ProjectDir)..\deps\googletest\include;$(ProjectDir)..\deps\histogram\src;$(ProjectDir)..\deps\uvwasi\include;$(ProjectDir)..\deps\simdutf;$(ProjectDir)..\deps\miniv8\include;$(ProjectDir)..\deps\icu-small\source\i18n;$(ProjectDir)..\deps\icu-small\source\common;$(ProjectDir)..\deps\zlib;$(ProjectDir)..\deps\llhttp\include;$(ProjectDir)..\deps\cares\include;$(ProjectDir)..\deps\uv\include;$(ProjectDir)..\deps\nghttp2\lib\includes;$(ProjectDir)..\deps\brotli\c\include;$(ProjectDir)..\deps\openssl\openssl\include;$(ProjectDir)..\deps\openssl\openssl\crypto\include;$(ProjectDir)..\deps\openssl\config\archs\VC-WIN64A\no-asm\include;$(ProjectDir)..\deps\openssl\config\archs\VC-WIN64A\no-asm;$(ProjectDir)..\deps\ngtcp2;$(ProjectDir)..\deps\ngtcp2\ngtcp2\lib\includes;$(ProjectDir)..\deps\ngtcp2\ngtcp2\crypto\includes;$(ProjectDir)..\deps\ngtcp2\ngtcp2\crypto;$(ProjectDir)..\deps\ngtcp2\nghttp3\lib\includes;$(ProjectDir)..\out\Release\obj\global_intermediate\src;$(ProjectDir)..\out\Release\obj\global_intermediate;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>node_pch.h</ForcedIncludeFiles>
+      <DisableSpecificWarnings>4251;4275;</DisableSpecificWarnings>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <OutputFile>$(ProjectDir)out\release\$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>$(ProjectDir)out\release\</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libuv.lib;openssl.lib;zlib.lib;cares.lib;Ws2_32.lib;Dbghelp.lib;Crypt32.lib;Iphlpapi.lib;Psapi.lib;Userenv.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <ProgramDatabaseFile>$(ProjectDir)out\release\$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\deps\base64\base64\lib\arch\generic\codec.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\base64\base64\lib\codec_choose.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\base64\base64\lib\lib.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\base64\base64\lib\tables\tables.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\common\constants.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\common\context.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\common\dictionary.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\common\platform.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\common\transform.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\dec\bit_reader.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\dec\decode.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\dec\huffman.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\dec\state.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\backward_references.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\backward_references_hq.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\bit_cost.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\block_splitter.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\brotli_bit_stream.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\cluster.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\command.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\compress_fragment.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\compress_fragment_two_pass.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\dictionary_hash.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\encode.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\encoder_dict.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\entropy_encode.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\fast_log.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\histogram_brotli.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\literal_cost.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\memory.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\metablock.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\static_dict.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\brotli\c\enc\utf8_util.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\histogram\src\hdr_histogram.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\llhttp\src\api.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\llhttp\src\http.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\llhttp\src\llhttp.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\cutils.c">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\EmptyCFun.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\libregexp.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\libunicode.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\MiniV8Api.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\MiniV8Impl.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\qjsUtil.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\quickjs-libc.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\miniv8\src\quickjs.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_buf.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_callbacks.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_debug.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_extpri.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_frame.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_hd.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_hd_huffman.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_hd_huffman_data.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_helper.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_http.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_map.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_mem.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_npn.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_option.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_outbound_item.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_pq.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_priority_spec.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_queue.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_rcbuf.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_session.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_stream.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_submit.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\nghttp2\lib\nghttp2_version.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\simdutf\simdutf.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\uvwasi\src\clocks.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\uvwasi\src\fd_table.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\uvwasi\src\path_resolver.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\uvwasi\src\poll_oneoff.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\uvwasi\src\uvwasi.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\uvwasi\src\uv_mapping.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\uvwasi\src\wasi_rights.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\deps\uvwasi\src\wasi_serdes.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\out\Release\obj\global_intermediate\node_javascript.cc" />
+    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.cpp" />
+    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.cpp" />
+    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.cpp" />
+    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Protocol.cpp" />
+    <ClCompile Include="..\src\api\async_resource.cc" />
+    <ClCompile Include="..\src\api\callback.cc" />
+    <ClCompile Include="..\src\api\embed_helpers.cc" />
+    <ClCompile Include="..\src\api\encoding.cc" />
+    <ClCompile Include="..\src\api\environment.cc" />
+    <ClCompile Include="..\src\api\exceptions.cc" />
+    <ClCompile Include="..\src\api\hooks.cc" />
+    <ClCompile Include="..\src\api\utils.cc" />
+    <ClCompile Include="..\src\async_wrap.cc" />
+    <ClCompile Include="..\src\base_object.cc" />
+    <ClCompile Include="..\src\cares_wrap.cc" />
+    <ClCompile Include="..\src\cleanup_queue.cc" />
+    <ClCompile Include="..\src\connection_wrap.cc" />
+    <ClCompile Include="..\src\connect_wrap.cc" />
+    <ClCompile Include="..\src\crypto\crypto_aes.cc" />
+    <ClCompile Include="..\src\crypto\crypto_bio.cc" />
+    <ClCompile Include="..\src\crypto\crypto_cipher.cc" />
+    <ClCompile Include="..\src\crypto\crypto_clienthello.cc" />
+    <ClCompile Include="..\src\crypto\crypto_common.cc" />
+    <ClCompile Include="..\src\crypto\crypto_context.cc" />
+    <ClCompile Include="..\src\crypto\crypto_dh.cc" />
+    <ClCompile Include="..\src\crypto\crypto_dsa.cc" />
+    <ClCompile Include="..\src\crypto\crypto_ec.cc" />
+    <ClCompile Include="..\src\crypto\crypto_hash.cc" />
+    <ClCompile Include="..\src\crypto\crypto_hkdf.cc" />
+    <ClCompile Include="..\src\crypto\crypto_hmac.cc" />
+    <ClCompile Include="..\src\crypto\crypto_keygen.cc" />
+    <ClCompile Include="..\src\crypto\crypto_keys.cc" />
+    <ClCompile Include="..\src\crypto\crypto_pbkdf2.cc" />
+    <ClCompile Include="..\src\crypto\crypto_random.cc" />
+    <ClCompile Include="..\src\crypto\crypto_rsa.cc" />
+    <ClCompile Include="..\src\crypto\crypto_scrypt.cc" />
+    <ClCompile Include="..\src\crypto\crypto_sig.cc" />
+    <ClCompile Include="..\src\crypto\crypto_spkac.cc" />
+    <ClCompile Include="..\src\crypto\crypto_timing.cc" />
+    <ClCompile Include="..\src\crypto\crypto_tls.cc" />
+    <ClCompile Include="..\src\crypto\crypto_util.cc" />
+    <ClCompile Include="..\src\crypto\crypto_x509.cc" />
+    <ClCompile Include="..\src\debug_utils.cc" />
+    <ClCompile Include="..\src\env.cc" />
+    <ClCompile Include="..\src\fs_event_wrap.cc" />
+    <ClCompile Include="..\src\handle_wrap.cc" />
+    <ClCompile Include="..\src\heap_utils.cc" />
+    <ClCompile Include="..\src\histogram.cc" />
+    <ClCompile Include="..\src\inspector\main_thread_interface.cc" />
+    <ClCompile Include="..\src\inspector\node_string.cc" />
+    <ClCompile Include="..\src\inspector\runtime_agent.cc" />
+    <ClCompile Include="..\src\inspector\tracing_agent.cc" />
+    <ClCompile Include="..\src\inspector\worker_agent.cc" />
+    <ClCompile Include="..\src\inspector\worker_inspector.cc" />
+    <ClCompile Include="..\src\inspector_agent.cc" />
+    <ClCompile Include="..\src\inspector_io.cc" />
+    <ClCompile Include="..\src\inspector_js_api.cc" />
+    <ClCompile Include="..\src\inspector_profiler.cc" />
+    <ClCompile Include="..\src\inspector_socket.cc" />
+    <ClCompile Include="..\src\inspector_socket_server.cc" />
+    <ClCompile Include="..\src\json_utils.cc" />
+    <ClCompile Include="..\src\js_native_api_v8.cc" />
+    <ClCompile Include="..\src\js_stream.cc" />
+    <ClCompile Include="..\src\js_udp_wrap.cc" />
+    <ClCompile Include="..\src\large_pages\node_large_page.cc" />
+    <ClCompile Include="..\src\module_wrap.cc" />
+    <ClCompile Include="..\src\node.cc" />
+    <ClCompile Include="..\src\node_api.cc" />
+    <ClCompile Include="..\src\node_binding.cc" />
+    <ClCompile Include="..\src\node_blob.cc" />
+    <ClCompile Include="..\src\node_buffer.cc" />
+    <ClCompile Include="..\src\node_builtins.cc" />
+    <ClCompile Include="..\src\node_config.cc" />
+    <ClCompile Include="..\src\node_constants.cc" />
+    <ClCompile Include="..\src\node_contextify.cc" />
+    <ClCompile Include="..\src\node_credentials.cc" />
+    <ClCompile Include="..\src\node_crypto.cc" />
+    <ClCompile Include="..\src\node_dir.cc" />
+    <ClCompile Include="..\src\node_env_var.cc" />
+    <ClCompile Include="..\src\node_errors.cc" />
+    <ClCompile Include="..\src\node_external_reference.cc" />
+    <ClCompile Include="..\src\node_file.cc" />
+    <ClCompile Include="..\src\node_http2.cc" />
+    <ClCompile Include="..\src\node_http_parser.cc" />
+    <ClCompile Include="..\src\node_i18n.cc" />
+    <ClCompile Include="..\src\node_main.cc" />
+    <ClCompile Include="..\src\node_main_instance.cc" />
+    <ClCompile Include="..\src\node_messaging.cc" />
+    <ClCompile Include="..\src\node_metadata.cc" />
+    <ClCompile Include="..\src\node_options.cc" />
+    <ClCompile Include="..\src\node_os.cc" />
+    <ClCompile Include="..\src\node_perf.cc" />
+    <ClCompile Include="..\src\node_platform.cc" />
+    <ClCompile Include="..\src\node_postmortem_metadata.cc" />
+    <ClCompile Include="..\src\node_process_events.cc" />
+    <ClCompile Include="..\src\node_process_methods.cc" />
+    <ClCompile Include="..\src\node_process_object.cc" />
+    <ClCompile Include="..\src\node_realm.cc" />
+    <ClCompile Include="..\src\node_report.cc" />
+    <ClCompile Include="..\src\node_report_module.cc" />
+    <ClCompile Include="..\src\node_report_utils.cc" />
+    <ClCompile Include="..\src\node_serdes.cc" />
+    <ClCompile Include="..\src\node_shadow_realm.cc" />
+    <ClCompile Include="..\src\node_snapshotable.cc" />
+    <ClCompile Include="..\src\node_sockaddr.cc" />
+    <ClCompile Include="..\src\node_stat_watcher.cc" />
+    <ClCompile Include="..\src\node_symbols.cc" />
+    <ClCompile Include="..\src\node_task_queue.cc" />
+    <ClCompile Include="..\src\node_trace_events.cc" />
+    <ClCompile Include="..\src\node_types.cc" />
+    <ClCompile Include="..\src\node_url.cc" />
+    <ClCompile Include="..\src\node_url_tables.cc" />
+    <ClCompile Include="..\src\node_util.cc" />
+    <ClCompile Include="..\src\node_v8.cc" />
+    <ClCompile Include="..\src\node_wasi.cc" />
+    <ClCompile Include="..\src\node_wasm_web_api.cc" />
+    <ClCompile Include="..\src\node_watchdog.cc" />
+    <ClCompile Include="..\src\node_worker.cc" />
+    <ClCompile Include="..\src\node_zlib.cc" />
+    <ClCompile Include="..\src\pipe_wrap.cc" />
+    <ClCompile Include="..\src\process_wrap.cc" />
+    <ClCompile Include="..\src\signal_wrap.cc" />
+    <ClCompile Include="..\src\spawn_sync.cc" />
+    <ClCompile Include="..\src\stream_base.cc" />
+    <ClCompile Include="..\src\stream_pipe.cc" />
+    <ClCompile Include="..\src\stream_wrap.cc" />
+    <ClCompile Include="..\src\string_bytes.cc" />
+    <ClCompile Include="..\src\string_decoder.cc" />
+    <ClCompile Include="..\src\tcp_wrap.cc" />
+    <ClCompile Include="..\src\timers.cc" />
+    <ClCompile Include="..\src\timer_wrap.cc" />
+    <ClCompile Include="..\src\tracing\agent.cc" />
+    <ClCompile Include="..\src\tracing\node_trace_buffer.cc" />
+    <ClCompile Include="..\src\tracing\node_trace_writer.cc" />
+    <ClCompile Include="..\src\tracing\traced_value.cc" />
+    <ClCompile Include="..\src\tracing\trace_event.cc" />
+    <ClCompile Include="..\src\tty_wrap.cc" />
+    <ClCompile Include="..\src\udp_wrap.cc" />
+    <ClCompile Include="..\src\util.cc" />
+    <ClCompile Include="..\src\uv.cc" />
+    <ClCompile Include="..\tools\msvs\pch\node_pch.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="nodeall.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\deps\base64\base64\lib\codecs.h" />
+    <ClInclude Include="..\deps\base64\base64\lib\config.h" />
+    <ClInclude Include="..\deps\base64\base64\lib\env.h" />
+    <ClInclude Include="..\deps\base64\base64\lib\tables\tables.h" />
+    <ClInclude Include="..\deps\base64\base64\lib\tables\table_dec_32bit.h" />
+    <ClInclude Include="..\deps\base64\base64\lib\tables\table_enc_12bit.h" />
+    <ClInclude Include="..\deps\brotli\c\common\constants.h" />
+    <ClInclude Include="..\deps\brotli\c\common\context.h" />
+    <ClInclude Include="..\deps\brotli\c\common\dictionary.h" />
+    <ClInclude Include="..\deps\brotli\c\common\platform.h" />
+    <ClInclude Include="..\deps\brotli\c\common\transform.h" />
+    <ClInclude Include="..\deps\brotli\c\common\version.h" />
+    <ClInclude Include="..\deps\brotli\c\dec\bit_reader.h" />
+    <ClInclude Include="..\deps\brotli\c\dec\huffman.h" />
+    <ClInclude Include="..\deps\brotli\c\dec\prefix.h" />
+    <ClInclude Include="..\deps\brotli\c\dec\state.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\backward_references.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\backward_references_hq.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\backward_references_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\bit_cost.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\bit_cost_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\block_encoder_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\block_splitter.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\block_splitter_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\brotli_bit_stream.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\cluster.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\cluster_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\command.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\compress_fragment.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\compress_fragment_two_pass.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\dictionary_hash.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\encoder_dict.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\entropy_encode.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\entropy_encode_static.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\fast_log.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\find_match_length.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\hash.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\hash_composite_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\hash_forgetful_chain_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\hash_longest_match64_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\hash_longest_match_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\hash_longest_match_quickly_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\hash_rolling_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\hash_to_binary_tree_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\histogram.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\histogram_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\literal_cost.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\memory.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\metablock.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\metablock_inc.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\params.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\prefix.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\quality.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\ringbuffer.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\static_dict.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\static_dict_lut.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\utf8_util.h" />
+    <ClInclude Include="..\deps\brotli\c\enc\write_bits.h" />
+    <ClInclude Include="..\deps\brotli\c\include\brotli\decode.h" />
+    <ClInclude Include="..\deps\brotli\c\include\brotli\encode.h" />
+    <ClInclude Include="..\deps\brotli\c\include\brotli\port.h" />
+    <ClInclude Include="..\deps\brotli\c\include\brotli\types.h" />
+    <ClInclude Include="..\deps\histogram\src\hdr_atomic.h" />
+    <ClInclude Include="..\deps\histogram\src\hdr_histogram.h" />
+    <ClInclude Include="..\deps\llhttp\include\llhttp.h" />
+    <ClInclude Include="..\deps\miniv8\src\cutils.h" />
+    <ClInclude Include="..\deps\miniv8\src\libbf.h" />
+    <ClInclude Include="..\deps\miniv8\src\libregexp-opcode.h" />
+    <ClInclude Include="..\deps\miniv8\src\libregexp.h" />
+    <ClInclude Include="..\deps\miniv8\src\libunicode-table.h" />
+    <ClInclude Include="..\deps\miniv8\src\libunicode.h" />
+    <ClInclude Include="..\deps\miniv8\src\list.h" />
+    <ClInclude Include="..\deps\miniv8\src\MiniV8Api.h" />
+    <ClInclude Include="..\deps\miniv8\src\quickjs-atom.h" />
+    <ClInclude Include="..\deps\miniv8\src\quickjs-libc.h" />
+    <ClInclude Include="..\deps\miniv8\src\quickjs-opcode.h" />
+    <ClInclude Include="..\deps\miniv8\src\quickjs.h" />
+    <ClInclude Include="..\deps\miniv8\src\unicode_gen_def.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\includes\nghttp2\nghttp2.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\includes\nghttp2\nghttp2ver.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_buf.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_callbacks.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_debug.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_extpri.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_frame.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_hd.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_hd_huffman.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_helper.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_http.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_int.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_map.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_mem.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_net.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_npn.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_option.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_outbound_item.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_pq.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_priority_spec.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_queue.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_rcbuf.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_session.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_stream.h" />
+    <ClInclude Include="..\deps\nghttp2\lib\nghttp2_submit.h" />
+    <ClInclude Include="..\deps\simdutf\simdutf.h" />
+    <ClInclude Include="..\deps\uvwasi\include\uvwasi.h" />
+    <ClInclude Include="..\deps\uvwasi\include\wasi_serdes.h" />
+    <ClInclude Include="..\deps\uvwasi\include\wasi_types.h" />
+    <ClInclude Include="..\deps\uvwasi\src\clocks.h" />
+    <ClInclude Include="..\deps\uvwasi\src\debug.h" />
+    <ClInclude Include="..\deps\uvwasi\src\fd_table.h" />
+    <ClInclude Include="..\deps\uvwasi\src\path_resolver.h" />
+    <ClInclude Include="..\deps\uvwasi\src\poll_oneoff.h" />
+    <ClInclude Include="..\deps\uvwasi\src\uvwasi_alloc.h" />
+    <ClInclude Include="..\deps\uvwasi\src\uv_mapping.h" />
+    <ClInclude Include="..\deps\uvwasi\src\wasi_rights.h" />
+    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\base_string_adapter.h" />
+    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Forward.h" />
+    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.h" />
+    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.h" />
+    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.h" />
+    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Protocol.h" />
+    <ClInclude Include="..\src\acorn_version.h" />
+    <ClInclude Include="..\src\aliased_buffer.h" />
+    <ClInclude Include="..\src\aliased_struct-inl.h" />
+    <ClInclude Include="..\src\aliased_struct.h" />
+    <ClInclude Include="..\src\async_wrap-inl.h" />
+    <ClInclude Include="..\src\async_wrap.h" />
+    <ClInclude Include="..\src\base64-inl.h" />
+    <ClInclude Include="..\src\base64.h" />
+    <ClInclude Include="..\src\base_object-inl.h" />
+    <ClInclude Include="..\src\base_object.h" />
+    <ClInclude Include="..\src\callback_queue-inl.h" />
+    <ClInclude Include="..\src\callback_queue.h" />
+    <ClInclude Include="..\src\cares_wrap.h" />
+    <ClInclude Include="..\src\cleanup_queue-inl.h" />
+    <ClInclude Include="..\src\cleanup_queue.h" />
+    <ClInclude Include="..\src\connection_wrap.h" />
+    <ClInclude Include="..\src\connect_wrap.h" />
+    <ClInclude Include="..\src\crypto\crypto_aes.h" />
+    <ClInclude Include="..\src\crypto\crypto_bio.h" />
+    <ClInclude Include="..\src\crypto\crypto_cipher.h" />
+    <ClInclude Include="..\src\crypto\crypto_clienthello-inl.h" />
+    <ClInclude Include="..\src\crypto\crypto_clienthello.h" />
+    <ClInclude Include="..\src\crypto\crypto_common.h" />
+    <ClInclude Include="..\src\crypto\crypto_context.h" />
+    <ClInclude Include="..\src\crypto\crypto_dh.h" />
+    <ClInclude Include="..\src\crypto\crypto_dsa.h" />
+    <ClInclude Include="..\src\crypto\crypto_ec.h" />
+    <ClInclude Include="..\src\crypto\crypto_hash.h" />
+    <ClInclude Include="..\src\crypto\crypto_hkdf.h" />
+    <ClInclude Include="..\src\crypto\crypto_hmac.h" />
+    <ClInclude Include="..\src\crypto\crypto_keygen.h" />
+    <ClInclude Include="..\src\crypto\crypto_keys.h" />
+    <ClInclude Include="..\src\crypto\crypto_pbkdf2.h" />
+    <ClInclude Include="..\src\crypto\crypto_random.h" />
+    <ClInclude Include="..\src\crypto\crypto_rsa.h" />
+    <ClInclude Include="..\src\crypto\crypto_scrypt.h" />
+    <ClInclude Include="..\src\crypto\crypto_sig.h" />
+    <ClInclude Include="..\src\crypto\crypto_spkac.h" />
+    <ClInclude Include="..\src\crypto\crypto_timing.h" />
+    <ClInclude Include="..\src\crypto\crypto_tls.h" />
+    <ClInclude Include="..\src\crypto\crypto_util.h" />
+    <ClInclude Include="..\src\crypto\crypto_x509.h" />
+    <ClInclude Include="..\src\debug_utils-inl.h" />
+    <ClInclude Include="..\src\debug_utils.h" />
+    <ClInclude Include="..\src\diagnosticfilename-inl.h" />
+    <ClInclude Include="..\src\env-inl.h" />
+    <ClInclude Include="..\src\env.h" />
+    <ClInclude Include="..\src\env_properties.h" />
+    <ClInclude Include="..\src\handle_wrap.h" />
+    <ClInclude Include="..\src\histogram-inl.h" />
+    <ClInclude Include="..\src\histogram.h" />
+    <ClInclude Include="..\src\inspector\main_thread_interface.h" />
+    <ClInclude Include="..\src\inspector\node_string.h" />
+    <ClInclude Include="..\src\inspector\runtime_agent.h" />
+    <ClInclude Include="..\src\inspector\tracing_agent.h" />
+    <ClInclude Include="..\src\inspector\worker_agent.h" />
+    <ClInclude Include="..\src\inspector\worker_inspector.h" />
+    <ClInclude Include="..\src\inspector_agent.h" />
+    <ClInclude Include="..\src\inspector_io.h" />
+    <ClInclude Include="..\src\inspector_profiler.h" />
+    <ClInclude Include="..\src\inspector_socket.h" />
+    <ClInclude Include="..\src\inspector_socket_server.h" />
+    <ClInclude Include="..\src\json_utils.h" />
+    <ClInclude Include="..\src\js_native_api.h" />
+    <ClInclude Include="..\src\js_native_api_types.h" />
+    <ClInclude Include="..\src\js_native_api_v8.h" />
+    <ClInclude Include="..\src\js_native_api_v8_internals.h" />
+    <ClInclude Include="..\src\js_stream.h" />
+    <ClInclude Include="..\src\large_pages\node_large_page.h" />
+    <ClInclude Include="..\src\memory_tracker-inl.h" />
+    <ClInclude Include="..\src\memory_tracker.h" />
+    <ClInclude Include="..\src\module_wrap.h" />
+    <ClInclude Include="..\src\node.h" />
+    <ClInclude Include="..\src\node_api.h" />
+    <ClInclude Include="..\src\node_api_internals.h" />
+    <ClInclude Include="..\src\node_api_types.h" />
+    <ClInclude Include="..\src\node_binding.h" />
+    <ClInclude Include="..\src\node_blob.h" />
+    <ClInclude Include="..\src\node_bob-inl.h" />
+    <ClInclude Include="..\src\node_bob.h" />
+    <ClInclude Include="..\src\node_buffer.h" />
+    <ClInclude Include="..\src\node_builtins.h" />
+    <ClInclude Include="..\src\node_constants.h" />
+    <ClInclude Include="..\src\node_contextify.h" />
+    <ClInclude Include="..\src\node_context_data.h" />
+    <ClInclude Include="..\src\node_crypto.h" />
+    <ClInclude Include="..\src\node_dir.h" />
+    <ClInclude Include="..\src\node_errors.h" />
+    <ClInclude Include="..\src\node_exit_code.h" />
+    <ClInclude Include="..\src\node_external_reference.h" />
+    <ClInclude Include="..\src\node_file-inl.h" />
+    <ClInclude Include="..\src\node_file.h" />
+    <ClInclude Include="..\src\node_http2.h" />
+    <ClInclude Include="..\src\node_http2_state.h" />
+    <ClInclude Include="..\src\node_http_common-inl.h" />
+    <ClInclude Include="..\src\node_http_common.h" />
+    <ClInclude Include="..\src\node_i18n.h" />
+    <ClInclude Include="..\src\node_internals.h" />
+    <ClInclude Include="..\src\node_main_instance.h" />
+    <ClInclude Include="..\src\node_mem-inl.h" />
+    <ClInclude Include="..\src\node_mem.h" />
+    <ClInclude Include="..\src\node_messaging.h" />
+    <ClInclude Include="..\src\node_metadata.h" />
+    <ClInclude Include="..\src\node_mutex.h" />
+    <ClInclude Include="..\src\node_object_wrap.h" />
+    <ClInclude Include="..\src\node_options-inl.h" />
+    <ClInclude Include="..\src\node_options.h" />
+    <ClInclude Include="..\src\node_perf.h" />
+    <ClInclude Include="..\src\node_perf_common.h" />
+    <ClInclude Include="..\src\node_platform.h" />
+    <ClInclude Include="..\src\node_process-inl.h" />
+    <ClInclude Include="..\src\node_process.h" />
+    <ClInclude Include="..\src\node_realm-inl.h" />
+    <ClInclude Include="..\src\node_realm.h" />
+    <ClInclude Include="..\src\node_report.h" />
+    <ClInclude Include="..\src\node_revert.h" />
+    <ClInclude Include="..\src\node_root_certs.h" />
+    <ClInclude Include="..\src\node_shadow_realm.h" />
+    <ClInclude Include="..\src\node_snapshotable.h" />
+    <ClInclude Include="..\src\node_snapshot_builder.h" />
+    <ClInclude Include="..\src\node_sockaddr-inl.h" />
+    <ClInclude Include="..\src\node_sockaddr.h" />
+    <ClInclude Include="..\src\node_stat_watcher.h" />
+    <ClInclude Include="..\src\node_union_bytes.h" />
+    <ClInclude Include="..\src\node_url.h" />
+    <ClInclude Include="..\src\node_util.h" />
+    <ClInclude Include="..\src\node_v8.h" />
+    <ClInclude Include="..\src\node_v8_platform-inl.h" />
+    <ClInclude Include="..\src\node_version.h" />
+    <ClInclude Include="..\src\node_wasi.h" />
+    <ClInclude Include="..\src\node_wasm_web_api.h" />
+    <ClInclude Include="..\src\node_watchdog.h" />
+    <ClInclude Include="..\src\node_worker.h" />
+    <ClInclude Include="..\src\pipe_wrap.h" />
+    <ClInclude Include="..\src\req_wrap-inl.h" />
+    <ClInclude Include="..\src\req_wrap.h" />
+    <ClInclude Include="..\src\spawn_sync.h" />
+    <ClInclude Include="..\src\stream_base-inl.h" />
+    <ClInclude Include="..\src\stream_base.h" />
+    <ClInclude Include="..\src\stream_pipe.h" />
+    <ClInclude Include="..\src\stream_wrap.h" />
+    <ClInclude Include="..\src\string_bytes.h" />
+    <ClInclude Include="..\src\string_decoder-inl.h" />
+    <ClInclude Include="..\src\string_decoder.h" />
+    <ClInclude Include="..\src\string_search.h" />
+    <ClInclude Include="..\src\tcp_wrap.h" />
+    <ClInclude Include="..\src\threadpoolwork-inl.h" />
+    <ClInclude Include="..\src\timer_wrap-inl.h" />
+    <ClInclude Include="..\src\timer_wrap.h" />
+    <ClInclude Include="..\src\tracing\agent.h" />
+    <ClInclude Include="..\src\tracing\node_trace_buffer.h" />
+    <ClInclude Include="..\src\tracing\node_trace_writer.h" />
+    <ClInclude Include="..\src\tracing\traced_value.h" />
+    <ClInclude Include="..\src\tracing\trace_event.h" />
+    <ClInclude Include="..\src\tracing\trace_event_common.h" />
+    <ClInclude Include="..\src\tty_wrap.h" />
+    <ClInclude Include="..\src\udp_wrap.h" />
+    <ClInclude Include="..\src\undici_version.h" />
+    <ClInclude Include="..\src\util-inl.h" />
+    <ClInclude Include="..\src\util.h" />
+    <ClInclude Include="..\tools\msvs\pch\node_pch.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\deps\brotli\c\common\dictionary.bin" />
+    <None Include="..\deps\brotli\c\common\dictionary.bin.br" />
+    <None Include="..\src\crypto\README.md" />
+    <None Include="..\src\inspector\node_inspector.gypi" />
+    <None Include="..\src\inspector\node_protocol.pdl" />
+    <None Include="..\src\inspector\node_protocol_config.json" />
+    <None Include="..\src\README.md" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

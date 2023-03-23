@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="$(OutDir)">
+      <UniqueIdentifier>{ECA95933-7FA6-5798-4EC4-C0CAC6DD34DE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="$(OutDir)\obj\global_intermediate">
+      <UniqueIdentifier>{14CEDE64-16A7-96A9-EF19-5C5D6085FF18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="$(OutDir)\obj\global_intermediate\generate-bytecode-output-root">
+      <UniqueIdentifier>{BFCFE04C-9B78-2DA2-CC91-7C838886ED53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="$(OutDir)\obj\global_intermediate\generate-bytecode-output-root\builtins-generated">
+      <UniqueIdentifier>{D6E21805-F925-C286-9179-55782261303C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\generate-bytecode-output-root\builtins-generated\bytecodes-builtins-list.h">
+      <Filter>$(OutDir)\obj\global_intermediate\generate-bytecode-output-root\builtins-generated</Filter>
+    </ClInclude>
+    <None Include="v8.gyp" />
+  </ItemGroup>
+</Project>

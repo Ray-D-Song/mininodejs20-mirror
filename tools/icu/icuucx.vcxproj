@@ -1,0 +1,854 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7362F535-B75C-DE03-B61F-F3D55ACA6F3A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>icuucx</RootNamespace>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+    <WindowsTargetPlatformVersion>10.0.20348.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Label="Locals">
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <ExecutablePath>$(ExecutablePath);$(MSBuildProjectDirectory)\.\bin\;$(MSBuildProjectDirectory)\.\bin\</ExecutablePath>
+    <OutDir>..\..\out\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetPath>$(OutDir)lib\$(ProjectName)$(TargetExt)</TargetPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\deps\icu-small\source\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus -std:c++17 /source-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>false</OmitFramePointers>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;U_COMMON_IMPLEMENTATION=1;U_ATTRIBUTE_DEPRECATED=;U_STATIC_IMPLEMENTATION=1;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;DEBUG;_DEBUG;V8_ENABLE_CHECKS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\deps\icu-small\source\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;U_COMMON_IMPLEMENTATION=1;U_ATTRIBUTE_DEPRECATED=;U_STATIC_IMPLEMENTATION=1;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;DEBUG;_DEBUG;V8_ENABLE_CHECKS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\deps\icu-small\source\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus -std:c++17 /source-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>Full</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;U_COMMON_IMPLEMENTATION=1;U_ATTRIBUTE_DEPRECATED=;U_STATIC_IMPLEMENTATION=1;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\deps\icu-small\source\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;U_COMMON_IMPLEMENTATION=1;U_ATTRIBUTE_DEPRECATED=;U_STATIC_IMPLEMENTATION=1;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="icu-generic.gyp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\deps\icu-small\source\common\bmpset.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\brkeng.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\bytesinkutil.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\capi_helper.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\charstr.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\charstrmap.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\cmemory.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\cpputils.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\cstr.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\cstring.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\cwchar.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\dictbe.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\dictionarydata.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\emojiprops.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\hash.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\icuplugimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\localefallback_data.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\localeprioritylist.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\localsvc.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\locbased.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\locdistance.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\loclikelysubtags.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\locmap.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\locutil.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\lsr.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\lstmbe.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\messageimpl.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\msvcres.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\mutex.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\norm2allmodes.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\norm2_nfc_data.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\normalizer2impl.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\patternprops.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\pluralmap.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\propname.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\propname_data.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\propsvec.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\punycode.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\putilimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\rbbidata.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\rbbinode.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\rbbirb.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\rbbirpt.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\rbbiscan.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\rbbisetb.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\rbbitblb.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\rbbi_cache.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\resource.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\restrace.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ruleiter.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\serv.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\servloc.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\servnotf.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\sharedobject.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\sprpimpl.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\static_unicode_sets.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uarrsort.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uassert.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ubidiimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ubidi_props.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ubidi_props_data.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ubrkimpl.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucase.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucasemap_imp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucase_props_data.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uchar_props_data.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucln.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucln_cmn.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucln_imp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucmndata.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucnvmbcs.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucnv_bld.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucnv_cnv.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucnv_ext.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucnv_imp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucnv_io.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucol_data.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucol_swp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucptrie_impl.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ucurrimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\udatamem.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\udataswp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uelement.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uenumimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uhash.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uinvchar.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ulayout_props.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ulist.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ulocimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\umapfile.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\umutex.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\unifiedcache.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uniquecharstr.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\unisetspan.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\unistrappender.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\unormimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uposixdefs.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uprops.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uresdata.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uresimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ureslocs.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\usc_impl.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uset_imp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ustrenum.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ustrfmt.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ustr_cnv.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\ustr_imp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\util.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\utracimp.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\utrie.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\utrie2.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\utrie2_impl.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\utypeinfo.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uvector.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uvectr32.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\uvectr64.h" />
+    <ClInclude Include="..\..\deps\icu-small\source\common\wintz.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\deps\icu-small\source\common\appendable.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\appendable.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\bmpset.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\bmpset.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\brkeng.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\brkeng.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\brkiter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\brkiter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\bytesinkutil.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\bytesinkutil.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\bytestream.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\bytestream.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\bytestrie.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\bytestrie.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\bytestriebuilder.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\bytestriebuilder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\bytestrieiterator.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\bytestrieiterator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\caniter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\caniter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\characterproperties.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\characterproperties.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\chariter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\chariter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\charstr.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\charstr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\cmemory.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\cmemory.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\cstr.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\cstr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\cstring.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\cstring.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\cwchar.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\cwchar.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\dictbe.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\dictbe.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\dictionarydata.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\dictionarydata.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\dtintrv.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\dtintrv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\edits.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\edits.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\emojiprops.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\emojiprops.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\errorcode.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\errorcode.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\filteredbrk.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\filteredbrk.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\filterednormalizer2.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\filterednormalizer2.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\icudataver.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\icudataver.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\icuplug.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\icuplug.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\loadednormalizer2impl.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\loadednormalizer2impl.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\localebuilder.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\localebuilder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\localematcher.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\localematcher.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\localeprioritylist.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\localeprioritylist.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locavailable.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locavailable.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locbased.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locbased.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locdispnames.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locdispnames.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locdistance.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locdistance.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locdspnm.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locdspnm.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locid.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locid.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\loclikely.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\loclikely.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\loclikelysubtags.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\loclikelysubtags.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locmap.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locmap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locresdata.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locresdata.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\locutil.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\locutil.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\lsr.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\lsr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\lstmbe.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\lstmbe.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\messagepattern.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\messagepattern.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\normalizer2.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\normalizer2.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\normalizer2impl.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\normalizer2impl.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\normlzr.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\normlzr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\parsepos.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\parsepos.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\patternprops.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\patternprops.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\pluralmap.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\pluralmap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\propname.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\propname.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\propsvec.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\propsvec.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\punycode.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\punycode.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\putil.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\putil.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbi.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbi.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbidata.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbidata.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbinode.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbinode.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbirb.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbirb.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbiscan.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbiscan.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbisetb.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbisetb.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbistbl.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbistbl.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbitblb.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbitblb.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\rbbi_cache.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\rbbi_cache.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\resbund.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\resbund.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\resbund_cnv.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\resbund_cnv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\resource.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\resource.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\restrace.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\restrace.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ruleiter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ruleiter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\schriter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\schriter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\serv.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\serv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\servlk.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\servlk.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\servlkf.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\servlkf.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\servls.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\servls.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\servnotf.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\servnotf.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\servrbf.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\servrbf.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\servslkf.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\servslkf.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\sharedobject.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\sharedobject.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\simpleformatter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\simpleformatter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\static_unicode_sets.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\static_unicode_sets.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\stringpiece.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\stringpiece.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\stringtriebuilder.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\stringtriebuilder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uarrsort.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uarrsort.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ubidi.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ubidi.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ubidiln.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ubidiln.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ubiditransform.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ubiditransform.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ubidiwrt.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ubidiwrt.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ubidi_props.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ubidi_props.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ubrk.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ubrk.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucase.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucase.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucasemap.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucasemap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucasemap_titlecase_brkiter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucasemap_titlecase_brkiter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucat.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucat.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uchar.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uchar.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucharstrie.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucharstrie.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucharstriebuilder.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucharstriebuilder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucharstrieiterator.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucharstrieiterator.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uchriter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uchriter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucln_cmn.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucln_cmn.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucmndata.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucmndata.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv2022.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv2022.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnvbocu.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnvbocu.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnvdisp.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnvdisp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnvhz.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnvhz.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnvisci.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnvisci.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnvlat1.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnvlat1.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnvmbcs.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnvmbcs.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnvscsu.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnvscsu.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnvsel.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnvsel.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_bld.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_bld.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_cb.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_cb.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_cnv.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_cnv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_ct.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_ct.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_err.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_err.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_ext.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_ext.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_io.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_io.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_lmb.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_lmb.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_set.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_set.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_u16.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_u16.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_u32.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_u32.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_u7.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_u7.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucnv_u8.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucnv_u8.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucol_swp.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucol_swp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucptrie.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucptrie.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ucurr.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ucurr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\udata.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\udata.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\udatamem.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\udatamem.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\udataswp.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\udataswp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uenum.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uenum.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uhash.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uhash.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uhash_us.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uhash_us.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uidna.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uidna.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uinit.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uinit.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uinvchar.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uinvchar.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uiter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uiter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ulist.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ulist.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uloc.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uloc.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uloc_keytype.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uloc_keytype.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uloc_tag.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uloc_tag.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\umapfile.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\umapfile.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\umath.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\umath.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\umutablecptrie.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\umutablecptrie.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\umutex.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\umutex.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unames.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unames.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unifiedcache.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unifiedcache.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unifilt.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unifilt.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unifunct.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unifunct.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uniset.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uniset.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unisetspan.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unisetspan.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uniset_closure.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uniset_closure.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uniset_props.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uniset_props.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unistr.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unistr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unistr_case.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unistr_case.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unistr_case_locale.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unistr_case_locale.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unistr_cnv.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unistr_cnv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unistr_props.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unistr_props.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unistr_titlecase_brkiter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unistr_titlecase_brkiter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unorm.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unorm.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\unormcmp.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\unormcmp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uobject.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uobject.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uprops.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uprops.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uresbund.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uresbund.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uresdata.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uresdata.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ures_cnv.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ures_cnv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uscript.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uscript.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uscript_props.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uscript_props.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\usc_impl.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\usc_impl.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uset.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uset.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\usetiter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\usetiter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uset_props.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uset_props.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ushape.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ushape.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\usprep.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\usprep.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustack.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustack.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustrcase.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustrcase.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustrcase_locale.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustrcase_locale.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustrenum.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustrenum.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustrfmt.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustrfmt.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustring.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustring.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustrtrns.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustrtrns.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustr_cnv.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustr_cnv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustr_titlecase_brkiter.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustr_titlecase_brkiter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\ustr_wcs.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\ustr_wcs.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\utext.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\utext.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\utf_impl.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\utf_impl.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\util.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\util.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\util_props.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\util_props.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\utrace.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\utrace.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\utrie.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\utrie.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\utrie2.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\utrie2.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\utrie2_builder.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\utrie2_builder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\utrie_swap.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\utrie_swap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uts46.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uts46.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\utypes.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\utypes.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uvector.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uvector.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uvectr32.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uvectr32.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\uvectr64.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\uvectr64.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\icu-small\source\common\wintz.cpp">
+      <ObjectFileName>$(IntDir)\deps\icu-small\source\common\wintz.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="icu_implementation.vcxproj">
+      <Project>{D55221E2-5E95-4477-0DF9-5F0475549667}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="icu_uconfig.vcxproj">
+      <Project>{5D0F9DE8-EFCE-B66B-3E06-BFDD2A61D31C}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="icu_uconfig_target.vcxproj">
+      <Project>{965003B2-25D6-CEB8-6C90-88F0A71606F1}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D99D9F72-D12C-62DB-E578-901CF6265D55}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>ngtcp2</RootNamespace>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+    <WindowsTargetPlatformVersion>10.0.20348.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Label="Locals">
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <ExecutablePath>$(ExecutablePath);$(MSBuildProjectDirectory)\.\bin\;$(MSBuildProjectDirectory)\.\bin\</ExecutablePath>
+    <OutDir>..\..\out\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetPath>$(OutDir)lib\$(ProjectName)$(TargetExt)</TargetPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>.;ngtcp2\lib\includes;ngtcp2\crypto\includes;ngtcp2\lib;ngtcp2\crypto;..\openssl\openssl\include;..\openssl\openssl\crypto\include;..\openssl\config\archs\VC-WIN64A\no-asm\include;..\openssl\config\archs\VC-WIN64A\no-asm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <CompileAs>CompileAsC</CompileAs>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>false</OmitFramePointers>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>_U_=;V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;BUILDING_NGTCP2;NGTCP2_STATICLIB;_WINDOWS;HAVE_CONFIG_H;NDEBUG;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;DEBUG;_DEBUG;V8_ENABLE_CHECKS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>.;ngtcp2\lib\includes;ngtcp2\crypto\includes;ngtcp2\lib;ngtcp2\crypto;..\openssl\openssl\include;..\openssl\openssl\crypto\include;..\openssl\config\archs\VC-WIN64A\no-asm\include;..\openssl\config\archs\VC-WIN64A\no-asm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_U_=;V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;BUILDING_NGTCP2;NGTCP2_STATICLIB;_WINDOWS;HAVE_CONFIG_H;NDEBUG;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;DEBUG;_DEBUG;V8_ENABLE_CHECKS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>.;ngtcp2\lib\includes;ngtcp2\crypto\includes;ngtcp2\lib;ngtcp2\crypto;..\openssl\openssl\include;..\openssl\openssl\crypto\include;..\openssl\config\archs\VC-WIN64A\no-asm\include;..\openssl\config\archs\VC-WIN64A\no-asm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <CompileAs>CompileAsC</CompileAs>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>Full</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>_U_=;V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;BUILDING_NGTCP2;NGTCP2_STATICLIB;_WINDOWS;HAVE_CONFIG_H;NDEBUG;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>.;ngtcp2\lib\includes;ngtcp2\crypto\includes;ngtcp2\lib;ngtcp2\crypto;..\openssl\openssl\include;..\openssl\openssl\crypto\include;..\openssl\config\archs\VC-WIN64A\no-asm\include;..\openssl\config\archs\VC-WIN64A\no-asm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_U_=;V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;BUILDING_NGTCP2;NGTCP2_STATICLIB;_WINDOWS;HAVE_CONFIG_H;NDEBUG;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="ngtcp2.gyp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_acktr.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_acktr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_addr.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_addr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_balloc.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_balloc.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_bbr.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_bbr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_bbr2.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_bbr2.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_buf.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_buf.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_cc.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_cc.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_cid.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_cid.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_conn.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_conn.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_conv.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_conv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_crypto.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_crypto.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_err.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_err.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_gaptr.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_gaptr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_idtr.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_idtr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_ksl.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_ksl.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_log.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_log.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_map.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_map.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_mem.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_mem.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_objalloc.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_objalloc.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_opl.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_opl.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_path.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_path.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_pkt.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_pkt.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_pmtud.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_pmtud.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_ppe.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_ppe.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_pq.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_pq.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_pv.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_pv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_qlog.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_qlog.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_range.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_range.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_ringbuf.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_ringbuf.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_rob.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_rob.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_rst.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_rst.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_rtb.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_rtb.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_str.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_str.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_strm.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_strm.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_vec.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_vec.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_version.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_version.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\lib\ngtcp2_window_filter.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\lib\ngtcp2_window_filter.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\crypto\shared.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\crypto\shared.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="ngtcp2\crypto\openssl\openssl.c">
+      <ObjectFileName>$(IntDir)\ngtcp2\crypto\openssl\openssl.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

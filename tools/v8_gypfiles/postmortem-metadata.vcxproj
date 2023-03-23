@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{20F4EE88-E675-512E-16C3-407F1E4B76F8}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>postmortem-metadata</RootNamespace>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+    <WindowsTargetPlatformVersion>10.0.20348.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+  <PropertyGroup Label="Configuration">
+    <CharacterSet>Unicode</CharacterSet>
+    <ConfigurationType>Utility</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Label="Locals">
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props"/>
+  <ImportGroup Label="ExtensionSettings"/>
+  <ImportGroup Label="PropertySheets">
+    <Import Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"/>
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros"/>
+  <PropertyGroup>
+    <ExecutablePath>$(ExecutablePath);$(MSBuildProjectDirectory)\.\bin\;$(MSBuildProjectDirectory)\.\bin\</ExecutablePath>
+    <OutDir>..\..\out\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;$(OutDir)obj\global_intermediate;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;4129;4245;4324;4506;4661;4701;4702;4703;4709;4714;4715;4718;4723;4724;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>false</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING=&quot;-node.8&quot;;ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;DEBUG;_DEBUG;V8_ENABLE_CHECKS;V8_TRACE_MAPS;V8_ENABLE_ALLOCATION_TIMEOUT;V8_ENABLE_FORCE_SLOW_PATH;ENABLE_HANDLE_ZAPPING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies></AdditionalDependencies>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <OptimizeReferences>true</OptimizeReferences>
+      <StackReserveSize>2097152</StackReserveSize>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;$(OutDir)obj\global_intermediate;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING=&quot;-node.8&quot;;ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;DEBUG;_DEBUG;V8_ENABLE_CHECKS;V8_TRACE_MAPS;V8_ENABLE_ALLOCATION_TIMEOUT;V8_ENABLE_FORCE_SLOW_PATH;ENABLE_HANDLE_ZAPPING;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;$(OutDir)obj\global_intermediate;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4244;4267;4129;4245;4324;4506;4661;4701;4702;4703;4709;4714;4715;4718;4723;4724;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING=&quot;-node.8&quot;;ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies></AdditionalDependencies>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <OptimizeReferences>true</OptimizeReferences>
+      <StackReserveSize>2097152</StackReserveSize>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>..\..\deps\v8;..\..\deps\v8\include;$(OutDir)obj\global_intermediate;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;V8_GYP_BUILD;V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=64;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;V8_TARGET_ARCH_X64;NOMINMAX;_WIN32_WINNT=0x0602;V8_HAVE_TARGET_OS;V8_TARGET_OS_WIN;V8_EMBEDDER_STRING=&quot;-node.8&quot;;ENABLE_DISASSEMBLER;V8_PROMISE_INTERNAL_FIELD_COUNT=1;V8_SHORT_BUILTIN_CALLS;OBJECT_PRINT;V8_INTL_SUPPORT;V8_ATOMIC_OBJECT_FIELD_WRITES;V8_ENABLE_LAZY_SOURCE_POSITIONS;V8_USE_SIPHASH;V8_SHARED_RO_HEAP;V8_WIN64_UNWINDING_INFO;V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH;V8_USE_ZLIB;V8_ENABLE_SYSTEM_INSTRUMENTATION;V8_ENABLE_ETW_STACK_WALKING;V8_ENABLE_WEBASSEMBLY;V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS;V8_ALLOCATION_FOLDING;V8_ALLOCATION_SITE_TRACKING;V8_SCRIPTORMODULE_LEGACY_LIFETIME;V8_ADVANCED_BIGINT_ALGORITHMS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="v8.gyp"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\torque-generated\instance-types.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\allocation-site.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\allocation-site-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\cell.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\cell-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\code.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\code-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\data-handler.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\data-handler-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\descriptor-array.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\descriptor-array-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\feedback-cell.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\feedback-cell-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\fixed-array.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\fixed-array-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\heap-number.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\heap-number-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\heap-object.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\heap-object-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\instance-type.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-array-buffer.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-array-buffer-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-array.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-array-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-function-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-function.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-objects.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-objects-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-promise.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-promise-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-regexp.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-regexp-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-regexp-string-iterator.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\js-regexp-string-iterator-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\map.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\map-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\name.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\name-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\objects.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\objects-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\oddball.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\oddball-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\primitive-heap-object.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\primitive-heap-object-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\scope-info.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\scope-info-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\script.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\script-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\shared-function-info.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\shared-function-info-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-comparator.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\string.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\string-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\struct.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\v8\src\objects\struct-inl.h">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\deps\v8\src\objects\js-function.cc">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ObjectFileName>$(IntDir)\deps\v8\src\objects\js-function.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\objects\js-objects.cc">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ObjectFileName>$(IntDir)\deps\v8\src\objects\js-objects.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\objects\js-regexp.cc">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ObjectFileName>$(IntDir)\deps\v8\src\objects\js-regexp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\objects\map.cc">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ObjectFileName>$(IntDir)\deps\v8\src\objects\map.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\objects\shared-function-info.cc">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ObjectFileName>$(IntDir)\deps\v8\src\objects\shared-function-info.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\objects\string.cc">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ObjectFileName>$(IntDir)\deps\v8\src\objects\string.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\v8\src\objects\string-comparator.cc">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ObjectFileName>$(IntDir)\deps\v8\src\objects\string-comparator.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\..\deps\v8\tools\gen-postmortem-metadata.py">
+      <FileType>Document</FileType>
+      <Command>call call python &quot;../../deps/v8/tools/gen-postmortem-metadata.py&quot; &quot;$(OutDir)obj/global_intermediate/debug-support.cc&quot; &quot;$(OutDir)obj/global_intermediate/torque-generated/instance-types.h&quot; &quot;../../deps/v8/src/objects/allocation-site.h&quot; &quot;../../deps/v8/src/objects/allocation-site-inl.h&quot; &quot;../../deps/v8/src/objects/cell.h&quot; &quot;../../deps/v8/src/objects/cell-inl.h&quot; &quot;../../deps/v8/src/objects/code.h&quot; &quot;../../deps/v8/src/objects/code-inl.h&quot; &quot;../../deps/v8/src/objects/data-handler.h&quot; &quot;../../deps/v8/src/objects/data-handler-inl.h&quot; &quot;../../deps/v8/src/objects/descriptor-array.h&quot; &quot;../../deps/v8/src/objects/descriptor-array-inl.h&quot; &quot;../../deps/v8/src/objects/feedback-cell.h&quot; &quot;../../deps/v8/src/objects/feedback-cell-inl.h&quot; &quot;../../deps/v8/src/objects/fixed-array.h&quot; &quot;../../deps/v8/src/objects/fixed-array-inl.h&quot; &quot;../../deps/v8/src/objects/heap-number.h&quot; &quot;../../deps/v8/src/objects/heap-number-inl.h&quot; &quot;../../deps/v8/src/objects/heap-object.h&quot; &quot;../../deps/v8/src/objects/heap-object-inl.h&quot; &quot;../../deps/v8/src/objects/instance-type.h&quot; &quot;../../deps/v8/src/objects/js-array-buffer.h&quot; &quot;../../deps/v8/src/objects/js-array-buffer-inl.h&quot; &quot;../../deps/v8/src/objects/js-array.h&quot; &quot;../../deps/v8/src/objects/js-array-inl.h&quot; &quot;../../deps/v8/src/objects/js-function-inl.h&quot; &quot;../../deps/v8/src/objects/js-function.cc&quot; &quot;../../deps/v8/src/objects/js-function.h&quot; &quot;../../deps/v8/src/objects/js-objects.cc&quot; &quot;../../deps/v8/src/objects/js-objects.h&quot; &quot;../../deps/v8/src/objects/js-objects-inl.h&quot; &quot;../../deps/v8/src/objects/js-promise.h&quot; &quot;../../deps/v8/src/objects/js-promise-inl.h&quot; &quot;../../deps/v8/src/objects/js-regexp.cc&quot; &quot;../../deps/v8/src/objects/js-regexp.h&quot; &quot;../../deps/v8/src/objects/js-regexp-inl.h&quot; &quot;../../deps/v8/src/objects/js-regexp-string-iterator.h&quot; &quot;../../deps/v8/src/objects/js-regexp-string-iterator-inl.h&quot; &quot;../../deps/v8/src/objects/map.cc&quot; &quot;../../deps/v8/src/objects/map.h&quot; &quot;../../deps/v8/src/objects/map-inl.h&quot; &quot;../../deps/v8/src/objects/name.h&quot; &quot;../../deps/v8/src/objects/name-inl.h&quot; &quot;../../deps/v8/src/objects/objects.h&quot; &quot;../../deps/v8/src/objects/objects-inl.h&quot; &quot;../../deps/v8/src/objects/oddball.h&quot; &quot;../../deps/v8/src/objects/oddball-inl.h&quot; &quot;../../deps/v8/src/objects/primitive-heap-object.h&quot; &quot;../../deps/v8/src/objects/primitive-heap-object-inl.h&quot; &quot;../../deps/v8/src/objects/scope-info.h&quot; &quot;../../deps/v8/src/objects/scope-info-inl.h&quot; &quot;../../deps/v8/src/objects/script.h&quot; &quot;../../deps/v8/src/objects/script-inl.h&quot; &quot;../../deps/v8/src/objects/shared-function-info.cc&quot; &quot;../../deps/v8/src/objects/shared-function-info.h&quot; &quot;../../deps/v8/src/objects/shared-function-info-inl.h&quot; &quot;../../deps/v8/src/objects/string.cc&quot; &quot;../../deps/v8/src/objects/string-comparator.cc&quot; &quot;../../deps/v8/src/objects/string-comparator.h&quot; &quot;../../deps/v8/src/objects/string.h&quot; &quot;../../deps/v8/src/objects/string-inl.h&quot; &quot;../../deps/v8/src/objects/struct.h&quot; &quot;../../deps/v8/src/objects/struct-inl.h&quot;&#xD;&#xA;if %errorlevel% neq 0 exit /b %errorlevel%</Command>
+      <Message>gen-postmortem-metadata</Message>
+      <Outputs>$(OutDir)\obj\global_intermediate\debug-support.cc</Outputs>
+      <AdditionalInputs>$(OutDir)\obj\global_intermediate\torque-generated\instance-types.h;..\..\deps\v8\src\objects\allocation-site.h;..\..\deps\v8\src\objects\allocation-site-inl.h;..\..\deps\v8\src\objects\cell.h;..\..\deps\v8\src\objects\cell-inl.h;..\..\deps\v8\src\objects\code.h;..\..\deps\v8\src\objects\code-inl.h;..\..\deps\v8\src\objects\data-handler.h;..\..\deps\v8\src\objects\data-handler-inl.h;..\..\deps\v8\src\objects\descriptor-array.h;..\..\deps\v8\src\objects\descriptor-array-inl.h;..\..\deps\v8\src\objects\feedback-cell.h;..\..\deps\v8\src\objects\feedback-cell-inl.h;..\..\deps\v8\src\objects\fixed-array.h;..\..\deps\v8\src\objects\fixed-array-inl.h;..\..\deps\v8\src\objects\heap-number.h;..\..\deps\v8\src\objects\heap-number-inl.h;..\..\deps\v8\src\objects\heap-object.h;..\..\deps\v8\src\objects\heap-object-inl.h;..\..\deps\v8\src\objects\instance-type.h;..\..\deps\v8\src\objects\js-array-buffer.h;..\..\deps\v8\src\objects\js-array-buffer-inl.h;..\..\deps\v8\src\objects\js-array.h;..\..\deps\v8\src\objects\js-array-inl.h;..\..\deps\v8\src\objects\js-function-inl.h;..\..\deps\v8\src\objects\js-function.cc;..\..\deps\v8\src\objects\js-function.h;..\..\deps\v8\src\objects\js-objects.cc;..\..\deps\v8\src\objects\js-objects.h;..\..\deps\v8\src\objects\js-objects-inl.h;..\..\deps\v8\src\objects\js-promise.h;..\..\deps\v8\src\objects\js-promise-inl.h;..\..\deps\v8\src\objects\js-regexp.cc;..\..\deps\v8\src\objects\js-regexp.h;..\..\deps\v8\src\objects\js-regexp-inl.h;..\..\deps\v8\src\objects\js-regexp-string-iterator.h;..\..\deps\v8\src\objects\js-regexp-string-iterator-inl.h;..\..\deps\v8\src\objects\map.cc;..\..\deps\v8\src\objects\map.h;..\..\deps\v8\src\objects\map-inl.h;..\..\deps\v8\src\objects\name.h;..\..\deps\v8\src\objects\name-inl.h;..\..\deps\v8\src\objects\objects.h;..\..\deps\v8\src\objects\objects-inl.h;..\..\deps\v8\src\objects\oddball.h;..\..\deps\v8\src\objects\oddball-inl.h;..\..\deps\v8\src\objects\primitive-heap-object.h;..\..\deps\v8\src\objects\primitive-heap-object-inl.h;..\..\deps\v8\src\objects\scope-info.h;..\..\deps\v8\src\objects\scope-info-inl.h;..\..\deps\v8\src\objects\script.h;..\..\deps\v8\src\objects\script-inl.h;..\..\deps\v8\src\objects\shared-function-info.cc;..\..\deps\v8\src\objects\shared-function-info.h;..\..\deps\v8\src\objects\shared-function-info-inl.h;..\..\deps\v8\src\objects\string.cc;..\..\deps\v8\src\objects\string-comparator.cc;..\..\deps\v8\src\objects\string-comparator.h;..\..\deps\v8\src\objects\string.h;..\..\deps\v8\src\objects\string-inl.h;..\..\deps\v8\src\objects\struct.h;..\..\deps\v8\src\objects\struct-inl.h</AdditionalInputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="run_torque.vcxproj">
+      <Project>{29B838FF-8506-4AF4-372A-3A23C62DBAC9}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets"/>
+  <ImportGroup Label="ExtensionTargets"/>
+</Project>

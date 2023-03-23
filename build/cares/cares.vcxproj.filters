@@ -1,0 +1,324 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="src\lib">
+      <UniqueIdentifier>{47ccce13-1c7e-47ef-a22c-4559351e65f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\tools">
+      <UniqueIdentifier>{f8eb33cd-71a7-4d1e-9fb5-729e0f6d123d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include">
+      <UniqueIdentifier>{67c1fb1f-65e7-4684-8abf-e8fff34a49e6}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_android.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_data.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_getenv.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_inet_net_pton.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_iphlpapi.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_ipv6.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_library_init.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_llist.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_nowarn.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_platform.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_private.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_setup.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_strcasecmp.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_strdup.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_strsplit.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\ares_writev.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\bitncmp.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\config-dos.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\config-win32.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\lib\setup_once.h">
+      <Filter>src\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\src\tools\ares_getopt.h">
+      <Filter>src\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\include\ares_version.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\include\ares.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\include\ares_build.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\include\ares_dns.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\include\ares_nameser.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\cares\include\ares_rules.h">
+      <Filter>include</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__parse_into_addrinfo.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__read_line.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__readaddrinfo.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__sortaddrinfo.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__timeval.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_android.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_cancel.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_create_query.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_data.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_destroy.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_expand_name.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_expand_string.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_fds.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_free_hostent.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_free_string.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_freeaddrinfo.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_getaddrinfo.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_getenv.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_gethostbyaddr.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_gethostbyname.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_getnameinfo.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_getsock.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_init.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_library_init.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_llist.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_mkquery.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_nowarn.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_options.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_a_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_aaaa_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_caa_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_mx_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_naptr_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_ns_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_ptr_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_soa_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_srv_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_txt_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_parse_uri_reply.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_platform.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_process.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_query.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_search.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_send.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_strcasecmp.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_strdup.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_strerror.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_strsplit.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_timeout.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_version.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares_writev.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\bitncmp.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\inet_net_pton.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\inet_ntop.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\windows_port.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__addrinfo_localhost.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__addrinfo2hostent.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__close_sockets.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\lib\ares__get_hostent.c">
+      <Filter>src\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\cares\src\tools\ares_getopt.c">
+      <Filter>src\tools</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\deps\cares\src\lib\ares_config.h.cmake">
+      <Filter>src\lib</Filter>
+    </None>
+    <None Include="..\..\deps\cares\src\lib\ares_config.h.in">
+      <Filter>src\lib</Filter>
+    </None>
+    <None Include="..\..\deps\cares\src\lib\Makefile.am">
+      <Filter>src\lib</Filter>
+    </None>
+    <None Include="..\..\deps\cares\src\lib\Makefile.in">
+      <Filter>src\lib</Filter>
+    </None>
+    <None Include="..\..\deps\cares\src\lib\Makefile.inc">
+      <Filter>src\lib</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\..\deps\cares\src\lib\cares.rc">
+      <Filter>src\lib</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\deps\cares\src\lib\CMakeLists.txt">
+      <Filter>src\lib</Filter>
+    </Text>
+  </ItemGroup>
+</Project>

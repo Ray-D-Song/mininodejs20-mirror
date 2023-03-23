@@ -1,0 +1,1907 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5440ED0A-3FFA-EDD6-58D3-2EABD269AFC2}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>libnode</RootNamespace>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+    <WindowsTargetPlatformVersion>10.0.20348.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Label="Locals">
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <ExecutablePath>$(ExecutablePath);$(MSBuildProjectDirectory)\.\bin\;$(MSBuildProjectDirectory)\.\bin\</ExecutablePath>
+    <OutDir>out\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetPath>$(OutDir)lib\$(ProjectName)$(TargetExt)</TargetPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <EnableMicrosoftCodeAnalysis>false</EnableMicrosoftCodeAnalysis>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>src;$(OutDir)obj\global_intermediate;$(OutDir)obj\global_intermediate\include;$(OutDir)obj\global_intermediate\src;deps\base64\base64\include;deps\googletest\include;deps\histogram\src;deps\uvwasi\include;deps\simdutf;deps\v8\include;deps\icu-small\source\i18n;deps\icu-small\source\common;deps\zlib;deps\llhttp\include;deps\cares\include;deps\uv\include;deps\nghttp2\lib\includes;deps\brotli\c\include;deps\openssl\openssl\include;deps\openssl\openssl\crypto\include;deps\openssl\config\archs\VC-WIN64A\no-asm\include;deps\openssl\config\archs\VC-WIN64A\no-asm;deps\ngtcp2;deps\ngtcp2\ngtcp2\lib\includes;deps\ngtcp2\ngtcp2\crypto\includes;deps\ngtcp2\ngtcp2\crypto;deps\ngtcp2\nghttp3\lib\includes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <ForcedIncludeFiles>node_pch.h</ForcedIncludeFiles>
+      <MinimalRebuild>false</MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>false</OmitFramePointers>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>node_pch.h</PrecompiledHeaderFile>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;NODE_ARCH="x64";NODE_WANT_INTERNALS=1;V8_DEPRECATION_WARNINGS=1;NODE_OPENSSL_SYSTEM_CERT_PATH="";NODE_USE_NODE_CODE_CACHE=1;HAVE_INSPECTOR=1;FD_SETSIZE=1024;NODE_PLATFORM="win32";NOMINMAX;_UNICODE=1;NODE_USE_V8_PLATFORM=1;NODE_V8_SHARED_RO_HEAP;NODE_HAVE_I18N_SUPPORT=1;HAVE_OPENSSL=1;OPENSSL_API_COMPAT=0x10100000L;BASE64_STATIC_DEFINE;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;NGHTTP2_STATICLIB;NDEBUG;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;NGTCP2_STATICLIB;NGHTTP3_STATICLIB;DEBUG;_DEBUG;V8_ENABLE_CHECKS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>Dbghelp.lib;Psapi.lib;Winmm.lib;Ws2_32.lib</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>src;$(OutDir)obj\global_intermediate;$(OutDir)obj\global_intermediate\include;$(OutDir)obj\global_intermediate\src;deps\base64\base64\include;deps\googletest\include;deps\histogram\src;deps\uvwasi\include;deps\simdutf;deps\v8\include;deps\icu-small\source\i18n;deps\icu-small\source\common;deps\zlib;deps\llhttp\include;deps\cares\include;deps\uv\include;deps\nghttp2\lib\includes;deps\brotli\c\include;deps\openssl\openssl\include;deps\openssl\openssl\crypto\include;deps\openssl\config\archs\VC-WIN64A\no-asm\include;deps\openssl\config\archs\VC-WIN64A\no-asm;deps\ngtcp2;deps\ngtcp2\ngtcp2\lib\includes;deps\ngtcp2\ngtcp2\crypto\includes;deps\ngtcp2\ngtcp2\crypto;deps\ngtcp2\nghttp3\lib\includes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;NODE_ARCH="x64";NODE_WANT_INTERNALS=1;V8_DEPRECATION_WARNINGS=1;NODE_OPENSSL_SYSTEM_CERT_PATH="";NODE_USE_NODE_CODE_CACHE=1;HAVE_INSPECTOR=1;FD_SETSIZE=1024;NODE_PLATFORM="win32";NOMINMAX;_UNICODE=1;NODE_USE_V8_PLATFORM=1;NODE_V8_SHARED_RO_HEAP;NODE_HAVE_I18N_SUPPORT=1;HAVE_OPENSSL=1;OPENSSL_API_COMPAT=0x10100000L;BASE64_STATIC_DEFINE;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;NGHTTP2_STATICLIB;NDEBUG;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;NGTCP2_STATICLIB;NGHTTP3_STATICLIB;DEBUG;_DEBUG;V8_ENABLE_CHECKS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>src;$(OutDir)obj\global_intermediate;$(OutDir)obj\global_intermediate\include;$(OutDir)obj\global_intermediate\src;deps\base64\base64\include;deps\googletest\include;deps\histogram\src;deps\uvwasi\include;deps\simdutf;deps\miniv8\include;deps\icu-small\source\i18n;deps\icu-small\source\common;deps\zlib;deps\llhttp\include;deps\cares\include;deps\uv\include;deps\nghttp2\lib\includes;deps\brotli\c\include;deps\openssl\openssl\include;deps\openssl\openssl\crypto\include;deps\openssl\config\archs\VC-WIN64A\no-asm\include;deps\openssl\config\archs\VC-WIN64A\no-asm;deps\ngtcp2;deps\ngtcp2\ngtcp2\lib\includes;deps\ngtcp2\ngtcp2\crypto\includes;deps\ngtcp2\ngtcp2\crypto;deps\ngtcp2\nghttp3\lib\includes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:__cplusplus -std:c++17 %(AdditionalOptions)</AdditionalOptions>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <DisableSpecificWarnings>4351;4355;4800;4251;4275;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <ExceptionHandling>false</ExceptionHandling>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <ForcedIncludeFiles>node_pch.h</ForcedIncludeFiles>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>false</OmitFramePointers>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>node_pch.h</PrecompiledHeaderFile>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;NODE_ARCH="x64";NODE_WANT_INTERNALS=1;V8_DEPRECATION_WARNINGS=1;NODE_OPENSSL_SYSTEM_CERT_PATH="";NODE_USE_NODE_CODE_CACHE=1;HAVE_INSPECTOR=1;FD_SETSIZE=1024;NODE_PLATFORM="win32";NOMINMAX;_UNICODE=1;NODE_USE_V8_PLATFORM=1;NODE_V8_SHARED_RO_HEAP;NO_NODE_HAVE_I18N_SUPPORT=1;HAVE_OPENSSL=1;OPENSSL_API_COMPAT=0x10100000L;BASE64_STATIC_DEFINE;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;NGHTTP2_STATICLIB;NDEBUG;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;NGTCP2_STATICLIB;NGHTTP3_STATICLIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <StringPooling>true</StringPooling>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level3</WarningLevel>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$(OutDir)lib\$(ProjectName)$(TargetExt)</OutputFile>
+    </Lib>
+    <Link>
+      <AdditionalDependencies>Dbghelp.lib;Psapi.lib;Winmm.lib;Ws2_32.lib</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>src;$(OutDir)obj\global_intermediate;$(OutDir)obj\global_intermediate\include;$(OutDir)obj\global_intermediate\src;deps\base64\base64\include;deps\googletest\include;deps\histogram\src;deps\uvwasi\include;deps\simdutf;deps\v8\include;deps\icu-small\source\i18n;deps\icu-small\source\common;deps\zlib;deps\llhttp\include;deps\cares\include;deps\uv\include;deps\nghttp2\lib\includes;deps\brotli\c\include;deps\openssl\openssl\include;deps\openssl\openssl\crypto\include;deps\openssl\config\archs\VC-WIN64A\no-asm\include;deps\openssl\config\archs\VC-WIN64A\no-asm;deps\ngtcp2;deps\ngtcp2\ngtcp2\lib\includes;deps\ngtcp2\ngtcp2\crypto\includes;deps\ngtcp2\ngtcp2\crypto;deps\ngtcp2\nghttp3\lib\includes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>V8_DEPRECATION_WARNINGS;V8_IMMINENT_DEPRECATION_WARNINGS;_GLIBCXX_USE_CXX11_ABI=1;NODE_OPENSSL_CONF_NAME=nodejs_conf;NODE_OPENSSL_HAS_QUIC;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;_HAS_EXCEPTIONS=0;BUILDING_V8_SHARED=1;BUILDING_UV_SHARED=1;OPENSSL_NO_PINSHARED;OPENSSL_THREADS;OPENSSL_NO_ASM;NODE_ARCH="x64";NODE_WANT_INTERNALS=1;V8_DEPRECATION_WARNINGS=1;NODE_OPENSSL_SYSTEM_CERT_PATH="";NODE_USE_NODE_CODE_CACHE=1;HAVE_INSPECTOR=1;FD_SETSIZE=1024;NODE_PLATFORM="win32";NOMINMAX;_UNICODE=1;NODE_USE_V8_PLATFORM=1;NODE_V8_SHARED_RO_HEAP;NODE_HAVE_I18N_SUPPORT=1;HAVE_OPENSSL=1;OPENSSL_API_COMPAT=0x10100000L;BASE64_STATIC_DEFINE;UCONFIG_NO_SERVICE=1;U_ENABLE_DYLOAD=0;U_STATIC_IMPLEMENTATION=1;U_HAVE_STD_STRING=1;UCONFIG_NO_BREAK_ITERATION=0;NGHTTP2_STATICLIB;NDEBUG;OPENSSL_BUILDING_OPENSSL;OPENSSL_SYS_WIN32;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WINSOCK_DEPRECATED_NO_WARNINGS;OPENSSL_PIC;NGTCP2_STATICLIB;NGHTTP3_STATICLIB;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="lib\_http_agent.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_http_client.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_http_common.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_http_incoming.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_http_outgoing.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_http_server.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_stream_duplex.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_stream_passthrough.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_stream_readable.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_stream_transform.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_stream_wrap.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_stream_writable.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_tls_common.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\_tls_wrap.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\assert.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\assert\strict.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\async_hooks.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\buffer.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\child_process.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\cluster.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\console.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\constants.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\crypto.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\dgram.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\diagnostics_channel.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\dns.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\dns\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\domain.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\events.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\fs.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\fs\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\http.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\http2.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\https.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\inspector.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\inspector\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\abort_controller.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\assert.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\assert\assertion_error.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\assert\calltracker.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\async_hooks.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\blob.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\blocklist.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\bootstrap\browser.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\bootstrap\loaders.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\bootstrap\node.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\bootstrap\switches\does_not_own_process_state.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\bootstrap\switches\does_own_process_state.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\bootstrap\switches\is_main_thread.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\bootstrap\switches\is_not_main_thread.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\buffer.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\child_process.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\child_process\serialization.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\cli_table.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\cluster\child.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\cluster\primary.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\cluster\round_robin_handle.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\cluster\shared_handle.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\cluster\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\cluster\worker.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\console\constructor.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\console\global.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\constants.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\aes.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\certificate.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\cfrg.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\cipher.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\diffiehellman.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\ec.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\hash.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\hashnames.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\hkdf.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\keygen.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\keys.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\mac.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\pbkdf2.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\random.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\rsa.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\scrypt.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\sig.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\util.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\webcrypto.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\crypto\x509.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\debugger\inspect.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\debugger\inspect_client.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\debugger\inspect_repl.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\dgram.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\dns\callback_resolver.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\dns\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\dns\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\encoding.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\error_serdes.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\errors.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\event_target.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\events\symbols.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\file.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fixed_queue.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\freelist.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\freeze_intrinsics.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\cp\cp-sync.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\cp\cp.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\dir.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\read_file_context.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\recursive_watch.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\rimraf.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\streams.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\sync_write_stream.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\fs\watchers.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\heap_utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\histogram.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\http.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\http2\compat.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\http2\core.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\http2\util.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\idna.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\inspector_async_hook.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\js_stream_socket.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\legacy\processbinding.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\linkedlist.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\check_syntax.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\environment.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\eval_stdin.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\eval_string.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\inspect.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\mksnapshot.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\print_help.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\prof_process.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\repl.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\run_main_module.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\test_runner.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\watch_mode.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\main\worker_thread.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\mime.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\cjs\loader.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\assert.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\create_dynamic_module.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\fetch_module.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\formats.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\get_format.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\handle_process_exit.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\hooks.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\initialize_import_meta.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\load.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\loader.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\module_job.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\module_map.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\package_config.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\resolve.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\translators.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\esm\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\helpers.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\package_json_reader.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\modules\run_main.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\net.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\options.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\per_context\domexception.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\per_context\messageport.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\per_context\primordials.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\event_loop_delay.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\event_loop_utilization.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\nodetiming.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\observe.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\performance.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\performance_entry.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\resource_timing.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\timerify.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\usertiming.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\perf\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\policy\manifest.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\policy\sri.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\priority_queue.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\esm_loader.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\execution.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\per_thread.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\policy.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\pre_execution.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\report.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\signal.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\task_queues.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\warning.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\process\worker_thread_only.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\promise_hooks.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\querystring.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\readline\callbacks.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\readline\emitKeypressEvents.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\readline\interface.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\readline\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\readline\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\repl.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\repl\await.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\repl\history.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\repl\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\socket_list.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\socketaddress.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\source_map\prepare_stack_trace.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\source_map\source_map.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\source_map\source_map_cache.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\stream_base_commons.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\add-abort-signal.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\buffer_list.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\compose.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\destroy.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\duplex.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\duplexify.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\end-of-stream.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\from.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\lazy_transform.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\legacy.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\operators.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\passthrough.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\pipeline.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\readable.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\state.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\transform.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\streams\writable.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\structured_clone.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test\binding.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test\transfer.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\coverage.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\harness.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\mock.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\reporter\dot.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\reporter\spec.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\reporter\tap.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\runner.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\tap_checker.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\tap_lexer.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\tap_parser.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\test.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\tests_stream.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\test_runner\yaml_to_js.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\timers.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\tls\secure-context.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\tls\secure-pair.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\trace_events_async_hooks.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\tty.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\url.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\colors.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\comparisons.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\debuglog.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\inspect.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\inspector.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\iterable_weak_map.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\parse_args\parse_args.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\parse_args\utils.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\util\types.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\v8\startup_snapshot.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\v8_prof_polyfill.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\v8_prof_processor.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\validators.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\vm.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\vm\module.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\wasm_web_api.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\watch_mode\files_watcher.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\watchdog.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webidl.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\adapters.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\compression.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\encoding.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\queuingstrategies.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\readablestream.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\transfer.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\transformstream.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\util.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\webstreams\writablestream.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\worker.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\worker\io.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\internal\worker\js_transferable.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\module.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\net.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\os.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\path.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\path\posix.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\path\win32.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\perf_hooks.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\process.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\punycode.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\querystring.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\readline.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\readline\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\repl.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\stream.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\stream\consumers.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\stream\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\stream\web.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\string_decoder.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\sys.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\test.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\timers.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\timers\promises.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\tls.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\trace_events.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\tty.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\url.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\util.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\util\types.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\v8.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\vm.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\wasi.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\worker_threads.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="lib\zlib.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\splaytree.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\codemap.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\consarray.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\csvparser.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\profile.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\profile_view.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\logreader.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\arguments.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\tickprocessor.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\sourcemap.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\v8\tools\tickprocessor-driver.mjs">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\acorn\acorn\dist\acorn.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\acorn\acorn-walk\dist\walk.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\cjs-module-lexer\lexer.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\cjs-module-lexer\dist\lexer.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\undici\undici.js">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="common.gypi" />
+    <None Include="node.gyp" />
+    <None Include="$(OutDir)\obj\global_intermediate\src\node_protocol.json">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Allocator_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Array_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\base_string_adapter_cc.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\base_string_adapter_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\DispatcherBase_cpp.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\DispatcherBase_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\encoding_cpp.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\encoding_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\ErrorSupport_cpp.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\ErrorSupport_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Forward_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\FrontendChannel_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Maybe_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Object_cpp.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Object_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Parser_cpp.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Parser_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Protocol_cpp.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\ValueConversions_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Values_cpp.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\lib\Values_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\templates\Exported_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\templates\Imported_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\templates\TypeBuilder_cpp.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\templates\TypeBuilder_h.template">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="tools\inspector_protocol\code_generator.py">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="deps\openssl\openssl\util\libssl.num">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+    <None Include="$(OutDir)\obj\global_intermediate\openssl.def" />
+    <None Include="config.gypi">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="deps\miniv8\src\cutils.h" />
+    <ClInclude Include="deps\miniv8\src\libbf.h" />
+    <ClInclude Include="deps\miniv8\src\libregexp-opcode.h" />
+    <ClInclude Include="deps\miniv8\src\libregexp.h" />
+    <ClInclude Include="deps\miniv8\src\libunicode-table.h" />
+    <ClInclude Include="deps\miniv8\src\libunicode.h" />
+    <ClInclude Include="deps\miniv8\src\list.h" />
+    <ClInclude Include="deps\miniv8\src\MiniV8Api.h" />
+    <ClInclude Include="deps\miniv8\src\quickjs-libc.h" />
+    <ClInclude Include="deps\miniv8\src\quickjs.h" />
+    <ClInclude Include="deps\miniv8\src\unicode_gen_def.h" />
+    <ClInclude Include="src\js_native_api.h" />
+    <ClInclude Include="src\js_native_api_types.h" />
+    <ClInclude Include="src\js_native_api_v8.h" />
+    <ClInclude Include="src\js_native_api_v8_internals.h" />
+    <ClInclude Include="src\aliased_buffer.h" />
+    <ClInclude Include="src\aliased_struct.h" />
+    <ClInclude Include="src\aliased_struct-inl.h" />
+    <ClInclude Include="src\async_wrap.h" />
+    <ClInclude Include="src\async_wrap-inl.h" />
+    <ClInclude Include="src\base_object.h" />
+    <ClInclude Include="src\base_object-inl.h" />
+    <ClInclude Include="src\base64.h" />
+    <ClInclude Include="src\base64-inl.h" />
+    <ClInclude Include="src\callback_queue.h" />
+    <ClInclude Include="src\callback_queue-inl.h" />
+    <ClInclude Include="src\cleanup_queue.h" />
+    <ClInclude Include="src\cleanup_queue-inl.h" />
+    <ClInclude Include="src\connect_wrap.h" />
+    <ClInclude Include="src\connection_wrap.h" />
+    <ClInclude Include="src\debug_utils.h" />
+    <ClInclude Include="src\debug_utils-inl.h" />
+    <ClInclude Include="src\env_properties.h" />
+    <ClInclude Include="src\env.h" />
+    <ClInclude Include="src\env-inl.h" />
+    <ClInclude Include="src\handle_wrap.h" />
+    <ClInclude Include="src\histogram.h" />
+    <ClInclude Include="src\histogram-inl.h" />
+    <ClInclude Include="src\js_stream.h" />
+    <ClInclude Include="src\json_utils.h" />
+    <ClInclude Include="src\large_pages\node_large_page.h" />
+    <ClInclude Include="src\memory_tracker.h" />
+    <ClInclude Include="src\memory_tracker-inl.h" />
+    <ClInclude Include="src\module_wrap.h" />
+    <ClInclude Include="src\node.h" />
+    <ClInclude Include="src\node_api.h" />
+    <ClInclude Include="src\node_api_types.h" />
+    <ClInclude Include="src\node_binding.h" />
+    <ClInclude Include="src\node_blob.h" />
+    <ClInclude Include="src\node_buffer.h" />
+    <ClInclude Include="src\node_builtins.h" />
+    <ClInclude Include="src\node_constants.h" />
+    <ClInclude Include="src\node_context_data.h" />
+    <ClInclude Include="src\node_contextify.h" />
+    <ClInclude Include="src\node_dir.h" />
+    <ClInclude Include="src\node_errors.h" />
+    <ClInclude Include="src\node_exit_code.h" />
+    <ClInclude Include="src\node_external_reference.h" />
+    <ClInclude Include="src\node_file.h" />
+    <ClInclude Include="src\node_file-inl.h" />
+    <ClInclude Include="src\node_http_common.h" />
+    <ClInclude Include="src\node_http_common-inl.h" />
+    <ClInclude Include="src\node_http2.h" />
+    <ClInclude Include="src\node_http2_state.h" />
+    <ClInclude Include="src\node_i18n.h" />
+    <ClInclude Include="src\node_internals.h" />
+    <ClInclude Include="src\node_main_instance.h" />
+    <ClInclude Include="src\node_mem.h" />
+    <ClInclude Include="src\node_mem-inl.h" />
+    <ClInclude Include="src\node_messaging.h" />
+    <ClInclude Include="src\node_metadata.h" />
+    <ClInclude Include="src\node_mutex.h" />
+    <ClInclude Include="src\node_object_wrap.h" />
+    <ClInclude Include="src\node_options.h" />
+    <ClInclude Include="src\node_options-inl.h" />
+    <ClInclude Include="src\node_perf.h" />
+    <ClInclude Include="src\node_perf_common.h" />
+    <ClInclude Include="src\node_platform.h" />
+    <ClInclude Include="src\node_process.h" />
+    <ClInclude Include="src\node_process-inl.h" />
+    <ClInclude Include="src\node_realm.h" />
+    <ClInclude Include="src\node_realm-inl.h" />
+    <ClInclude Include="src\node_report.h" />
+    <ClInclude Include="src\node_revert.h" />
+    <ClInclude Include="src\node_root_certs.h" />
+    <ClInclude Include="src\node_shadow_realm.h" />
+    <ClInclude Include="src\node_snapshotable.h" />
+    <ClInclude Include="src\node_snapshot_builder.h" />
+    <ClInclude Include="src\node_sockaddr.h" />
+    <ClInclude Include="src\node_sockaddr-inl.h" />
+    <ClInclude Include="src\node_stat_watcher.h" />
+    <ClInclude Include="src\node_union_bytes.h" />
+    <ClInclude Include="src\node_url.h" />
+    <ClInclude Include="src\node_util.h" />
+    <ClInclude Include="src\node_version.h" />
+    <ClInclude Include="src\node_v8.h" />
+    <ClInclude Include="src\node_v8_platform-inl.h" />
+    <ClInclude Include="src\node_wasi.h" />
+    <ClInclude Include="src\node_watchdog.h" />
+    <ClInclude Include="src\node_worker.h" />
+    <ClInclude Include="src\pipe_wrap.h" />
+    <ClInclude Include="src\req_wrap.h" />
+    <ClInclude Include="src\req_wrap-inl.h" />
+    <ClInclude Include="src\spawn_sync.h" />
+    <ClInclude Include="src\stream_base.h" />
+    <ClInclude Include="src\stream_base-inl.h" />
+    <ClInclude Include="src\stream_pipe.h" />
+    <ClInclude Include="src\stream_wrap.h" />
+    <ClInclude Include="src\string_bytes.h" />
+    <ClInclude Include="src\string_decoder.h" />
+    <ClInclude Include="src\string_decoder-inl.h" />
+    <ClInclude Include="src\string_search.h" />
+    <ClInclude Include="src\tcp_wrap.h" />
+    <ClInclude Include="src\tracing\agent.h" />
+    <ClInclude Include="src\tracing\node_trace_buffer.h" />
+    <ClInclude Include="src\tracing\node_trace_writer.h" />
+    <ClInclude Include="src\tracing\trace_event.h" />
+    <ClInclude Include="src\tracing\trace_event_common.h" />
+    <ClInclude Include="src\tracing\traced_value.h" />
+    <ClInclude Include="src\timer_wrap.h" />
+    <ClInclude Include="src\timer_wrap-inl.h" />
+    <ClInclude Include="src\tty_wrap.h" />
+    <ClInclude Include="src\udp_wrap.h" />
+    <ClInclude Include="src\util.h" />
+    <ClInclude Include="src\util-inl.h" />
+    <ClInclude Include="deps\v8\include\v8.h" />
+    <ClInclude Include="src\inspector_agent.h" />
+    <ClInclude Include="src\inspector_io.h" />
+    <ClInclude Include="src\inspector_profiler.h" />
+    <ClInclude Include="src\inspector_socket.h" />
+    <ClInclude Include="src\inspector_socket_server.h" />
+    <ClInclude Include="src\inspector\main_thread_interface.h" />
+    <ClInclude Include="src\inspector\node_string.h" />
+    <ClInclude Include="src\inspector\runtime_agent.h" />
+    <ClInclude Include="src\inspector\tracing_agent.h" />
+    <ClInclude Include="src\inspector\worker_agent.h" />
+    <ClInclude Include="src\inspector\worker_inspector.h" />
+    <ClInclude Include="src\crypto\crypto_bio.h" />
+    <ClInclude Include="src\crypto\crypto_clienthello-inl.h" />
+    <ClInclude Include="src\crypto\crypto_dh.h" />
+    <ClInclude Include="src\crypto\crypto_hmac.h" />
+    <ClInclude Include="src\crypto\crypto_rsa.h" />
+    <ClInclude Include="src\crypto\crypto_spkac.h" />
+    <ClInclude Include="src\crypto\crypto_util.h" />
+    <ClInclude Include="src\crypto\crypto_cipher.h" />
+    <ClInclude Include="src\crypto\crypto_common.h" />
+    <ClInclude Include="src\crypto\crypto_dsa.h" />
+    <ClInclude Include="src\crypto\crypto_hash.h" />
+    <ClInclude Include="src\crypto\crypto_keys.h" />
+    <ClInclude Include="src\crypto\crypto_keygen.h" />
+    <ClInclude Include="src\crypto\crypto_scrypt.h" />
+    <ClInclude Include="src\crypto\crypto_tls.h" />
+    <ClInclude Include="src\crypto\crypto_clienthello.h" />
+    <ClInclude Include="src\crypto\crypto_context.h" />
+    <ClInclude Include="src\crypto\crypto_ec.h" />
+    <ClInclude Include="src\crypto\crypto_hkdf.h" />
+    <ClInclude Include="src\crypto\crypto_pbkdf2.h" />
+    <ClInclude Include="src\crypto\crypto_sig.h" />
+    <ClInclude Include="src\crypto\crypto_random.h" />
+    <ClInclude Include="src\crypto\crypto_timing.h" />
+    <ClInclude Include="src\crypto\crypto_x509.h" />
+    <ClInclude Include="src\node_crypto.h" />
+    <ClInclude Include="tools\msvs\pch\node_pch.h" />
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\Forward.h" />
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\Protocol.h" />
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.h" />
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.h" />
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.h" />
+    <ClInclude Include="$(OutDir)\obj\global_intermediate\v8_inspector_protocol_json.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="deps\miniv8\src\cutils.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="deps\miniv8\src\EmptyCFun.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="deps\miniv8\src\libregexp.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="deps\miniv8\src\libunicode.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="deps\miniv8\src\MiniV8Api.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="deps\miniv8\src\MiniV8Impl.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="deps\miniv8\src\quickjs-libc.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="deps\miniv8\src\quickjs.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ForcedIncludeFiles>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="deps\miniv8\src\Util.cpp" />
+    <ClCompile Include="src\api\async_resource.cc">
+      <ObjectFileName>$(IntDir)\src\api\async_resource.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\api\callback.cc">
+      <ObjectFileName>$(IntDir)\src\api\callback.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\api\embed_helpers.cc">
+      <ObjectFileName>$(IntDir)\src\api\embed_helpers.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\api\encoding.cc">
+      <ObjectFileName>$(IntDir)\src\api\encoding.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\api\environment.cc">
+      <ObjectFileName>$(IntDir)\src\api\environment.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\api\exceptions.cc">
+      <ObjectFileName>$(IntDir)\src\api\exceptions.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\api\hooks.cc">
+      <ObjectFileName>$(IntDir)\src\api\hooks.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\api\utils.cc">
+      <ObjectFileName>$(IntDir)\src\api\utils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\async_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\async_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\base_object.cc">
+      <ObjectFileName>$(IntDir)\src\base_object.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\cares_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\cares_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\cleanup_queue.cc">
+      <ObjectFileName>$(IntDir)\src\cleanup_queue.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\connect_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\connect_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\connection_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\connection_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\debug_utils.cc">
+      <ObjectFileName>$(IntDir)\src\debug_utils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\env.cc">
+      <ObjectFileName>$(IntDir)\src\env.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\fs_event_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\fs_event_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\handle_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\handle_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\heap_utils.cc">
+      <ObjectFileName>$(IntDir)\src\heap_utils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\histogram.cc">
+      <ObjectFileName>$(IntDir)\src\histogram.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\js_native_api_v8.cc">
+      <ObjectFileName>$(IntDir)\src\js_native_api_v8.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\js_stream.cc">
+      <ObjectFileName>$(IntDir)\src\js_stream.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\json_utils.cc">
+      <ObjectFileName>$(IntDir)\src\json_utils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\js_udp_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\js_udp_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\module_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\module_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node.cc">
+      <ObjectFileName>$(IntDir)\src\node.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_api.cc">
+      <ObjectFileName>$(IntDir)\src\node_api.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_binding.cc">
+      <ObjectFileName>$(IntDir)\src\node_binding.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_blob.cc">
+      <ObjectFileName>$(IntDir)\src\node_blob.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_buffer.cc">
+      <ObjectFileName>$(IntDir)\src\node_buffer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_builtins.cc">
+      <ObjectFileName>$(IntDir)\src\node_builtins.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_config.cc">
+      <ObjectFileName>$(IntDir)\src\node_config.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_constants.cc">
+      <ObjectFileName>$(IntDir)\src\node_constants.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_contextify.cc">
+      <ObjectFileName>$(IntDir)\src\node_contextify.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_credentials.cc">
+      <ObjectFileName>$(IntDir)\src\node_credentials.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_dir.cc">
+      <ObjectFileName>$(IntDir)\src\node_dir.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_env_var.cc">
+      <ObjectFileName>$(IntDir)\src\node_env_var.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_errors.cc">
+      <ObjectFileName>$(IntDir)\src\node_errors.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_external_reference.cc">
+      <ObjectFileName>$(IntDir)\src\node_external_reference.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_file.cc">
+      <ObjectFileName>$(IntDir)\src\node_file.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_http_parser.cc">
+      <ObjectFileName>$(IntDir)\src\node_http_parser.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_http2.cc">
+      <ObjectFileName>$(IntDir)\src\node_http2.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_i18n.cc">
+      <ObjectFileName>$(IntDir)\src\node_i18n.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_main_instance.cc">
+      <ObjectFileName>$(IntDir)\src\node_main_instance.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_messaging.cc">
+      <ObjectFileName>$(IntDir)\src\node_messaging.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_metadata.cc">
+      <ObjectFileName>$(IntDir)\src\node_metadata.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_options.cc">
+      <ObjectFileName>$(IntDir)\src\node_options.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_os.cc">
+      <ObjectFileName>$(IntDir)\src\node_os.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_perf.cc">
+      <ObjectFileName>$(IntDir)\src\node_perf.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_platform.cc">
+      <ObjectFileName>$(IntDir)\src\node_platform.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_postmortem_metadata.cc">
+      <ObjectFileName>$(IntDir)\src\node_postmortem_metadata.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_process_events.cc">
+      <ObjectFileName>$(IntDir)\src\node_process_events.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_process_methods.cc">
+      <ObjectFileName>$(IntDir)\src\node_process_methods.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_process_object.cc">
+      <ObjectFileName>$(IntDir)\src\node_process_object.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_realm.cc">
+      <ObjectFileName>$(IntDir)\src\node_realm.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_report.cc">
+      <ObjectFileName>$(IntDir)\src\node_report.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_report_module.cc">
+      <ObjectFileName>$(IntDir)\src\node_report_module.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_report_utils.cc">
+      <ObjectFileName>$(IntDir)\src\node_report_utils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_serdes.cc">
+      <ObjectFileName>$(IntDir)\src\node_serdes.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_shadow_realm.cc">
+      <ObjectFileName>$(IntDir)\src\node_shadow_realm.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_snapshotable.cc">
+      <ObjectFileName>$(IntDir)\src\node_snapshotable.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_sockaddr.cc">
+      <ObjectFileName>$(IntDir)\src\node_sockaddr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_stat_watcher.cc">
+      <ObjectFileName>$(IntDir)\src\node_stat_watcher.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_symbols.cc">
+      <ObjectFileName>$(IntDir)\src\node_symbols.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_task_queue.cc">
+      <ObjectFileName>$(IntDir)\src\node_task_queue.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_trace_events.cc">
+      <ObjectFileName>$(IntDir)\src\node_trace_events.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_types.cc">
+      <ObjectFileName>$(IntDir)\src\node_types.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_url.cc">
+      <ObjectFileName>$(IntDir)\src\node_url.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_url_tables.cc">
+      <ObjectFileName>$(IntDir)\src\node_url_tables.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_util.cc">
+      <ObjectFileName>$(IntDir)\src\node_util.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_v8.cc">
+      <ObjectFileName>$(IntDir)\src\node_v8.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_wasi.cc">
+      <ObjectFileName>$(IntDir)\src\node_wasi.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_wasm_web_api.cc">
+      <ObjectFileName>$(IntDir)\src\node_wasm_web_api.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_watchdog.cc">
+      <ObjectFileName>$(IntDir)\src\node_watchdog.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_worker.cc">
+      <ObjectFileName>$(IntDir)\src\node_worker.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_zlib.cc">
+      <ObjectFileName>$(IntDir)\src\node_zlib.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\pipe_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\pipe_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\process_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\process_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\signal_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\signal_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\spawn_sync.cc">
+      <ObjectFileName>$(IntDir)\src\spawn_sync.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\stream_base.cc">
+      <ObjectFileName>$(IntDir)\src\stream_base.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\stream_pipe.cc">
+      <ObjectFileName>$(IntDir)\src\stream_pipe.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\stream_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\stream_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\string_bytes.cc">
+      <ObjectFileName>$(IntDir)\src\string_bytes.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\string_decoder.cc">
+      <ObjectFileName>$(IntDir)\src\string_decoder.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\tcp_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\tcp_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\timers.cc">
+      <ObjectFileName>$(IntDir)\src\timers.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\timer_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\timer_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\tracing\agent.cc">
+      <ObjectFileName>$(IntDir)\src\tracing\agent.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\tracing\node_trace_buffer.cc">
+      <ObjectFileName>$(IntDir)\src\tracing\node_trace_buffer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\tracing\node_trace_writer.cc">
+      <ObjectFileName>$(IntDir)\src\tracing\node_trace_writer.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\tracing\trace_event.cc">
+      <ObjectFileName>$(IntDir)\src\tracing\trace_event.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\tracing\traced_value.cc">
+      <ObjectFileName>$(IntDir)\src\tracing\traced_value.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\tty_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\tty_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\udp_wrap.cc">
+      <ObjectFileName>$(IntDir)\src\udp_wrap.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\util.cc">
+      <ObjectFileName>$(IntDir)\src\util.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\uv.cc">
+      <ObjectFileName>$(IntDir)\src\uv.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\large_pages\node_large_page.cc">
+      <ObjectFileName>$(IntDir)\src\large_pages\node_large_page.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector_agent.cc">
+      <ObjectFileName>$(IntDir)\src\inspector_agent.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector_io.cc">
+      <ObjectFileName>$(IntDir)\src\inspector_io.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector_profiler.cc">
+      <ObjectFileName>$(IntDir)\src\inspector_profiler.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector_js_api.cc">
+      <ObjectFileName>$(IntDir)\src\inspector_js_api.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector_socket.cc">
+      <ObjectFileName>$(IntDir)\src\inspector_socket.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector_socket_server.cc">
+      <ObjectFileName>$(IntDir)\src\inspector_socket_server.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector\main_thread_interface.cc">
+      <ObjectFileName>$(IntDir)\src\inspector\main_thread_interface.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector\node_string.cc">
+      <ObjectFileName>$(IntDir)\src\inspector\node_string.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector\runtime_agent.cc">
+      <ObjectFileName>$(IntDir)\src\inspector\runtime_agent.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector\tracing_agent.cc">
+      <ObjectFileName>$(IntDir)\src\inspector\tracing_agent.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector\worker_agent.cc">
+      <ObjectFileName>$(IntDir)\src\inspector\worker_agent.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\inspector\worker_inspector.cc">
+      <ObjectFileName>$(IntDir)\src\inspector\worker_inspector.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_aes.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_aes.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_bio.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_bio.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_common.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_common.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_dsa.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_dsa.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_hkdf.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_hkdf.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_pbkdf2.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_pbkdf2.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_sig.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_sig.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_timing.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_timing.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_cipher.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_cipher.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_context.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_context.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_ec.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_ec.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_hmac.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_hmac.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_random.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_random.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_rsa.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_rsa.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_spkac.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_spkac.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_util.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_util.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_clienthello.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_clienthello.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_dh.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_dh.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_hash.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_hash.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_keys.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_keys.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_keygen.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_keygen.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_scrypt.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_scrypt.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_tls.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_tls.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\crypto\crypto_x509.cc">
+      <ObjectFileName>$(IntDir)\src\crypto\crypto_x509.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\node_crypto.cc">
+      <ObjectFileName>$(IntDir)\src\node_crypto.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="tools\msvs\pch\node_pch.cc">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <ObjectFileName>$(IntDir)\tools\msvs\pch\node_pch.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(OutDir)\obj\global_intermediate\node_javascript.cc">
+      <ObjectFileName>$(IntDir)\obj\global_intermediate\node_javascript.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\Protocol.cpp">
+      <ObjectFileName>$(IntDir)\obj\global_intermediate\src\node\inspector\protocol\Protocol.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.cpp">
+      <ObjectFileName>$(IntDir)\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.cpp">
+      <ObjectFileName>$(IntDir)\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.cpp">
+      <ObjectFileName>$(IntDir)\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="tools\js2c.py">
+      <FileType>Document</FileType>
+      <Command>call call python "tools/js2c.py" "--directory" "lib" "--target" "$(OutDir)obj/global_intermediate/node_javascript.cc" "config.gypi" "deps/v8/tools/splaytree.mjs" "deps/v8/tools/codemap.mjs" "deps/v8/tools/consarray.mjs" "deps/v8/tools/csvparser.mjs" "deps/v8/tools/profile.mjs" "deps/v8/tools/profile_view.mjs" "deps/v8/tools/logreader.mjs" "deps/v8/tools/arguments.mjs" "deps/v8/tools/tickprocessor.mjs" "deps/v8/tools/sourcemap.mjs" "deps/v8/tools/tickprocessor-driver.mjs" "deps/acorn/acorn/dist/acorn.js" "deps/acorn/acorn-walk/dist/walk.js" "deps/cjs-module-lexer/lexer.js" "deps/cjs-module-lexer/dist/lexer.js" "deps/undici/undici.js"
+if %errorlevel% neq 0 exit /b %errorlevel%</Command>
+      <Message>node_js2c</Message>
+      <Outputs>$(OutDir)\obj\global_intermediate\node_javascript.cc</Outputs>
+      <AdditionalInputs>lib\_http_agent.js;lib\_http_client.js;lib\_http_common.js;lib\_http_incoming.js;lib\_http_outgoing.js;lib\_http_server.js;lib\_stream_duplex.js;lib\_stream_passthrough.js;lib\_stream_readable.js;lib\_stream_transform.js;lib\_stream_wrap.js;lib\_stream_writable.js;lib\_tls_common.js;lib\_tls_wrap.js;lib\assert.js;lib\assert\strict.js;lib\async_hooks.js;lib\buffer.js;lib\child_process.js;lib\cluster.js;lib\console.js;lib\constants.js;lib\crypto.js;lib\dgram.js;lib\diagnostics_channel.js;lib\dns.js;lib\dns\promises.js;lib\domain.js;lib\events.js;lib\fs.js;lib\fs\promises.js;lib\http.js;lib\http2.js;lib\https.js;lib\inspector.js;lib\inspector\promises.js;lib\internal\abort_controller.js;lib\internal\assert.js;lib\internal\assert\assertion_error.js;lib\internal\assert\calltracker.js;lib\internal\async_hooks.js;lib\internal\blob.js;lib\internal\blocklist.js;lib\internal\bootstrap\browser.js;lib\internal\bootstrap\loaders.js;lib\internal\bootstrap\node.js;lib\internal\bootstrap\switches\does_not_own_process_state.js;lib\internal\bootstrap\switches\does_own_process_state.js;lib\internal\bootstrap\switches\is_main_thread.js;lib\internal\bootstrap\switches\is_not_main_thread.js;lib\internal\buffer.js;lib\internal\child_process.js;lib\internal\child_process\serialization.js;lib\internal\cli_table.js;lib\internal\cluster\child.js;lib\internal\cluster\primary.js;lib\internal\cluster\round_robin_handle.js;lib\internal\cluster\shared_handle.js;lib\internal\cluster\utils.js;lib\internal\cluster\worker.js;lib\internal\console\constructor.js;lib\internal\console\global.js;lib\internal\constants.js;lib\internal\crypto\aes.js;lib\internal\crypto\certificate.js;lib\internal\crypto\cfrg.js;lib\internal\crypto\cipher.js;lib\internal\crypto\diffiehellman.js;lib\internal\crypto\ec.js;lib\internal\crypto\hash.js;lib\internal\crypto\hashnames.js;lib\internal\crypto\hkdf.js;lib\internal\crypto\keygen.js;lib\internal\crypto\keys.js;lib\internal\crypto\mac.js;lib\internal\crypto\pbkdf2.js;lib\internal\crypto\random.js;lib\internal\crypto\rsa.js;lib\internal\crypto\scrypt.js;lib\internal\crypto\sig.js;lib\internal\crypto\util.js;lib\internal\crypto\webcrypto.js;lib\internal\crypto\x509.js;lib\internal\debugger\inspect.js;lib\internal\debugger\inspect_client.js;lib\internal\debugger\inspect_repl.js;lib\internal\dgram.js;lib\internal\dns\callback_resolver.js;lib\internal\dns\promises.js;lib\internal\dns\utils.js;lib\internal\encoding.js;lib\internal\error_serdes.js;lib\internal\errors.js;lib\internal\event_target.js;lib\internal\events\symbols.js;lib\internal\file.js;lib\internal\fixed_queue.js;lib\internal\freelist.js;lib\internal\freeze_intrinsics.js;lib\internal\fs\cp\cp-sync.js;lib\internal\fs\cp\cp.js;lib\internal\fs\dir.js;lib\internal\fs\promises.js;lib\internal\fs\read_file_context.js;lib\internal\fs\recursive_watch.js;lib\internal\fs\rimraf.js;lib\internal\fs\streams.js;lib\internal\fs\sync_write_stream.js;lib\internal\fs\utils.js;lib\internal\fs\watchers.js;lib\internal\heap_utils.js;lib\internal\histogram.js;lib\internal\http.js;lib\internal\http2\compat.js;lib\internal\http2\core.js;lib\internal\http2\util.js;lib\internal\idna.js;lib\internal\inspector_async_hook.js;lib\internal\js_stream_socket.js;lib\internal\legacy\processbinding.js;lib\internal\linkedlist.js;lib\internal\main\check_syntax.js;lib\internal\main\environment.js;lib\internal\main\eval_stdin.js;lib\internal\main\eval_string.js;lib\internal\main\inspect.js;lib\internal\main\mksnapshot.js;lib\internal\main\print_help.js;lib\internal\main\prof_process.js;lib\internal\main\repl.js;lib\internal\main\run_main_module.js;lib\internal\main\test_runner.js;lib\internal\main\watch_mode.js;lib\internal\main\worker_thread.js;lib\internal\mime.js;lib\internal\modules\cjs\loader.js;lib\internal\modules\esm\assert.js;lib\internal\modules\esm\create_dynamic_module.js;lib\internal\modules\esm\fetch_module.js;lib\internal\modules\esm\formats.js;lib\internal\modules\esm\get_format.js;lib\internal\modules\esm\handle_process_exit.js;lib\internal\modules\esm\hooks.js;lib\internal\modules\esm\initialize_import_meta.js;lib\internal\modules\esm\load.js;lib\internal\modules\esm\loader.js;lib\internal\modules\esm\module_job.js;lib\internal\modules\esm\module_map.js;lib\internal\modules\esm\package_config.js;lib\internal\modules\esm\resolve.js;lib\internal\modules\esm\translators.js;lib\internal\modules\esm\utils.js;lib\internal\modules\helpers.js;lib\internal\modules\package_json_reader.js;lib\internal\modules\run_main.js;lib\internal\net.js;lib\internal\options.js;lib\internal\per_context\domexception.js;lib\internal\per_context\messageport.js;lib\internal\per_context\primordials.js;lib\internal\perf\event_loop_delay.js;lib\internal\perf\event_loop_utilization.js;lib\internal\perf\nodetiming.js;lib\internal\perf\observe.js;lib\internal\perf\performance.js;lib\internal\perf\performance_entry.js;lib\internal\perf\resource_timing.js;lib\internal\perf\timerify.js;lib\internal\perf\usertiming.js;lib\internal\perf\utils.js;lib\internal\policy\manifest.js;lib\internal\policy\sri.js;lib\internal\priority_queue.js;lib\internal\process\esm_loader.js;lib\internal\process\execution.js;lib\internal\process\per_thread.js;lib\internal\process\policy.js;lib\internal\process\pre_execution.js;lib\internal\process\promises.js;lib\internal\process\report.js;lib\internal\process\signal.js;lib\internal\process\task_queues.js;lib\internal\process\warning.js;lib\internal\process\worker_thread_only.js;lib\internal\promise_hooks.js;lib\internal\querystring.js;lib\internal\readline\callbacks.js;lib\internal\readline\emitKeypressEvents.js;lib\internal\readline\interface.js;lib\internal\readline\promises.js;lib\internal\readline\utils.js;lib\internal\repl.js;lib\internal\repl\await.js;lib\internal\repl\history.js;lib\internal\repl\utils.js;lib\internal\socket_list.js;lib\internal\socketaddress.js;lib\internal\source_map\prepare_stack_trace.js;lib\internal\source_map\source_map.js;lib\internal\source_map\source_map_cache.js;lib\internal\stream_base_commons.js;lib\internal\streams\add-abort-signal.js;lib\internal\streams\buffer_list.js;lib\internal\streams\compose.js;lib\internal\streams\destroy.js;lib\internal\streams\duplex.js;lib\internal\streams\duplexify.js;lib\internal\streams\end-of-stream.js;lib\internal\streams\from.js;lib\internal\streams\lazy_transform.js;lib\internal\streams\legacy.js;lib\internal\streams\operators.js;lib\internal\streams\passthrough.js;lib\internal\streams\pipeline.js;lib\internal\streams\readable.js;lib\internal\streams\state.js;lib\internal\streams\transform.js;lib\internal\streams\utils.js;lib\internal\streams\writable.js;lib\internal\structured_clone.js;lib\internal\test\binding.js;lib\internal\test\transfer.js;lib\internal\test_runner\coverage.js;lib\internal\test_runner\harness.js;lib\internal\test_runner\mock.js;lib\internal\test_runner\reporter\dot.js;lib\internal\test_runner\reporter\spec.js;lib\internal\test_runner\reporter\tap.js;lib\internal\test_runner\runner.js;lib\internal\test_runner\tap_checker.js;lib\internal\test_runner\tap_lexer.js;lib\internal\test_runner\tap_parser.js;lib\internal\test_runner\test.js;lib\internal\test_runner\tests_stream.js;lib\internal\test_runner\utils.js;lib\internal\test_runner\yaml_to_js.js;lib\internal\timers.js;lib\internal\tls\secure-context.js;lib\internal\tls\secure-pair.js;lib\internal\trace_events_async_hooks.js;lib\internal\tty.js;lib\internal\url.js;lib\internal\util.js;lib\internal\util\colors.js;lib\internal\util\comparisons.js;lib\internal\util\debuglog.js;lib\internal\util\inspect.js;lib\internal\util\inspector.js;lib\internal\util\iterable_weak_map.js;lib\internal\util\parse_args\parse_args.js;lib\internal\util\parse_args\utils.js;lib\internal\util\types.js;lib\internal\v8\startup_snapshot.js;lib\internal\v8_prof_polyfill.js;lib\internal\v8_prof_processor.js;lib\internal\validators.js;lib\internal\vm.js;lib\internal\vm\module.js;lib\internal\wasm_web_api.js;lib\internal\watch_mode\files_watcher.js;lib\internal\watchdog.js;lib\internal\webidl.js;lib\internal\webstreams\adapters.js;lib\internal\webstreams\compression.js;lib\internal\webstreams\encoding.js;lib\internal\webstreams\queuingstrategies.js;lib\internal\webstreams\readablestream.js;lib\internal\webstreams\transfer.js;lib\internal\webstreams\transformstream.js;lib\internal\webstreams\util.js;lib\internal\webstreams\writablestream.js;lib\internal\worker.js;lib\internal\worker\io.js;lib\internal\worker\js_transferable.js;lib\module.js;lib\net.js;lib\os.js;lib\path.js;lib\path\posix.js;lib\path\win32.js;lib\perf_hooks.js;lib\process.js;lib\punycode.js;lib\querystring.js;lib\readline.js;lib\readline\promises.js;lib\repl.js;lib\stream.js;lib\stream\consumers.js;lib\stream\promises.js;lib\stream\web.js;lib\string_decoder.js;lib\sys.js;lib\test.js;lib\timers.js;lib\timers\promises.js;lib\tls.js;lib\trace_events.js;lib\tty.js;lib\url.js;lib\util.js;lib\util\types.js;lib\v8.js;lib\vm.js;lib\wasi.js;lib\worker_threads.js;lib\zlib.js;deps\v8\tools\splaytree.mjs;deps\v8\tools\codemap.mjs;deps\v8\tools\consarray.mjs;deps\v8\tools\csvparser.mjs;deps\v8\tools\profile.mjs;deps\v8\tools\profile_view.mjs;deps\v8\tools\logreader.mjs;deps\v8\tools\arguments.mjs;deps\v8\tools\tickprocessor.mjs;deps\v8\tools\sourcemap.mjs;deps\v8\tools\tickprocessor-driver.mjs;deps\acorn\acorn\dist\acorn.js;deps\acorn\acorn-walk\dist\walk.js;deps\cjs-module-lexer\lexer.js;deps\cjs-module-lexer\dist\lexer.js;deps\undici\undici.js;config.gypi</AdditionalInputs>
+    </CustomBuild>
+    <CustomBuild Include="src\inspector\node_protocol.pdl">
+      <FileType>Document</FileType>
+      <Command>call call python "tools/inspector_protocol/convert_protocol_to_json.py" "src/inspector/node_protocol.pdl" "$(OutDir)obj/global_intermediate/src/node_protocol.json"
+if %errorlevel% neq 0 exit /b %errorlevel%</Command>
+      <Message>convert_node_protocol_to_json</Message>
+      <Outputs>$(OutDir)\obj\global_intermediate\src\node_protocol.json</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="src\inspector\node_protocol_config.json">
+      <FileType>Document</FileType>
+      <Command>call call python "tools/inspector_protocol/code_generator.py" "--jinja_dir" "tools/inspector_protocol" "--output_base" "$(OutDir)obj/global_intermediate/src" "--config" "src/inspector/node_protocol_config.json"
+if %errorlevel% neq 0 exit /b %errorlevel%</Command>
+      <Message>Generating node protocol sources from protocol json</Message>
+      <Outputs>$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\Forward.h;$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\Protocol.cpp;$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\Protocol.h;$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.cpp;$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.h;$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.cpp;$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.h;$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.cpp;$(OutDir)\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.h</Outputs>
+      <AdditionalInputs>$(OutDir)\obj\global_intermediate\src\node_protocol.json;tools\inspector_protocol\lib\Allocator_h.template;tools\inspector_protocol\lib\Array_h.template;tools\inspector_protocol\lib\base_string_adapter_cc.template;tools\inspector_protocol\lib\base_string_adapter_h.template;tools\inspector_protocol\lib\DispatcherBase_cpp.template;tools\inspector_protocol\lib\DispatcherBase_h.template;tools\inspector_protocol\lib\encoding_cpp.template;tools\inspector_protocol\lib\encoding_h.template;tools\inspector_protocol\lib\ErrorSupport_cpp.template;tools\inspector_protocol\lib\ErrorSupport_h.template;tools\inspector_protocol\lib\Forward_h.template;tools\inspector_protocol\lib\FrontendChannel_h.template;tools\inspector_protocol\lib\Maybe_h.template;tools\inspector_protocol\lib\Object_cpp.template;tools\inspector_protocol\lib\Object_h.template;tools\inspector_protocol\lib\Parser_cpp.template;tools\inspector_protocol\lib\Parser_h.template;tools\inspector_protocol\lib\Protocol_cpp.template;tools\inspector_protocol\lib\ValueConversions_h.template;tools\inspector_protocol\lib\Values_cpp.template;tools\inspector_protocol\lib\Values_h.template;tools\inspector_protocol\templates\Exported_h.template;tools\inspector_protocol\templates\Imported_h.template;tools\inspector_protocol\templates\TypeBuilder_cpp.template;tools\inspector_protocol\templates\TypeBuilder_h.template;tools\inspector_protocol\code_generator.py</AdditionalInputs>
+    </CustomBuild>
+    <CustomBuild Include="deps\v8\include\js_protocol.pdl">
+      <FileType>Document</FileType>
+      <Command>call call python "tools/inspector_protocol/concatenate_protocols.py" "deps/v8/include/js_protocol.pdl" "$(OutDir)obj/global_intermediate/src/node_protocol.json" "$(OutDir)obj/global_intermediate/concatenated_protocol.json"
+if %errorlevel% neq 0 exit /b %errorlevel%</Command>
+      <Message>concatenate_protocols</Message>
+      <Outputs>$(OutDir)\obj\global_intermediate\concatenated_protocol.json</Outputs>
+      <AdditionalInputs>$(OutDir)\obj\global_intermediate\src\node_protocol.json</AdditionalInputs>
+    </CustomBuild>
+    <CustomBuild Include="$(OutDir)\obj\global_intermediate\concatenated_protocol.json">
+      <FileType>Document</FileType>
+      <Command>call call python "tools/compress_json.py" "$(OutDir)obj/global_intermediate/concatenated_protocol.json" "$(OutDir)obj/global_intermediate/v8_inspector_protocol_json.h"
+if %errorlevel% neq 0 exit /b %errorlevel%</Command>
+      <Message>v8_inspector_compress_protocol_json</Message>
+      <Outputs>$(OutDir)\obj\global_intermediate\v8_inspector_protocol_json.h</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="deps\openssl\openssl\util\libcrypto.num">
+      <FileType>Document</FileType>
+      <Command>call call python "tools/mkssldef.py" "-CAES,BF,BIO,DES,DH,DSA,EC,ECDH,ECDSA,ENGINE,EVP,HMAC,MD4,MD5,PSK,RC2,RC4,RSA,SHA,SHA0,SHA1,SHA256,SHA512,SOCK,STDIO,TLSEXT,UI,FP_API,TLS1_METHOD,TLS1_1_METHOD,TLS1_2_METHOD,SCRYPT,OCSP,NEXTPROTONEG,RMD160,CAST,DEPRECATEDIN_1_1_0,DEPRECATEDIN_1_2_0" "-DWIN32" "-X^DSO" "-X^_" "-X^private_" "-Bdeps/zlib/win32/zlib.def" "-DOPENSSL_FIPS" "-o" "$(OutDir)obj/global_intermediate/openssl.def" "deps/openssl/openssl/util/libcrypto.num" "deps/openssl/openssl/util/libssl.num"
+if %errorlevel% neq 0 exit /b %errorlevel%</Command>
+      <Message>mkssldef</Message>
+      <Outputs>$(OutDir)\obj\global_intermediate\openssl.def</Outputs>
+      <AdditionalInputs>deps\openssl\openssl\util\libssl.num</AdditionalInputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="deps\googletest\gtest_prod.vcxproj">
+      <Project>{3C9ABA13-9181-AA7A-2749-4DD10EBFECAC}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="tools\icu\icuuc.vcxproj">
+      <Project>{6FEB5F0A-E6B2-54BE-BBB8-95D0237DA4D7}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="deps\openssl\openssl-cli.vcxproj">
+      <Project>{21D888B2-15AC-898B-EA33-9C73445681C1}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

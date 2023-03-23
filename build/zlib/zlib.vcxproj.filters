@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\adler32_simd.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\chromeconf.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\cpu_features.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\crc32.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\crc32_simd.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\deflate.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\gzguts.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\inffast.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\inffixed.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\inflate.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\inftrees.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\slide_hash_simd.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\trees.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\zconf.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\zlib.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\deps\zlib\zutil.h">
+      <Filter>src</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\deps\zlib\adler32_simd.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\compress.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\cpu_features.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\crc_folding.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\crc32.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\crc32_simd.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\deflate.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\gzclose.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\gzlib.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\gzread.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\gzwrite.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\infback.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\inffast.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\inflate.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\inftrees.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\trees.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\uncompr.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\zutil.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\deps\zlib\adler32.c">
+      <Filter>src</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\deps\zlib\BUILD.gn">
+      <Filter>src</Filter>
+    </None>
+    <None Include="..\..\deps\zlib\README.chromium">
+      <Filter>src</Filter>
+    </None>
+  </ItemGroup>
+</Project>
