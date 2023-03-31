@@ -2,10 +2,343 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '7ff336f1d64aa3a6583112c5a1c3af12d995eaaf'
-    oldFile: !uuid '44ee43d8edf32b371bbe653db2579de4acb1e583'
-gitCommitId: !uuid '503cf7d043ce9e145c3999586ca650eba4c9a770'
+  /build:
+    newFile: !uuid 'a627f3dda3a83c9fb7b5b1198f41828ef7766ed2'
+    oldFile: !uuid '9255aeca2eebfd4f012d9188b8b3075b3f595275'
+  /build/nodeall.vcxproj:
+    newFile: !uuid 'fe944b069e0c875ccee975dc14c8e2b2a184d150'
+    oldFile: !uuid '652248e727607edf9eeffbd0f2fa30d76e7ecb34'
+  /build/nodeall.vcxproj.filters:
+    newFile: !uuid '028f3729b024dfdbe24885000a42a4247a4d0f0c'
+    oldFile: !uuid 'cc4c604f016260776cc86295a4078f06c897b7a5'
+  /deps:
+    newFile: !uuid 'f018ee348c2159b2a8f335fe5795cbd73ee6eb91'
+    oldFile: !uuid 'c1a96e3efba892561bf9836a5d88d0905b7f1d1c'
+  /deps/miniv8:
+    newFile: !uuid 'd13aabf43043bf31bdb054f1d840477aba1681da'
+    oldFile: !uuid 'd059573f91b841d09b572ad3375f3e444adfe3e1'
+  /deps/miniv8/src:
+    newFile: !uuid '68870d9589cf6122a04a68282d6183983118748b'
+    oldFile: !uuid 'de43f9e388559b91b03680d4ba7f2aabc3c14f3a'
+  /deps/miniv8/src/EmptyCFun.cpp:
+    newFile: !uuid 'a666f4ff09ec6abdf6ea9eca66958b6f019e8520'
+    oldFile: !uuid '208a6a98f78f0d0a36bfac7a2525443ec67e3325'
+  /deps/miniv8/src/MiniV8Api.cpp:
+    newFile: !uuid '8bfff2277a54f5105198b3ca3234c0fca1f0b230'
+    oldFile: !uuid '1ca578b3dceaaa48d46db670bdae05719564c2a6'
+  /deps/miniv8/src/MiniV8Api.h:
+    newFile: !uuid '0beb2e8ef286d2d49a24f42d823fa0be65f1adf6'
+    oldFile: !uuid '522ef3d2887d9b7b470398ea4af2c913f917c83d'
+  /deps/miniv8/src/MiniV8Impl.cpp:
+    newFile: !uuid '192ee4525d5ade52c57c97b4b96b4ca106df1adb'
+    oldFile: !uuid 'ceccd3da35233d738ce664c272356ce7edaa8b25'
+  /deps/miniv8/src/quickjs.c:
+    newFile: !uuid '3c088e91e05b584c98733fc471fc1ea12cd51e69'
+    oldFile: !uuid '7273652c2428586036767e07e6775527d1b34b2d'
+  /deps/miniv8/src/quickjs.h:
+    newFile: !uuid '0cc2aaa1466a2a2e77600e533c7586751c9bfa72'
+    oldFile: !uuid '8d6c94e204479cb5f412195e6f8f278a7c88c9d9'
+  /gen:
+    newFile: !uuid '9cfc8c3330b5acb4a5d0c84bfd2d982c5776da49'
+    oldFile: null
+  /gen/global_intermediate:
+    newFile: !uuid '3a10daf03dea34ac826f3a6db25ddec43b3ad7d2'
+    oldFile: null
+  /gen/global_intermediate/concatenated_protocol.json:
+    newFile: !uuid '2252da81b3d72ea5ec7e9474d0ce86936b26f4fc'
+    oldFile: null
+  /gen/global_intermediate/generate-bytecode-output-root:
+    newFile: !uuid '72383819057ec7155d481495876bb3721b02c821'
+    oldFile: null
+  /gen/global_intermediate/generate-bytecode-output-root/builtins-generated:
+    newFile: !uuid 'b7ac6a2094f652e339aa3f17b02dfebcb3f509d1'
+    oldFile: null
+  /gen/global_intermediate/generate-bytecode-output-root/builtins-generated/bytecodes-builtins-list.h:
+    newFile: !uuid '5bf8159e3ab51dcdbe1dda492df1d27894dfd127'
+    oldFile: null
+  /gen/global_intermediate/icudt72l_dat.obj:
+    newFile: !uuid '4de810d96d8f6b812171ca21a2e7ab85d4215e16'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root:
+    newFile: !uuid 'a76d22c3c67311a2e666313cab484bd547f5e658'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/include:
+    newFile: !uuid '1a001b4de3f5a263ea489da4684953b7a5cd38d7'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/include/inspector:
+    newFile: !uuid 'e4f9a2abd7cfeab28e5d10585f7b6db4bf070971'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/include/inspector/Debugger.h:
+    newFile: !uuid 'd11de257de4932eb8be5a00c017d950c95d0e22a'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/include/inspector/Runtime.h:
+    newFile: !uuid 'ecab250eda07ae23639f9a4becf7f7e60020e37a'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/include/inspector/Schema.h:
+    newFile: !uuid '42def9c67674c206f8c66822ff483736964a1820'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src:
+    newFile: !uuid 'b9122891bfca7511043ddb584b4bb307da9c38a7'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector:
+    newFile: !uuid '6f0662e5e7a7a9484acee8da1a08f12bd38dc783'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol:
+    newFile: !uuid '902e76527bc73e4c512b06b093e9c1f1c5575c69'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Console.cpp:
+    newFile: !uuid '6f9e45937c6352b622d6a86a865bbe0bd8d269a7'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Console.h:
+    newFile: !uuid 'd52d6638d62fc308e3b525014c508031f96b546e'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Debugger.cpp:
+    newFile: !uuid '4876428a9c2e3091db91dda0dbd50fbcd1ad85ea'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Debugger.h:
+    newFile: !uuid 'e3fa9a1682b1e9fc2f3d0be5f5e06668aa8d58ba'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Forward.h:
+    newFile: !uuid '533159f106aaee4e9e44ce5b0f71353449946be5'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/HeapProfiler.cpp:
+    newFile: !uuid '93daa980459e2ada6eacb55de44b120a7157aa9c'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/HeapProfiler.h:
+    newFile: !uuid 'c4e51a13682ad36929c4137faac6efa0e5f3ccb7'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Profiler.cpp:
+    newFile: !uuid 'fa4a5f265df848f102368adb5b9ae1e3cd985144'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Profiler.h:
+    newFile: !uuid 'e06fc1c673d93ddb7412416ad940b3100e24571b'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Protocol.cpp:
+    newFile: !uuid '6fa6b8bcab98ff863741282a32ee9568e3d78c24'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Protocol.h:
+    newFile: !uuid 'dbb609e6641ee6ff22a48849ead75c627002a23a'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Runtime.cpp:
+    newFile: !uuid '3064b71a6962f252fa610b871551c099d4877bab'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Runtime.h:
+    newFile: !uuid '6e54b89c5d97ecab58fa962ba9332046bb2fb955'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Schema.cpp:
+    newFile: !uuid '1a1837cbc6b3ea2edbd8e34da2552f4957cc117e'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/Schema.h:
+    newFile: !uuid 'f1e843995c0f0c30f7fdeba0eb21c19e18a3dad9'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_2ae067bafd803e7c4cc1b534497e87bb719a4012.cache
+  : newFile: !uuid 'e081ba3539152c6909e4f7b254652cd1d987cc97'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_4e40db49d0023807bac43128223211e43452d410.cache
+  : newFile: !uuid '7db87f04c251b891ba412a949edd37730b105dac'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_5fe22e928122f95b77ce13dd50a877e9e2f82876.cache
+  : newFile: !uuid '253110ead076b19a9467cf675837ad1c3263c2cb'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_867951fa6360b1170e5b7464ef54f0ae5514463d.cache
+  : newFile: !uuid 'fc9a10fc68a3ba19e2ea40b1e5ac178fd602db42'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_8c927db3eb781c7f586be2c4b5697527f0bd6fae.cache
+  : newFile: !uuid '8d6a75959cb91b9f0dd94b8a77aa5864d188400d'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_9ad2e36e4c98395108fa20b2183043b06c56c412.cache
+  : newFile: !uuid '6326490b3bf93661c1f3603e7c410bbfd3099296'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_a7c0efe1e8e625b8659edf4d2d7ccc2e975b4e7c.cache
+  : newFile: !uuid 'cd889695e46e6802911b85062abbbff383ebf5c5'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_bb346293a0177c1becbf610938b1208c63698873.cache
+  : newFile: !uuid '86c733ca3644a6dcf4d19b8f9eb9023a3ca9ca4d'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_d314192395146cf96ed42f807bd0a97f83b57e2f.cache
+  : newFile: !uuid '0d543e2d3957578b7987ecd7657d75da5247946f'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_df0ca1ccb070c19d1ce863e736b97d28e0052c70.cache
+  : newFile: !uuid '32fa04190f87e29e22bff08727e272a2ed773f81'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_eea700140ff0f69e3e1f1515f0fc3e21532782ea.cache
+  : newFile: !uuid '7b679acbe8d8eac592f4d57cc38e2aca01f41f73'
+    oldFile: null
+  ? /gen/global_intermediate/inspector-generated-output-root/src/inspector/protocol/__jinja2_fb885149e08af393ae557f7aab62dc8d982a88c7.cache
+  : newFile: !uuid 'd6299742b44515f7a0b99de5f836b71b72c3e964'
+    oldFile: null
+  /gen/global_intermediate/inspector-generated-output-root/src/js_protocol.stamp:
+    newFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+    oldFile: null
+  /gen/global_intermediate/node_javascript.cc:
+    newFile: !uuid '9e65fe5173243b778adf8b5c904a32c51c92c3d3'
+    oldFile: null
+  /gen/global_intermediate/openssl.def:
+    newFile: !uuid '0f12a30c2624e5bdbd01a7f47a8a4f3f9c8a67f8'
+    oldFile: null
+  /gen/global_intermediate/src:
+    newFile: !uuid '0e22f41091303df98413e0f73b9c69f3691da647'
+    oldFile: null
+  /gen/global_intermediate/src/node:
+    newFile: !uuid '07101d84188bf5521d31d37e8e5d3a5448def4cc'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector:
+    newFile: !uuid 'cedbf4d9968877149ac070d2667530173ce79376'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol:
+    newFile: !uuid '661e2616e0de5bef5c13998b76f999c18e5fdb0c'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/Forward.h:
+    newFile: !uuid '6ca25e145fa1394bf56df25bd25678a2fadf37dd'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/NodeRuntime.cpp:
+    newFile: !uuid '1cf2be305f1ab4cebe32f716a49fefc85fcc99fc'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/NodeRuntime.h:
+    newFile: !uuid '4c7a2fcde2007006960a8fcb6fc78c8b47f8de75'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/NodeTracing.cpp:
+    newFile: !uuid '18ed0df02007df6f95c42040a5f9cf18f4c75bcd'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/NodeTracing.h:
+    newFile: !uuid '85d0c8314e26b3890cbc4eda51869025ba016b10'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/NodeWorker.cpp:
+    newFile: !uuid '06bab2615ea839fd94dba2650186662eb8ee4a85'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/NodeWorker.h:
+    newFile: !uuid '4dc7e2dbea2a84be8ec0cb7185151e5f50269ef4'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/Protocol.cpp:
+    newFile: !uuid '7e579a18e355ddb43c9031d4598d448111258df5'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/Protocol.h:
+    newFile: !uuid '75c307b08a57de5be740dba3c56c6c9c15827529'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_1606d29cc89e38191970151ac0485be3939a9459.cache:
+    newFile: !uuid '7148631fae22de2434832fa6f2dd9e9bbaff3f61'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_26524fcd70c09f946e4d74fbf983e977027fb752.cache:
+    newFile: !uuid '801812d5b7975a1c04dc7c0ac8c144f4954128c2'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_2d337b811ec46066b2744ccc11bcbb199719814c.cache:
+    newFile: !uuid '57b868bca72673647a72d1c1c1ecd0fa73845f0d'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_31d54d20b9042c82901bfd2a3d609f9364967eeb.cache:
+    newFile: !uuid '7f278d1536599944cfd62da827724577f8ca426d'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_396c2e51eca2dc15c9fb67af65b0edf08c146b22.cache:
+    newFile: !uuid '67029c9dbffe230a168a96cd3266804a8eef7cc9'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_443d5ca31a7b872f03c4d067146ef5df227e2557.cache:
+    newFile: !uuid '52e6d566c67d4bdb056310376f16fad896418ccf'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_47aeb85b9f30e66aed0189349209fed3413aaf0d.cache:
+    newFile: !uuid '4a126ad6abcfc836db9b2b06ff751cbad19e4f1f'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_4869b65578f52caf403a189281dd05685704cb5b.cache:
+    newFile: !uuid '439560fb82fbbaaf227a2cbdeb5d42945901d1f7'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_59f969c059fbc465163de8c7ecbdd9d72aae4ce0.cache:
+    newFile: !uuid '86f568887accbf4a318d2d296e62843d506f0c58'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_6b26e65ef1f1ab06d1bc79d130023bf5803ea57b.cache:
+    newFile: !uuid 'c63d44b1e1cde4cd67eb14f41d55b45490fb5acc'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_6ec128e81e072ae807a9161d87d7a72ec2242696.cache:
+    newFile: !uuid '511012deacd7a9256467dae8fef2855912ae4b7d'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_76c70842dbb760df5364ede632aa7ca16a1e13de.cache:
+    newFile: !uuid 'c80ca78a5dd6476bf506e40e59974474345c6487'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_7802d42698c0721cdfc5dd6230f38caf1f350afc.cache:
+    newFile: !uuid 'eb44bfe2d2956621eaf90ddb5df39c6065bc42ac'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_806c902adec2d879e8551b6432902a1bf4bb7abe.cache:
+    newFile: !uuid 'c37ae983e44c6faab86bd3bf633f2c8d025443c1'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_827e51d71384f732a93e8b7108838df4f1bcaa7d.cache:
+    newFile: !uuid 'f61225943caf0af08748d27f10b1d1395876ed26'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_8b25b48dd1536ea73053b3a5857b56bfbc2ad621.cache:
+    newFile: !uuid '166678599e22055338e7b8650f5c51e6af058add'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_97fdf25d56212267541d7b5d3815f0edeb127972.cache:
+    newFile: !uuid '984295c072619f9d51565e54632ed52d1d020fe4'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_9ebe256a1686fd88adb1ea339b12d7015e73524e.cache:
+    newFile: !uuid '80a7c23c55158f3f0fc974dd90a999b51151e614'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_b3c772ed45d97496ef27c97a8c18a5376df5794c.cache:
+    newFile: !uuid '93234da8536277b6af089fdaa0bd31f7a8e1a72f'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_b4917db30e48f3587faa220c0117eceb67a95f03.cache:
+    newFile: !uuid 'c5f5b739d3ad27f6dcd852480b9e0d8c62155a47'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_c69367cb409d1e9bb30144100cb8eb26a35fa553.cache:
+    newFile: !uuid '201ac08f6f1fe4ac7c970aa30180a258355d8458'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_d0639092dd0df273933ccb0fbc2e02c859ce6ca9.cache:
+    newFile: !uuid '774de2e5d522352bb9bb3f7077a7d1fd004fc147'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_d0dc4a0dfa73ff87c7cc47d4feb4c887421ffd88.cache:
+    newFile: !uuid 'ddf629ed2b266e89bce2df824ab59f97e64fef17'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_f6d88d88f119aebf452d8b3e153c2b6afe3afc6b.cache:
+    newFile: !uuid '0c15c00a398a35f6d3629c9f35d0fb8b27e714ff'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/__jinja2_fe647f1b25a69cfdd7b6743942b015177fab49bd.cache:
+    newFile: !uuid 'c7fb0d8895faddf71f456ad94c32a144457f65f5'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/base_string_adapter.cc:
+    newFile: !uuid '07e05bbd92a160f54e5dedea333ab41ce61dad76'
+    oldFile: null
+  /gen/global_intermediate/src/node/inspector/protocol/base_string_adapter.h:
+    newFile: !uuid '8e71da8d7d6186dbbe4a8cb0c743480293221dcd'
+    oldFile: null
+  /gen/global_intermediate/src/node_protocol.json:
+    newFile: !uuid 'c310adffc490ef7e51cd30c7fa3c61ff7960e1f7'
+    oldFile: null
+  /gen/global_intermediate/src/regexp:
+    newFile: !uuid 'a99876fa84b2fbda63db291552f0e86430f2f25e'
+    oldFile: null
+  /gen/global_intermediate/src/regexp/special-case.cc:
+    newFile: !uuid '016ef31f54b31136a4eba0aeb0e24d6bf4f4d116'
+    oldFile: null
+  /gen/global_intermediate/torque-generated:
+    newFile: !uuid '3290d95551ce4ac082bd1a759616d8938b2fcf95'
+    oldFile: null
+  /gen/global_intermediate/torque-generated/bit-fields.h:
+    newFile: !uuid 'aeb990727ca756b75daf4de6392e7b882413ba7c'
+    oldFile: null
+  /gen/global_intermediate/torque-generated/builtin-definitions.h:
+    newFile: !uuid 'e59a5bd35d463a6b304bb9f99c763c6cc917afa4'
+    oldFile: null
+  /src:
+    newFile: !uuid 'caafd2df5a72f6dd9918fd744535e104ccd1b5ab'
+    oldFile: !uuid 'cba6e853be714a9f644eeeb8aee5cf05a126790b'
+  /src/inspector:
+    newFile: !uuid 'cd445e479b01055cdd5c44e15974d5a285c81f8d'
+    oldFile: !uuid 'ba11d8d3cf2e2e9558ed397cf67eb8fb6403317d'
+  /src/inspector/node_string.cc:
+    newFile: !uuid '334499d5c9f60fd2b74dafc644ef3d5c8b535f01'
+    oldFile: !uuid 'c6b5535eaf1233283ff1a032e21002a19fe9d092'
+  /src/inspector/runtime_agent.h:
+    newFile: !uuid '92d552f0af4da28d140acdde2ddd49af05be5733'
+    oldFile: !uuid 'edddbf44a08e29fc5944c5bb61976396422bcfe1'
+  /src/inspector/tracing_agent.h:
+    newFile: !uuid '4e7fd755fa7d82f8c209f3a1d9ccafefb4331473'
+    oldFile: !uuid '2ad60eb50b7d6bf1db60401a490a861fe89d8ede'
+  /src/inspector/worker_agent.h:
+    newFile: !uuid '90800f11cd253f04770556f4acb007704359b0cb'
+    oldFile: !uuid '045fda8b892207d8a64fafa58dc719f06070305a'
+  /src/inspector_agent.cc:
+    newFile: !uuid 'ce27ec9a206bdc0d0e7a3e661dbe7e4bb30485d6'
+    oldFile: !uuid 'd48c900c404f61491bc83ea8e72f37ac3cf30b77'
+  /src/inspector_socket_server.cc:
+    newFile: !uuid 'ef0a7a8976f621ea91804876458234877664e825'
+    oldFile: !uuid '80438c1396681ddfd9a94a6aec1ca40bd2aff4eb'
+gitCommitId: !uuid 'ff5544bcbc5f73b6ec9e7c3d826119c432cad9ee'
 renames: {
   }
-revisionId: 5
+revisionId: 6
