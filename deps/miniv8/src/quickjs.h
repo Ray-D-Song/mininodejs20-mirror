@@ -724,6 +724,7 @@ JSValue __js_printf_like(2, 3) JS_ThrowInternalError(JSContext *ctx, const char 
 JSValue JS_ThrowOutOfMemory(JSContext *ctx);
 
 int JS_GetRefCount(JSContext* ctx, JSValue v);
+void JS_MaskTestValue(JSContext* ctx, JSValue v);
 
 void JS_FreeValue(JSContext* ctx, JSValue v);
 void JS_FreeValueRT(JSRuntime* rt, JSValue v);

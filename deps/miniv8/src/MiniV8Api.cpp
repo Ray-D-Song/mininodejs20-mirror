@@ -118,6 +118,7 @@ V8Context::V8Context(V8Isolate* isolate, JSContext* ctx)
 {
     m_head.m_type = kOTContext;
     m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Context;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     m_head.m_tracer = onV8HeadTraceOfV8Context;
     m_head.m_objectGroupId = (intptr_t)this; // context的组id设置成独一无二的一档
     m_isolate = isolate;
@@ -142,6 +143,7 @@ V8Context::V8Context(const V8Context& other)
 {
     m_head.m_type = other.m_head.m_type;
     m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Context;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     m_head.m_tracer = onV8HeadTraceOfV8Context;
     m_extrasBindingObject = other.m_extrasBindingObject;
     if (m_extrasBindingObject)
@@ -466,7 +468,6 @@ v8::internal::Object** v8::HandleScope::CreateHandle(v8::internal::Isolate* isol
     case miniv8::kOTFunction:
     case miniv8::kOTPromise:
     case miniv8::kOTResolver:
-    
     case miniv8::kOTObject:
     case miniv8::kOTValue:
     case miniv8::kOTScript:
@@ -504,6 +505,11 @@ v8::internal::Object** v8::HandleScope::CreateHandle(v8::internal::Isolate* isol
         index = (void**)head->m_isolatHandleScopeIndex;
     } else {
         index = iso->findHandleScopeEmptyIndex();
+        //miniv8ReleaseAssert(!head->m_isolatHandleScopeIndexHadClear, "");
+        if (!head->m_refOrDeref) { // 这种情况是刚才被handle scrope回收过句柄
+            head->m_refOrDeref = head->m_refOrDerefCopy;
+            head->m_refOrDeref(head, true);
+        }
         head->m_isolatHandleScopeIndex = index;
         *index = v8::Utils::maskPtr(ret);
     }
@@ -1398,6 +1404,16 @@ v8::Local<v8::Object> v8::Object::FindInstanceInPrototypeChain(v8::Local<v8::Fun
         proto = next;
     }
     return v8::Local<v8::Object>();
+}
+
+v8::Local<v8::Object> v8::Object::New(v8::Isolate* isolate, v8::Local<v8::Value> prototype_or_null,
+    v8::Local<v8::Name>* names, v8::Local<v8::Value>* values,
+    size_t length)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, true);
+    if (!prototype_or_null->IsNullOrUndefined() || names || values)
+        DebugBreak();
+    return New(isolate);
 }
 
 v8::Local<v8::Object> v8::Object::New(v8::Isolate* isolate)
@@ -3979,7 +3995,12 @@ static v8::Local<V8TypeT> typedArrayNew(v8::Local<v8::ArrayBuffer> arrayBuffer, 
     miniv8::V8Context* context = miniv8::V8Context::getEmptyCtx();
 
     miniv8::V8ArrayBuffer* arrayBuf = v8::Utils::openHandle<v8::ArrayBuffer, miniv8::V8ArrayBuffer>(*arrayBuffer);
-    JSValue val = JS_NewTypedArray(ctx, type, arrayBuf->v(arrayBuf), byteOffset, length);
+    //printDebug("typedArrayNew:%p\n", arrayBuf);
+
+    JSValue arrayBufVal = arrayBuf->v(arrayBuf);
+    //JS_DupValue(ctx, arrayBufVal); // 2023.3.30: 这里看起来要dup…
+
+    JSValue val = JS_NewTypedArray(ctx, type, arrayBufVal, byteOffset, length);
     JsTypeT* ret = JsTypeT::create(context, val);
     JS_FreeValue(ctx, val);
     return v8::Utils::convert<JsTypeT, V8TypeT>(ret);

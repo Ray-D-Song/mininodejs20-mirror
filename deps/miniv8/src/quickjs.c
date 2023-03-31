@@ -55,8 +55,8 @@
 #include "libbf.h"
 #endif
 
-// #pragma optimize("", on)
-// #pragma clang optimize on
+#pragma optimize("", off)
+#pragma clang optimize off
 
 #pragma comment(linker, "/STACK:10485760")
 
@@ -5203,15 +5203,15 @@ static JSValue JS_NewObjectFromShape(JSContext *ctx, JSShape *sh, JSClassID clas
 //     if (2812 == p->testCount) // document
 //         g_testObjDoc = p;
 
-    if (12093 == p->testCount)
-        g_testOxx = p;
+//     if (12093 == p->testCount)
+//         g_testOxx = p;
 
     if (p->testCount < kTestObjCount)
         g_testObj[p->testCount] = p;
 
     JSValue ret_v = JS_MKPTR(JS_TAG_OBJECT, p);
 
-    qjsPrint("JS_NewObjectFromShape: %p, %d, %I64u\n", p, p->testCount);
+    //qjsPrint("JS_NewObjectFromShape: %p, %d, %I64u\n", p, p->testCount);
 
 //     if (10032 == p->testCount)
 //         g_testObjDoc = p;
@@ -6061,6 +6061,13 @@ void __JS_FreeValue(JSContext *ctx, JSValue v)
 
 //BOOL g_isFromContextGlobal = FALSE;
 //JSValue g_bugStringVal = JS_UNDEFINED + 1;
+
+void JS_MaskTestValue(JSContext* ctx, JSValue v)
+{
+    JSRefCountHeader* p = (JSRefCountHeader*)JS_VALUE_GET_PTR(v);
+    JSObject* obj = (JSObject*)p;
+    g_testOxx = obj;
+}
 
 void JS_FreeValue(JSContext* ctx, JSValue v)
 {
@@ -17707,9 +17714,9 @@ static JSValue JS_CallInternal(JSContext *caller_ctx, JSValueConst func_obj,
     size_t alloca_size;
 
     (*stack_count)++;
-    if (*stack_count > 50) {
+    if (*stack_count > 150) {
         (*stack_count)--;
-        //JS_PrintStack(caller_ctx);
+        JS_PrintStack(caller_ctx);
         return JS_ThrowTypeError(caller_ctx, "stack overflow");
     }
 
@@ -54731,6 +54738,9 @@ static int typed_array_init(JSContext *ctx, JSValueConst obj,
     JSObject *p, *pbuffer;
     JSArrayBuffer *abuf;
     int size_log2;
+
+    if (0)
+        JS_PrintStack(ctx);
 
     p = JS_VALUE_GET_OBJ(obj);
     size_log2 = typed_array_size_log2(p->class_id);

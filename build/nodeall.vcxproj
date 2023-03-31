@@ -695,11 +695,11 @@
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
       </ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="..\out\Release\obj\global_intermediate\node_javascript.cc" />
-    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.cpp" />
-    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.cpp" />
-    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.cpp" />
-    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Protocol.cpp" />
+    <ClCompile Include="..\gen\global_intermediate\node_javascript.cc" />
+    <ClCompile Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeRuntime.cpp" />
+    <ClCompile Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeTracing.cpp" />
+    <ClCompile Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeWorker.cpp" />
+    <ClCompile Include="..\gen\global_intermediate\src\node\inspector\protocol\Protocol.cpp" />
     <ClCompile Include="..\src\api\async_resource.cc" />
     <ClCompile Include="..\src\api\callback.cc" />
     <ClCompile Include="..\src\api\embed_helpers.cc" />
@@ -957,12 +957,13 @@
     <ClInclude Include="..\deps\uvwasi\src\uvwasi_alloc.h" />
     <ClInclude Include="..\deps\uvwasi\src\uv_mapping.h" />
     <ClInclude Include="..\deps\uvwasi\src\wasi_rights.h" />
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\base_string_adapter.h" />
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Forward.h" />
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.h" />
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.h" />
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.h" />
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Protocol.h" />
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\base_string_adapter.h" />
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\Forward.h" />
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeRuntime.h" />
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeTracing.h" />
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeWorker.h" />
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\Protocol.h" />
+    <ClInclude Include="..\gen\global_intermediate\v8_inspector_protocol_json.h" />
     <ClInclude Include="..\src\acorn_version.h" />
     <ClInclude Include="..\src\aliased_buffer.h" />
     <ClInclude Include="..\src\aliased_struct-inl.h" />

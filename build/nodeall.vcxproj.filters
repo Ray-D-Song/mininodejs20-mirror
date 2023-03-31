@@ -783,21 +783,6 @@
     <ClCompile Include="..\deps\brotli\c\enc\backward_references.c">
       <Filter>deps\brotli\c\enc</Filter>
     </ClCompile>
-    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.cpp">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClCompile>
-    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.cpp">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClCompile>
-    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.cpp">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClCompile>
-    <ClCompile Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Protocol.cpp">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClCompile>
-    <ClCompile Include="..\out\Release\obj\global_intermediate\node_javascript.cc">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate</Filter>
-    </ClCompile>
     <ClCompile Include="..\deps\brotli\c\enc\histogram_brotli.c">
       <Filter>deps\brotli\c\enc</Filter>
     </ClCompile>
@@ -815,6 +800,21 @@
     </ClCompile>
     <ClCompile Include="..\deps\base64\base64\lib\tables\tables.c">
       <Filter>deps\base64\base64\lib\tables</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeRuntime.cpp">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeTracing.cpp">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeWorker.cpp">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gen\global_intermediate\src\node\inspector\protocol\Protocol.cpp">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClCompile>
+    <ClCompile Include="..\gen\global_intermediate\node_javascript.cc">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1628,24 +1628,6 @@
     <ClInclude Include="..\deps\brotli\c\include\brotli\decode.h">
       <Filter>deps\brotli\c\include\brotli</Filter>
     </ClInclude>
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\base_string_adapter.h">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClInclude>
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Forward.h">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClInclude>
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeRuntime.h">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClInclude>
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeTracing.h">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClInclude>
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\NodeWorker.h">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClInclude>
-    <ClInclude Include="..\out\Release\obj\global_intermediate\src\node\inspector\protocol\Protocol.h">
-      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
-    </ClInclude>
     <ClInclude Include="..\deps\base64\base64\lib\codecs.h">
       <Filter>deps\base64\base64\lib</Filter>
     </ClInclude>
@@ -1663,6 +1645,27 @@
     </ClInclude>
     <ClInclude Include="..\deps\base64\base64\lib\tables\table_dec_32bit.h">
       <Filter>deps\base64\base64\lib\tables</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\Forward.h">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeRuntime.h">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeTracing.h">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\NodeWorker.h">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\Protocol.h">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gen\global_intermediate\src\node\inspector\protocol\base_string_adapter.h">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate\src%255cnode%255cinspector%255cprotocol</Filter>
+    </ClInclude>
+    <ClInclude Include="..\gen\global_intermediate\v8_inspector_protocol_json.h">
+      <Filter>gen\Release%255cobj%255cglobal_intermediate</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

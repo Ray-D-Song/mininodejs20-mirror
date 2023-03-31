@@ -1,7 +1,7 @@
 #ifndef SRC_INSPECTOR_RUNTIME_AGENT_H_
 #define SRC_INSPECTOR_RUNTIME_AGENT_H_
 
-#include "node/inspector/protocol/NodeRuntime.h"
+#include "../gen/global_intermediate/src/node/inspector/protocol/NodeRuntime.h"
 #include "v8.h"
 
 namespace node {

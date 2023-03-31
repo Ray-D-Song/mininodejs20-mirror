@@ -163,6 +163,8 @@ struct V8Head {
     void** m_isolatHandleScopeIndex; // 方便v8::HandleScope::CreateHandle
     void** m_isolatGlobalScopeIndex;
 
+    bool m_isolatHandleScopeIndexHadClear;
+
     int32_t m_countId;
     JSValue m_qjsValue;
 
@@ -172,6 +174,7 @@ struct V8Head {
     uint8_t m_nodeState;
 
     V8HeadRefOrDerefFun m_refOrDeref; // 本回调表示从isolate上摘下来。此时要么delete自己，要么js_freeval，再在里面delete
+    V8HeadRefOrDerefFun m_refOrDerefCopy; // 复制一份，因为m_refOrDeref有可能被清空，然后还没等gc又有地方需要ref了（例如handleScrope）
     V8HeadTraceFun m_tracer; // gc的时候遍历、标记染色
 
     void* m_weakCallback;
@@ -257,6 +260,7 @@ public:
     void refGlobalizeHandleIndex(intptr_t idx);
 
     void gcTempScopeHandles();
+    void checkGcTempScopeHandles(V8Head* head);
 
     void visitHandlesWithClassIds(v8::PersistentHandleVisitor* visitor);
 
@@ -383,12 +387,14 @@ public:
     {
         m_head.m_type = kOTStackTrace;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8StackTrace;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
 
-    static void onV8HeadRefOrDerefOfV8StackTrace(V8Head* head, bool)
+    static void onV8HeadRefOrDerefOfV8StackTrace(V8Head* head, bool ref)
     {
         V8StackTrace* self = (V8StackTrace*)head;
-        delete self;
+        if (!ref)
+            delete self;
     }
 
     int getFrameCount() const
@@ -531,6 +537,7 @@ public:
     {
         m_head.m_type = kOTData;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Data;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
         m_head.m_tracer = onV8HeadTraceOfV8Data;
         m_ctx = ctx;
         m_head.m_qjsValue = value;
@@ -623,12 +630,14 @@ public:
     {
         m_head.m_type = kOTNumber;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Number;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
     V8Number(double num) : V8Value(nullptr, JS_NULL)
     {
         m_head.m_type = kOTNumber;
         m_head.m_qjsValue = JS_NewFloat64(nullptr, num);
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Number;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
 
     static void onV8HeadRefOrDerefOfV8Number(V8Head* head, bool reference)
@@ -743,12 +752,14 @@ public:
     {
         m_head.m_type = kOTBoolean;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Boolean;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
 
     V8Boolean(bool value) : V8Primitive(NULL, JS_NewBool(NULL, value))
     {
         m_head.m_type = kOTBoolean;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Boolean;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
 private:
     static void onV8HeadRefOrDerefOfV8Boolean(V8Head* head, bool reference)
@@ -765,6 +776,7 @@ public:
     {
         m_head.m_type = kOTName;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Name;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
 
     static void onV8HeadRefOrDerefOfV8Name(V8Head* head, bool reference)
@@ -843,6 +855,7 @@ public:
     {
         m_head.m_type = kOTAccessorSignature;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8AccessorSignature;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
 
     static void onV8HeadRefOrDerefOfV8AccessorSignature(V8Head* head, bool ref)
@@ -910,6 +923,7 @@ public:
         isFunciton = true;
         v = V8Function_v;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Function;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
         m_head.m_tracer = onV8HeadTraceOfV8Function;
     }
 
@@ -1130,6 +1144,7 @@ public:
     {
         m_head.m_type = kOTScript;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Script;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
     void setSource(const std::string& src) { m_src = src; }
     const std::string& getSource() const { return m_src; }
@@ -1156,6 +1171,7 @@ public:
     {
         m_head.m_type = kOTScript;
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8UnboundScript;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
     void setSource(const std::string& src) { m_src = src; }
     const std::string& getSource() const { return m_src; }
@@ -1222,6 +1238,12 @@ private:
     {
         m_internalFieldCount = 2;
         m_head.m_type = kOTArrayBuffer;
+
+//         static int s_count = 0;
+//         if (56 == s_count)
+//             JS_MaskTestValue(ctx->ctx(), value);
+//         printDebug("V8ArrayBuffer:%p, %d, %llu\n", this, s_count, value);
+//         s_count++;
     }
 
     std::shared_ptr<v8::BackingStore> m_store;
@@ -1394,6 +1416,7 @@ public:
         m_head.m_type = kOTInteger;
         m_head.m_qjsValue = JS_NewInt32(nullptr, val);
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Integer;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
 
     V8Integer(uint32_t val)
@@ -1402,6 +1425,7 @@ public:
         m_head.m_type = kOTInteger;
         m_head.m_qjsValue = JS_NewUint32(nullptr, val);
         m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Integer;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     }
 
     V8Integer(int64_t val)
@@ -1520,8 +1544,7 @@ template<class To>
 static inline To* Utils::toHandle(uintptr_t p)
 {
 #if 1 // def _DEBUG
-    if ((p & 1) == 0)
-        DebugBreak();
+    miniv8ReleaseAssert((p & 1) != 0, "Utils::toHandle fail\n");
 #endif
     p &= ~((uintptr_t)1); // https://v8.dev/blog/pointer-compression 去掉低位的1才是真正的指针地址
     return (To*)(void*)p;
@@ -1574,8 +1597,7 @@ static inline v8::Local<To> Utils::convert(From* obj)
         return Local<To>(nullptr);
 
 #if 1 // def _DEBUG
-    if (((uintptr_t)obj & 1) == 1)
-        DebugBreak();
+    miniv8ReleaseAssert(((uintptr_t)obj & 1) != 1, "Utils::convert fail\n");
 #endif
 
     miniv8::V8Isolate* isolate = miniv8::V8Isolate::GetCurrent();
@@ -1588,6 +1610,11 @@ static inline v8::Local<To> Utils::convert(From* obj)
 
     if (!head->m_isolatHandleScopeIndex) {
         ret = isolate->findHandleScopeEmptyIndex();
+        //miniv8ReleaseAssert(!head->m_isolatHandleScopeIndexHadClear, "");
+        if (!head->m_refOrDeref) { // 这种情况是刚才被handle scrope回收过句柄
+            head->m_refOrDeref = head->m_refOrDerefCopy;
+            head->m_refOrDeref(head, true);
+        }
         head->m_isolatHandleScopeIndex = ret;
     } else {
         ret = (void**)head->m_isolatHandleScopeIndex;

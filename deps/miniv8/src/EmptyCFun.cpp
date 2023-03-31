@@ -268,12 +268,6 @@ v8::Local<v8::BigInt> v8::BigInt::New(v8::Isolate*, __int64)
     return v8::Local<v8::BigInt>();
 }
 
-v8::Local<v8::Object> v8::Object::New(v8::Isolate*, v8::Local<v8::Value>, v8::Local<v8::Name>*, v8::Local<v8::Value>*, size_t)
-{
-    printEmptyFuncInfo(__FUNCTION__, true, true);
-    return v8::Local<v8::Object>();
-}
-
 v8::MaybeLocal<v8::Value> v8::JSON::Parse(v8::Local<v8::Context>, v8::Local<v8::String>)
 {
     printEmptyFuncInfo(__FUNCTION__, true, true);

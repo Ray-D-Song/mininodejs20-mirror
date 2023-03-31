@@ -1,5 +1,5 @@
 #include "node_string.h"
-#include "node/inspector/protocol/Protocol.h"
+#include "../gen/global_intermediate/src/node/inspector/protocol/Protocol.h"
 
 #include <unicode/unistr.h>
 

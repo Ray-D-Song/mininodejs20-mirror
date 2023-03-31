@@ -998,6 +998,7 @@ V8Head::V8Head()
     m_prev = nullptr;
     m_isolatHandleScopeIndex = nullptr;
     m_isolatGlobalScopeIndex = nullptr;
+    m_isolatHandleScopeIndexHadClear = false;
     m_objectGroupId = 0;
     m_qjsValue = JS_NULL;
     m_weakCallback = nullptr;
@@ -1037,8 +1038,22 @@ V8Head::V8Head()
 //     if (1135 == m_countId) // global的prototype对象
 //         OutputDebugStringA("");
 
-    if (632 == m_countId)
+    if (19100 == m_countId)
         OutputDebugStringA("");
+}
+
+// 检查GC的时候，是不是被释放的对象还在m_tempScopeHandles里
+void V8Isolate::checkGcTempScopeHandles(V8Head* head)
+{
+    for (size_t j = 0; j < m_tempScopeHandles.size(); ++j) {
+        std::vector<void**>* handles = m_tempScopeHandles[j];
+
+        for (size_t i = 0; i < handles->size(); ++i) {
+            void** ptr = (void**)handles->at(i);
+            if (head->m_isolatHandleScopeIndex == ptr)
+                DebugBreak();
+        }
+    }
 }
 
 V8Head::~V8Head()
@@ -1060,8 +1075,11 @@ V8Head::~V8Head()
     if (m_next)
         m_next->m_prev = m_prev;
 
-    if (m_isolatHandleScopeIndex)
+    if (m_isolatHandleScopeIndex) {
+        isolate->checkGcTempScopeHandles(this);
+        printDebug("~V8Head: %p\n", m_isolatHandleScopeIndex);
         *m_isolatHandleScopeIndex = nullptr;
+    }
     
     if (m_isolatGlobalScopeIndex)
         *m_isolatGlobalScopeIndex = nullptr;
@@ -1107,10 +1125,10 @@ static void** findHandleEmptyIndex(int* handleIndex, std::vector<void*>* handles
 
     size_t count = 0;
     for (size_t i = *handleIndex; ; ++i, ++count) {
-        if (count == 20000)
-            OutputDebugStringA("");
-        if (i == 60000)
-            OutputDebugStringA("");
+//         if (count == 20000)
+//             OutputDebugStringA("");
+//         if (i == 60000)
+//             OutputDebugStringA("");
 
         if (count == handles->size()) {
             testHandleEmptyIndex(handles);
@@ -1145,15 +1163,28 @@ void V8Isolate::refGlobalizeHandleIndex(intptr_t idx)
 void** V8Isolate::findHandleScopeEmptyIndex()
 {
     void** ret = findHandleEmptyIndex(&m_scopeHandleIndex, &m_scopeHandles);
-    //m_tempScopeHandles.push_back(ret);
-//     V8Context* v8ctx = getCurrentCtx();
-//     if (v8ctx)
-//         v8ctx->registerHandleScope(ret);
+
+    for (size_t j = 0; j < m_tempScopeHandles.size(); ++j) {
+        std::vector<void**>* handles = m_tempScopeHandles[j];
+        for (size_t i = 0; i < handles->size(); ++i) {
+            void** ptr = (void**)handles->at(i);
+            if (ret == ptr) { // 找一下有没重复申请了的 
+                DebugBreak();
+                return ret;
+            }
+        }
+    }
 
     if (m_tempScopeHandles.size() > 0) { // 第一次调用可能是空的
         std::vector<void**>* handles = m_tempScopeHandles[m_tempScopeHandles.size() - 1];
         handles->push_back(ret);
     }
+
+//     static int s_count = 0;
+//     if (19421 == s_count)
+//         OutputDebugStringA("");
+//     printDebug("findHandleScopeEmptyIndex:%p, %d\n", ret, s_count);
+//     s_count++;
 
     return ret;
 }
@@ -1191,6 +1222,8 @@ void V8Isolate::exitHandleScope()
 
     for (size_t i = 0; i < handles->size(); ++i) {
         void** ptr = (void**)handles->at(i);
+//         if (!(*ptr)) // GC的时候，有可能被释放的对象还在m_tempScopeHandles里，这会导致*ptr为null
+//             continue;
 
         miniv8::V8Head* head = (miniv8::V8Head*)v8::Utils::toHandle<miniv8::V8Data>((uintptr_t)(*ptr));
         if (g_testFunc == head)
@@ -1525,7 +1558,7 @@ V8Object* V8Object::createFromType(V8Context* ctx, JSValue value, V8ObjectType t
     else
         DebugBreak();
 
-    //JS_DupValue(ctx->ctx(), value);
+    int ref = JS_GetRefCount(ctx->ctx(), value);
     v8::Local<v8::Object> retv8 = v8::Utils::convert<miniv8::V8Object, v8::Object>(ret); // 调用一下，这样可以自动内存回收
     return ret;
 }
@@ -1555,6 +1588,7 @@ V8Object::V8Object(V8Context* ctx, JSValue value) : V8Value(ctx, value)
 {
     m_head.m_type = kOTObject;
     m_head.m_refOrDeref = V8Object::onV8HeadRefOrDerefOfV8Object;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     m_head.m_tracer = V8Object::onV8HeadTraceOfV8Object;
     
     m_props = nullptr;
@@ -1601,8 +1635,12 @@ void V8Object::onJsUserDataWeakFuncOfV8Object(JSValue obj, void* userdata, JS_US
 
 void V8Object::onV8HeadRefOrDerefOfV8Object(V8Head* head, bool ref)
 {
-    miniv8ReleaseAssert(!ref, "onV8HeadRefOrDerefOfV8Function fail\n");
     V8Object* self = (V8Object*)head;
+    if (ref) {
+        JSValue v = self->v(self);
+        JS_DupValue(nullptr, v);
+        return;
+    }
     if (JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_NULL)) {
         delete self;
         return;
@@ -1610,6 +1648,7 @@ void V8Object::onV8HeadRefOrDerefOfV8Object(V8Head* head, bool ref)
 
     JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
     JS_FreeValueRT(rt, self->m_head.m_qjsValue); // 这里面有回调，会析构V8Data
+    //printDebug("onV8HeadRefOrDerefOfV8Object %p\n", head);
 }
 
 void V8Object::onV8HeadTraceOfV8Object(void* tracer, V8Head* ptr)
@@ -1835,8 +1874,13 @@ void V8Function::onJsUserDataWeakFuncOfV8Function(JSValue obj, void* userdata, J
 
 void V8Function::onV8HeadRefOrDerefOfV8Function(V8Head* head, bool ref)
 {
-    miniv8ReleaseAssert(!ref, "onV8HeadRefOrDerefOfV8Function fail\n");
     V8Function* self = (V8Function*)head;
+    if (ref) {
+        JSValue v = self->v(self);
+        JS_DupValue(nullptr, v);
+        return;
+    }
+
     if (JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_NULL)) {
         delete self;
         return;
@@ -1899,8 +1943,7 @@ V8Signature::V8Signature(int funcTemplId)
     m_head.m_type = kOTSignature;
     m_funcTemplId = funcTemplId;
     m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Signature;
-    if (308 == funcTemplId)
-        OutputDebugStringA("");
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
 }
 
 void V8FunctionTemplate::setClassName(const std::string& name)
@@ -2111,6 +2154,7 @@ V8Template::V8Template()
     m_instanceTemplate = nullptr;
     m_prototypeTemplate = nullptr;
     m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Template;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     m_head.m_tracer = onV8HeadTraceOfV8Template;
     JS_SetUserdata(ctx, m_head.m_qjsValue, &V8Template::onJsUserDataWeakFuncOfV8Template, this);
 
@@ -2171,8 +2215,11 @@ void V8Template::onJsUserDataWeakFuncOfV8Template(JSValue obj, void* userdata, J
 void V8Template::onV8HeadRefOrDerefOfV8Template(V8Head* head, bool ref)
 {
     V8Template* self = (V8Template*)head;
-    if (ref)
-        DebugBreak();
+    if (ref) {
+        JSValue v = self->v(self);
+        JS_DupValue(nullptr, v);
+        return;
+    }
     self->destroy();
 }
 
@@ -2592,8 +2639,13 @@ JSValue V8String::V8String_v(V8Data* ptr)
 
 void V8String::onV8HeadRefOrDerefOfV8String(V8Head* head, bool ref)
 {
-    miniv8ReleaseAssert(!ref, "onV8HeadRefOrDerefOfV8Function fail\n");
     V8String* self = (V8String*)head;
+    if (ref) {
+        JSValue v = self->v(self);
+        JS_DupValue(nullptr, v);
+        return;
+    }
+
     if (JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_NULL) ||
         JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_SymbolGetIterator(NULL)) ||
         JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_SymbolToStringTag(NULL))) {
@@ -2610,6 +2662,7 @@ void V8String::init()
 {
     m_head.m_type = kOTString;
     m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8String;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     v = V8String_v;
     m_twoByteExternalString = nullptr;
     m_oneByteExternalString = nullptr;
@@ -2672,6 +2725,7 @@ V8Symbol::V8Symbol(const std::string& str) : V8String()
     m_str = new std::string(str);
     v = V8String_v;
     m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Symbol;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
 
     if (str == "Symbol.iterator")
         m_head.m_qjsValue =  JS_SymbolGetIterator(NULL);
@@ -2705,6 +2759,10 @@ void V8Symbol::onV8HeadRefOrDerefOfV8Symbol(V8Head* head, bool ref)
 {
     miniv8ReleaseAssert(!ref, "V8Symbol::onV8HeadRefOrDerefOfV8Symbol fail\n");
     V8Symbol* self = (V8Symbol*)head;
+    if (ref) {
+        return;
+    }
+
     if (JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_NULL) ||
         JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_SymbolGetIterator(NULL)) ||
         JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_SymbolToStringTag(NULL))) {
@@ -2736,6 +2794,12 @@ void V8External::onV8HeadRefOrDerefOfV8External(V8Head* head, bool ref)
 {
     miniv8ReleaseAssert(!ref, "onV8HeadRefOrDerefOfV8External fail\n");
     V8External* self = (V8External*)head;
+    if (ref) {
+        JSValue v = self->v(self);
+        JS_DupValue(nullptr, v);
+        return;
+    }
+    
     JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
     JS_FreeValueRT(rt, self->m_head.m_qjsValue); // 这里面有回调，会析构V8Data
 }
@@ -2749,6 +2813,7 @@ void V8External::onUserDataWeakFuncOfV8External(JSValue obj, void* userdata, JS_
 void V8External::initQjsValue(bool isCheckCtx)
 {
     m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8External;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     JSContext* ctx = V8Context::getCurrentJsCtx();
     if (!ctx) {
         miniv8ReleaseAssert(!isCheckCtx, "V8External::initQjsValue fail\n");
@@ -2885,10 +2950,15 @@ void V8Resolver::onV8HeadRefOrDerefOfV8Resolver(V8Head* head, bool ref)
     V8Resolver* self = (V8Resolver*)head;
     miniv8::V8Context* context = miniv8::V8Context::getEmptyCtx();
     JSContext* ctx = context->ctx();
+    if (ref) {
+        JSValue v = self->v(self);
+        JS_DupValue(nullptr, v);
+        return;
+    }
 
-    int count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
+    //int count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
     JS_DeletePropertyStr(ctx, self->m_head.m_qjsValue, "promise", 0);
-    count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
+    //count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
 
     JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
     JS_FreeValueRT(rt, self->m_head.m_qjsValue);
@@ -2910,6 +2980,7 @@ V8Resolver::V8Resolver(V8Context* ctx, JSValue value)
     m_promise = nullptr;
 
     m_head.m_refOrDeref = &V8Resolver::onV8HeadRefOrDerefOfV8Resolver;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     m_head.m_tracer = &V8Resolver::onV8HeadTraceOfV8Resolver;
     m_head.m_qjsValue = value;
     JS_DupValue(ctx->ctx(), m_head.m_qjsValue);
@@ -2936,6 +3007,7 @@ V8Promise::V8Promise(V8Context* ctx, JSValue value)
     m_head.m_qjsValue = value;
     JS_DupValue(ctx->ctx(), m_head.m_qjsValue);
     m_head.m_refOrDeref = &V8Promise::onV8HeadRefOrDerefOfV8Promise;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     JS_SetUserdata(ctx->ctx(), m_head.m_qjsValue, &V8Promise::onJsUserDataWeakFuncOfV8Promise, this);
 }
 
@@ -2951,6 +3023,11 @@ void V8Promise::onV8HeadRefOrDerefOfV8Promise(V8Head* head, bool ref)
     V8Promise* self = (V8Promise*)head;
     miniv8::V8Context* context = miniv8::V8Context::getEmptyCtx();
     JSContext* ctx = context->ctx();
+    if (ref) {
+        JSValue v = self->v(self);
+        JS_DupValue(nullptr, v);
+        return;
+    }
 
     JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
 
@@ -3008,8 +3085,10 @@ void V8Isolate::onHeadDelete(V8Head* headPtr)
 void V8Isolate::gcHandleScopeHandleItem(V8Head* head, void** validHead)
 {
     if (!(head->m_unGcType & miniv8::V8Head::kIsEscapeHandleScope)) {
+        //printDebug("gcHandleScopeHandleItem: %p\n", head->m_isolatHandleScopeIndex);
         *head->m_isolatHandleScopeIndex = nullptr; // TODO:2023.2.26，强制回收，应该没问题吧？
         head->m_isolatHandleScopeIndex = nullptr;
+        head->m_isolatHandleScopeIndexHadClear = true;
     }
 
     if (head->m_isolatGlobalScopeIndex || head->m_unGcType) // 有全局句柄\m_unGcType的不回收
@@ -3020,8 +3099,8 @@ void V8Isolate::gcHandleScopeHandleItem(V8Head* head, void** validHead)
     if (head->m_type == V8ObjectType::kOTContext)
         OutputDebugStringA("");
 
-//     *head->m_isolatHandleScopeIndex = nullptr;
-//     head->m_isolatHandleScopeIndex = nullptr;
+//     if (V8ObjectType::kOTArrayBuffer == head->m_type)
+//         printDebug("gcHandleScopeHandleItem:%p, %llu, %d, %p\n", head, head->m_qjsValue, JS_GetRefCount(NULL, head->m_qjsValue), head->m_isolatHandleScopeIndex);
 
     // head->m_refOrDeref可能会在JS_FreeValue没析构head，比如还有js在引用。此时在gc的时候会走到JS_FreeValue绑定的回调
     // 必须防止m_refOrDeref多次调用
