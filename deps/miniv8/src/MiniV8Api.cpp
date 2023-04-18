@@ -4928,6 +4928,19 @@ void readFile(const wchar_t* path, std::vector<char>* buffer)
     b = b;
 }
 
+static void removeShebang(std::string& str)
+{
+    if (str.length() >= 2 && str[0] == '#' && str[1] == '!') {
+        size_t pos = str.find_first_of('\n');
+        if (pos != std::string::npos) {
+            str.erase(0, pos + 1);
+        }
+        else {
+            str.clear();
+        }
+    }
+}
+
 static std::string getHookedSrc(const std::string& srcName, miniv8::V8String* sourceStr)
 {
     std::vector<char> buffer;
@@ -4940,7 +4953,9 @@ static std::string getHookedSrc(const std::string& srcName, miniv8::V8String* so
         buffer.push_back(0);
         return buffer.data();
     }
-    return sourceStr->getStr();
+    std::string str = sourceStr->getStr();
+    removeShebang(str);
+    return str;
 }
 
 // Òª¿¼ÂÇv8::ScriptCompiler::CreateCodeCacheForFunction»á±àÒëv8::Function
