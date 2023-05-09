@@ -680,8 +680,8 @@ JSValue v8::MacroAssembler::wrapSetter(JSContext* ctx, JSValueConst thisVal, JSV
     miniv8::V8Context* context = (miniv8::V8Context*)JS_GetContextOpaque(ctx);
     miniv8ReleaseAssert(contextOfSelf == context, "wrapSetter fail\n");
 
-    miniv8::V8Value value(context, val);
-    v8::Local<v8::Value> valueV8 = v8::Utils::convert<miniv8::V8Value, v8::Value>(&value);
+    miniv8::V8Value* value = miniv8::V8Value::create(context, val);
+    v8::Local<v8::Value> valueV8 = v8::Utils::convert<miniv8::V8Value, v8::Value>(value);
 
     miniv8::V8Object* thisValV8 = miniv8::V8Object::create(context, thisVal);
 
@@ -690,7 +690,7 @@ JSValue v8::MacroAssembler::wrapSetter(JSContext* ctx, JSValueConst thisVal, JSV
 
     void* args[v8::PropertyCallbackInfo<void>::kArgsLength] = { 0 };
     args[v8::PropertyCallbackInfo<void>::kHolderIndex] = v8::Utils::maskPtr(thisValV8); // kHolderIndex
-    args[v8::PropertyCallbackInfo<void>::kIsolateIndex] = &isolate; // kIsolateIndex
+    args[v8::PropertyCallbackInfo<void>::kIsolateIndex] = isolate; // kIsolateIndex
     args[v8::PropertyCallbackInfo<void>::kReturnValueIndex] = nullptr; // &returnValue[3]; // kReturnValueIndex
     args[v8::PropertyCallbackInfo<void>::kDataIndex] = v8::Utils::maskPtr(thisValV8);// &dataV8; // kDataIndex
     args[v8::PropertyCallbackInfo<void>::kThisIndex] = v8::Utils::maskPtr(thisValV8); // kThisIndex
@@ -1222,8 +1222,8 @@ void V8Isolate::exitHandleScope()
 
     for (size_t i = 0; i < handles->size(); ++i) {
         void** ptr = (void**)handles->at(i);
-//         if (!(*ptr)) // GC的时候，有可能被释放的对象还在m_tempScopeHandles里，这会导致*ptr为null
-//             continue;
+    	if (!(*ptr)) // GC的时候，有可能被释放的对象还在m_tempScopeHandles里，这会导致*ptr为null
+    		continue;
 
         miniv8::V8Head* head = (miniv8::V8Head*)v8::Utils::toHandle<miniv8::V8Data>((uintptr_t)(*ptr));
         if (g_testFunc == head)
