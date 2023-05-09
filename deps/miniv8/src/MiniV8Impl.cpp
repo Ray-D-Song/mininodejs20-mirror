@@ -680,8 +680,8 @@ JSValue v8::MacroAssembler::wrapSetter(JSContext* ctx, JSValueConst thisVal, JSV
     miniv8::V8Context* context = (miniv8::V8Context*)JS_GetContextOpaque(ctx);
     miniv8ReleaseAssert(contextOfSelf == context, "wrapSetter fail\n");
 
-    miniv8::V8Value value(context, val);
-    v8::Local<v8::Value> valueV8 = v8::Utils::convert<miniv8::V8Value, v8::Value>(&value);
+    miniv8::V8Value* value = miniv8::V8Value::create(context, val);
+    v8::Local<v8::Value> valueV8 = v8::Utils::convert<miniv8::V8Value, v8::Value>(value);
 
     miniv8::V8Object* thisValV8 = miniv8::V8Object::create(context, thisVal);
 
