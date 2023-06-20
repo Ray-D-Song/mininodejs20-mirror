@@ -268,6 +268,12 @@ v8::Local<v8::BigInt> v8::BigInt::New(v8::Isolate*, __int64)
     return v8::Local<v8::BigInt>();
 }
 
+// v8::Local<v8::Object> v8::Object::New(v8::Isolate*, v8::Local<v8::Value>, v8::Local<v8::Name>*, v8::Local<v8::Value>*, size_t)
+// {
+//     printEmptyFuncInfo(__FUNCTION__, true, true);
+//     return v8::Local<v8::Object>();
+// }
+
 v8::MaybeLocal<v8::Value> v8::JSON::Parse(v8::Local<v8::Context>, v8::Local<v8::String>)
 {
     printEmptyFuncInfo(__FUNCTION__, true, true);
@@ -292,26 +298,14 @@ v8::Isolate::AllowJavascriptExecutionScope::~AllowJavascriptExecutionScope(void)
 
 bool v8_inspector::V8InspectorSession::canDispatchMethod(v8_inspector::StringView const&)
 {
-    printEmptyFuncInfo(__FUNCTION__, true, true);
+    printEmptyFuncInfo(__FUNCTION__, false, true);
     return false;
-}
-
-int v8::String::Write(v8::Isolate*, unsigned short*, int, int, int)const
-{
-    printEmptyFuncInfo(__FUNCTION__, true, true);
-    return 0;
 }
 
 v8::Isolate* v8::Isolate::TryGetCurrent(void)
 {
     printEmptyFuncInfo(__FUNCTION__, true, true);
     return nullptr;
-}
-
-v8::Local<v8::String> v8::String::Concat(v8::Isolate*, v8::Local<v8::String>, v8::Local<v8::String>)
-{
-    printEmptyFuncInfo(__FUNCTION__, true, true);
-    return v8::Local<v8::String>();
 }
 
 void v8::Isolate::AddNearHeapLimitCallback(size_t(__cdecl*)(void*, size_t, size_t), void*)
@@ -429,12 +423,6 @@ v8::Local<v8::BigInt> v8::BigInt::NewFromUnsigned(v8::Isolate*, uint64_t)
 {
     printEmptyFuncInfo(__FUNCTION__, true, true);
     return v8::Local<v8::BigInt>();
-}
-
-v8::MaybeLocal<v8::Array> v8::Object::GetPropertyNames(v8::Local<v8::Context>, enum v8::KeyCollectionMode, enum v8::PropertyFilter, enum v8::IndexFilter, enum v8::KeyConversionMode)
-{
-    printEmptyFuncInfo(__FUNCTION__, true, true);
-    return v8::MaybeLocal<v8::Array>();
 }
 
 v8::MaybeLocal<v8::Array> v8::Object::PreviewEntries(bool*)

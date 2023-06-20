@@ -81,6 +81,10 @@ DEF(empty_string, "")
 DEF(length, "length")
 DEF(fileName, "fileName")
 DEF(lineNumber, "lineNumber")
+
+DEF(funcionName, "funcionName") // weolar
+DEF(columnNumber, "columnNumber")
+
 DEF(message, "message")
 DEF(errors, "errors")
 DEF(stack, "stack")

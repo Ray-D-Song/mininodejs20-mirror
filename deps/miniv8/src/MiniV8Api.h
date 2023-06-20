@@ -185,6 +185,9 @@ struct V8Head {
         return (V8ObjectType::kOTMin <= head->m_type && head->m_type <= V8ObjectType::kOTMax);
     }
 
+    template<class T>
+    inline static void delSelf(T* self);
+
     enum { 
         kIsEternal                  = 1 << 1,
         kIsRootIndex                = 1 << 2, // 默认的几个V8Value
@@ -218,6 +221,7 @@ struct V8Head {
 
 class V8Context;
 class V8Value;
+class V8Promise;
 
 class V8Isolate {
 public:
@@ -260,7 +264,7 @@ public:
     void refGlobalizeHandleIndex(intptr_t idx);
 
     void gcTempScopeHandles();
-    void checkGcTempScopeHandles(V8Head* head);
+    bool checkGcTempScopeHandles(V8Head* head);
 
     void visitHandlesWithClassIds(v8::PersistentHandleVisitor* visitor);
 
@@ -336,7 +340,7 @@ private:
     friend class v8::Isolate;
     friend struct V8Head;
 
-    const int kHandlesSize = 0x10000;
+    const int kHandlesSize = 0x10000 * 100;
     std::vector<void*> m_globalizeHandles;
     std::vector<int32_t> m_globalizeCountHandles; // 上面那个数组的引用计数
     int m_globalHandleIndex;
@@ -374,6 +378,9 @@ private:
 
     std::vector<V8Head*> m_needFreedHeads;
     V8Head* m_gcObjects; // 所有分配的v8对象都在这个链表里
+
+    friend class V8Promise;
+    V8Promise* m_promises; // 单独记录所有promise，方便gc时候确定哪写是pengding状态
 
     friend void V8Head::onTrace(void* tracer, V8Head* self);
     std::set<intptr_t> m_activedObjectGroupId; // 哪些group是激活态
@@ -542,6 +549,8 @@ public:
         m_ctx = ctx;
         m_head.m_qjsValue = value;
         m_nodeClassId = 0;
+
+        int xx = JS_GetObjId(value);
 
         if (ctx && ctx->ctx()) {
             JS_DupValue(ctx->ctx(), value); // TODO:free
@@ -791,6 +800,7 @@ class V8String : public V8Name {
 public:
     V8String();
     V8String(const std::string& str);
+    V8String(const char* str, size_t len);
     V8String(v8::String::ExternalOneByteStringResource* resource);
     V8String(v8::String::ExternalStringResource* resource);
     ~V8String();
@@ -1481,22 +1491,27 @@ private:
 class V8Promise : public V8Object {
 public:
     ~V8Promise();
-    static V8Promise* create(V8Context* ctx, JSValue value);
+    static V8Promise* create(V8Context* ctx);
 
 protected:
-private:
+    void bindResolvingFuncs(V8Context* context);
+    JSValue m_resolvingFuncs[2];
+
     friend class V8Resolver;
     friend class v8::Promise::Resolver;
     friend class V8Object;
+    friend class V8Isolate;
 
-    V8Promise(V8Context* ctx, JSValue value);
+    V8Promise(V8Context* ctx);
     static void onJsUserDataWeakFuncOfV8Promise(JSValue obj, void* userdata, JS_USER_DATA_WEAK_STEP step);
     static void onV8HeadRefOrDerefOfV8Promise(V8Head* head, bool ref);
+    static void onV8HeadTraceOfV8Promise(void* tracer, V8Head* self);
 
-    JSValue m_resolvingFuncs[2];
+    V8Promise* m_prev;
+    V8Promise* m_next;
 };
 
-class V8Resolver : public V8Object {
+class V8Resolver : public V8Promise {
 public:
     ~V8Resolver();
 
@@ -1505,14 +1520,19 @@ private:
     friend class v8::Promise;
     friend class v8::Promise::Resolver;
     friend class V8Object;
-    V8Resolver(V8Context* ctx, JSValue value);
+    V8Resolver(V8Context* ctx);
 
     static void onJsUserDataWeakFuncOfV8Resolver(JSValue obj, void* userdata, JS_USER_DATA_WEAK_STEP step);
     static void onV8HeadRefOrDerefOfV8Resolver(V8Head* head, bool ref);
     static void onV8HeadTraceOfV8Resolver(void* tracer, V8Head* ptr);
-
-    V8Promise* m_promise;
 };
+
+template<class T>
+inline void miniv8::V8Head::delSelf(T* self)
+{
+
+    //checkGcTempScopeHandles(self);
+}
 
 } // miniv8
 

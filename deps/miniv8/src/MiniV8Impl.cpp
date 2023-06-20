@@ -4,8 +4,8 @@
 #include "MiniV8Api.h"
 #include <windows.h>
 
-#pragma optimize("", off)
-#pragma clang optimize off
+// #pragma optimize("", off)
+// #pragma clang optimize off
 
 namespace miniv8 {
 
@@ -257,6 +257,8 @@ JSValue FunctionCallbackArguments::onConstructorCallback(JSContext* ctx, JSValue
         newInst = funcVal;
         JS_DupValue(ctx, newInst);
     }
+    if (0)
+        JS_PrintStack(ctx);
     
     thisValV8 = miniv8::V8Object::create(context, newInst);
     //printDebug("FunctionCallbackArguments: isConstructor:%d, %I64u, %p\n", isConstructor, newInst, thisValV8);
@@ -627,7 +629,7 @@ JSValue v8::MacroAssembler::wrapGetter(JSContext* ctx, JSValueConst thisVal, voi
     miniv8ReleaseAssert(contextOfSelf == context, "wrapGetter fail\n");
     miniv8::V8Object* thisValV8 = miniv8::V8Object::create(context, thisVal); // TODO: free
 
-    miniv8::V8Data dataV8(context, thisVal);
+    //miniv8::V8Data dataV8(context, thisVal);
 
     void* returnValue[4] = { 0 };
     returnValue[1] = v8isolate;
@@ -680,8 +682,8 @@ JSValue v8::MacroAssembler::wrapSetter(JSContext* ctx, JSValueConst thisVal, JSV
     miniv8::V8Context* context = (miniv8::V8Context*)JS_GetContextOpaque(ctx);
     miniv8ReleaseAssert(contextOfSelf == context, "wrapSetter fail\n");
 
-    miniv8::V8Value value(context, val);
-    v8::Local<v8::Value> valueV8 = v8::Utils::convert<miniv8::V8Value, v8::Value>(&value);
+    miniv8::V8Value* value = miniv8::V8Value::create(context, val); // !!
+    v8::Local<v8::Value> valueV8 = v8::Utils::convert<miniv8::V8Value, v8::Value>(value);
 
     miniv8::V8Object* thisValV8 = miniv8::V8Object::create(context, thisVal);
 
@@ -690,7 +692,7 @@ JSValue v8::MacroAssembler::wrapSetter(JSContext* ctx, JSValueConst thisVal, JSV
 
     void* args[v8::PropertyCallbackInfo<void>::kArgsLength] = { 0 };
     args[v8::PropertyCallbackInfo<void>::kHolderIndex] = v8::Utils::maskPtr(thisValV8); // kHolderIndex
-    args[v8::PropertyCallbackInfo<void>::kIsolateIndex] = &isolate; // kIsolateIndex
+    args[v8::PropertyCallbackInfo<void>::kIsolateIndex] = isolate; // kIsolateIndex
     args[v8::PropertyCallbackInfo<void>::kReturnValueIndex] = nullptr; // &returnValue[3]; // kReturnValueIndex
     args[v8::PropertyCallbackInfo<void>::kDataIndex] = v8::Utils::maskPtr(thisValV8);// &dataV8; // kDataIndex
     args[v8::PropertyCallbackInfo<void>::kThisIndex] = v8::Utils::maskPtr(thisValV8); // kThisIndex
@@ -935,9 +937,8 @@ void V8Isolate::init(const v8::Isolate::CreateParams& params)
     memset(m_eternalsPersistents, 0, sizeof(v8::Persistent<v8::Value>*) * kSlotSize);
 
     JSContext* emptyCtx = JS_NewContext(m_runtime);
+    JS_SetIsEmptyContext(emptyCtx);
     m_emptyContext = new miniv8::V8Context(this, emptyCtx);
-
-    JS_MarkCtxIsEmptyCtx(emptyCtx);
 
     typedef v8::internal::Internals I;
     *I::GetRoot((v8::Isolate*)&m_apiPointer, I::kNullValueRootIndex) = (v8::internal::Object*)v8::Utils::maskPtr(new miniv8::V8Value(nullptr, JS_NULL));
@@ -955,6 +956,7 @@ void V8Isolate::init(const v8::Isolate::CreateParams& params)
     }
     
     m_emptyContextPersistents.Reset((v8::Isolate*)this, v8::Utils::convert<miniv8::V8Context, v8::Context>(m_emptyContext));
+    printDebug("V8Isolate::init: %p\n", this);
 }
 
 V8Isolate* V8Isolate::GetCurrent()
@@ -1032,18 +1034,18 @@ V8Head::V8Head()
 //     if (1894 == m_countId) // docment对象
 //         OutputDebugStringA("");
 // 
-//     if (1955 == m_countId) // blink::V8MessageChannel::constructorCallback
-//         OutputDebugStringA("");
-// 
 //     if (1135 == m_countId) // global的prototype对象
 //         OutputDebugStringA("");
-
-    if (19100 == m_countId)
-        OutputDebugStringA("");
+// 
+//     if (160842 == m_countId) // 
+//         OutputDebugStringA("");
+// 
+//     if (111488 == m_countId) // 
+//         OutputDebugStringA("");
 }
 
 // 检查GC的时候，是不是被释放的对象还在m_tempScopeHandles里
-void V8Isolate::checkGcTempScopeHandles(V8Head* head)
+bool V8Isolate::checkGcTempScopeHandles(V8Head* head)
 {
     for (size_t j = 0; j < m_tempScopeHandles.size(); ++j) {
         std::vector<void**>* handles = m_tempScopeHandles[j];
@@ -1051,9 +1053,10 @@ void V8Isolate::checkGcTempScopeHandles(V8Head* head)
         for (size_t i = 0; i < handles->size(); ++i) {
             void** ptr = (void**)handles->at(i);
             if (head->m_isolatHandleScopeIndex == ptr)
-                DebugBreak();
+                return true;
         }
     }
+    return false;
 }
 
 V8Head::~V8Head()
@@ -1076,7 +1079,7 @@ V8Head::~V8Head()
         m_next->m_prev = m_prev;
 
     if (m_isolatHandleScopeIndex) {
-        isolate->checkGcTempScopeHandles(this);
+        miniv8ReleaseAssert(!isolate->checkGcTempScopeHandles(this), "");
         printDebug("~V8Head: %p\n", m_isolatHandleScopeIndex);
         *m_isolatHandleScopeIndex = nullptr;
     }
@@ -1180,17 +1183,19 @@ void** V8Isolate::findHandleScopeEmptyIndex()
         handles->push_back(ret);
     }
 
-//     static int s_count = 0;
-//     if (19421 == s_count)
-//         OutputDebugStringA("");
-//     printDebug("findHandleScopeEmptyIndex:%p, %d\n", ret, s_count);
-//     s_count++;
-
     return ret;
 }
 
 void V8Isolate::enterContext(V8Context* ctx)
 {
+//     static int s_count = 0;
+//     if (230 == s_count)
+//         OutputDebugStringA("");
+//     if (231 == s_count)
+//         OutputDebugStringA("");
+//     printDebug("enterContext:%p, %d\n", ctx, s_count);
+//     s_count++;
+
     m_currentCtxs.push_back(ctx);
 }
 
@@ -1244,6 +1249,7 @@ void V8Isolate::exitHandleScope()
         if ((void**)ret == (void**)head)
             continue;
 
+        // TODO: !!!!!!!
         if (head->m_type != miniv8::V8ObjectType::kOTContext)
             gcHandleScopeHandleItem(head, nullptr);
     }
@@ -1334,8 +1340,9 @@ void V8Isolate::runMicrotasks()
     m_microtasks.clear();
 
     JSContext* pctx = nullptr;
-    JS_ExecutePendingJob(m_runtime, &pctx, runJobPendingCb, this);
-
+    for (int ret = 1; ret != 0; ) {
+        ret = JS_ExecutePendingJob(m_runtime, &pctx, runJobPendingCb, this);
+    }
 //     if (m_currentCtxs.empty())
 //         runGC(); // TODO: 临时设置个gc，以后去掉，因为影响性能
 }
@@ -1446,7 +1453,8 @@ V8Value* V8Value::create(V8Context* context, JSValue value)
     } else if (JS_IsWhatTypedArray(value, JS_FLOAT64_TYPED_ARRAY)) {
         ret = V8Float64Array::create(context, value);
     } else if (JS_IsPromise(value)) {
-        ret = V8Promise::create(context, value);
+        //ret = V8Promise::create(context, value);
+        DebugBreak(); // TODO: 以后再做从quickjs里取出的值转成v8promise
     } else if (JS_IsObject(value)) {
         ret = V8Object::create(context, value);
     } else {// TODO: num等其他类型
@@ -1548,12 +1556,13 @@ V8Object* V8Object::createFromType(V8Context* ctx, JSValue value, V8ObjectType t
     else if (type == kOTFloat64Array)
         ret = new V8Float64Array(ctx, value);
 
-    else if (type == kOTResolver)
-        ret = new V8Resolver(ctx, value);
-    else if (type == kOTPromise)
-        ret = new V8Promise(ctx, value);
-
-    else if (type == kOTObject)
+    else if (type == kOTResolver) {
+        //ret = new V8Resolver(ctx, value);
+        DebugBreak();
+    } else if (type == kOTPromise) {
+        //ret = new V8Promise(ctx, value);
+        DebugBreak();
+    } else if (type == kOTObject)
         ret = new V8Object(ctx, value);
     else
         DebugBreak();
@@ -1630,7 +1639,7 @@ V8Object::~V8Object()
 void V8Object::onJsUserDataWeakFuncOfV8Object(JSValue obj, void* userdata, JS_USER_DATA_WEAK_STEP step)
 {
     V8Object* self = (V8Object*)userdata;
-    delete self;
+    delete self; // TODO: !!!!!!!
 }
 
 void V8Object::onV8HeadRefOrDerefOfV8Object(V8Head* head, bool ref)
@@ -1645,6 +1654,13 @@ void V8Object::onV8HeadRefOrDerefOfV8Object(V8Head* head, bool ref)
         delete self;
         return;
     }
+
+//     if (self->m_head.m_countId > 110000) {
+//         char* output = (char*)malloc(0x100);
+//         sprintf_s(output, 0x99, "V8Object::onV8HeadRefOrDerefOfV8Object: %d\n", self->m_head.m_countId);
+//         OutputDebugStringA(output);
+//         free(output);
+//     }
 
     JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
     JS_FreeValueRT(rt, self->m_head.m_qjsValue); // 这里面有回调，会析构V8Data
@@ -1972,15 +1988,17 @@ void V8FunctionTemplate::onCall(const v8::FunctionCallbackInfo<v8::Value>& info)
     miniv8::V8External* external = new miniv8::V8External(self->m_userdata);
     v8::Local<v8::External> externalv8 = v8::Utils::convert<miniv8::V8External, v8::External>(external); // 为了自动回收
     v8::internal::FunctionCallbackArguments::changeExternal(info, external);
+    V8Isolate* isolate = (V8Isolate*)info.GetIsolate();
+    V8Context* ctx = isolate->getCurrentCtx();
 
     if (!self->m_instanceTemplate) {
         if (self->m_constructor)
             self->m_constructor(info);
+        if (0)
+            JS_PrintStack(ctx->ctx());
         return;
     }
 
-    V8Isolate* isolate = (V8Isolate*)info.GetIsolate();
-    V8Context* ctx = isolate->getCurrentCtx();
     V8ObjectTemplate* objTempl = self->m_instanceTemplate;
 
     v8::Local<v8::Object> objV8 = info.This();
@@ -1993,10 +2011,10 @@ void V8FunctionTemplate::onCall(const v8::FunctionCallbackInfo<v8::Value>& info)
         std::string name = it->first;
         JSValue val = it->second;
 
-        if (46518 == JS_GetObjId(obj->v(obj)))
-            OutputDebugStringA("");
+//         if (46518 == JS_GetObjId(obj->v(obj)))
+//             OutputDebugStringA("");
 
-        JSAtom prop = JS_NewAtomWithSymbol(ctx->ctx(), name.c_str());
+        JSAtom prop = JS_NewAtomOrSymbol(ctx->ctx(), name.c_str());
         JS_DupValue(ctx->ctx(), val);
         JS_DefinePropertyValue(ctx->ctx(), obj->v(obj), prop, val, 0);
         JS_FreeAtom(ctx->ctx(), prop);
@@ -2106,8 +2124,10 @@ JSValue FunctionCallbackArguments::onCFunctionCallback(JSContext* ctx, JSValueCo
     v8::Local<v8::Signature> signatureV8 = info->signature.Get(isolate);
     miniv8::V8Signature* signature = v8::Utils::openHandle<v8::Signature, miniv8::V8Signature>(*signatureV8);
 
-    if (/*false &&*/ !checkCallSignature((miniv8::V8Isolate*)v8isolate, context, signature, holder))
+    if (/*false &&*/ !checkCallSignature((miniv8::V8Isolate*)v8isolate, context, signature, holder)) {
+        JS_PrintStack(ctx);
         return JS_ThrowTypeError(ctx, "Illegal invocation");
+    }
     
     std::vector<void*> argValue;
     void* implicitArgs[v8::FunctionCallbackInfo<v8::Value>::kArgsLength] = { 0 };
@@ -2379,7 +2399,7 @@ void V8Template::newTemplateInstance(miniv8::V8Object* obj, bool isSetPrototype)
         if (46518 == objId)
             OutputDebugStringA("");
 
-        JSAtom prop = JS_NewAtomWithSymbol(ctx, name.c_str());
+        JSAtom prop = JS_NewAtomOrSymbol(ctx, name.c_str());
 
         // JS_DefinePropertyValue里面会释放一次
         JS_DupValue(ctx, val); // 这次是让V8Template::onV8HeadRefOrDerefOfV8Template释放
@@ -2546,11 +2566,11 @@ void V8Template::inherit(const V8Template* parent)
         if (!m_prototypeTemplate) {
 #if 0 
             m_prototypeTemplate = parent->m_prototypeTemplate;
-            JS_DupValue(ctx, m_prototypeTemplate->v(m_prototypeTemplate));
-            JS_SetPropertyStr(ctx, this->v(this), "prototypeTemplate", m_prototypeTemplate->v(m_prototypeTemplate));
 #else
             m_prototypeTemplate = new V8ObjectTemplate();
-#endif         
+#endif
+            JS_DupValue(ctx, m_prototypeTemplate->v(m_prototypeTemplate));
+            JS_SetPropertyStr(ctx, this->v(this), "prototypeTemplate", m_prototypeTemplate->v(m_prototypeTemplate));
         }
         m_prototypeTemplate->inherit(parent->m_prototypeTemplate);
     }
@@ -2586,6 +2606,18 @@ V8String::V8String(const std::string& str) : V8Name(nullptr, JS_NULL)
         m_head.m_qjsValue = JS_NewStringLen(ctx, str.c_str(), str.size());
         bindJsValue();
     }
+}
+
+V8String::V8String(const char* str, size_t len) : V8Name(nullptr, JS_NULL)
+{
+    init();
+
+    // 先初始化一次。获取不到就用getEmptyJsCtx
+    JSContext* ctx = V8Context::getCurrentOrEmptyJsCtx();
+    miniv8ReleaseAssert(ctx, "");
+
+    m_head.m_qjsValue = JS_NewStringLen(ctx, str, len);
+    bindJsValue();
 }
 
 V8String::V8String(v8::String::ExternalOneByteStringResource* resource) : V8Name(NULL, JS_NULL)
@@ -2637,6 +2669,16 @@ JSValue V8String::V8String_v(V8Data* ptr)
     return self->m_head.m_qjsValue;
 }
 
+static bool isInvalidQjsValue(JSValue qjsValue)
+{
+    if (JS_VALUE_IS_EQ(qjsValue, JS_NULL) ||
+        JS_VALUE_IS_EQ(qjsValue, JS_SymbolGetIterator(NULL)) ||
+        JS_VALUE_IS_EQ(qjsValue, JS_SymbolUnscopables(NULL)) ||
+        JS_VALUE_IS_EQ(qjsValue, JS_SymbolToStringTag(NULL)))
+        return true;
+    return false;
+}
+
 void V8String::onV8HeadRefOrDerefOfV8String(V8Head* head, bool ref)
 {
     V8String* self = (V8String*)head;
@@ -2646,9 +2688,7 @@ void V8String::onV8HeadRefOrDerefOfV8String(V8Head* head, bool ref)
         return;
     }
 
-    if (JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_NULL) ||
-        JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_SymbolGetIterator(NULL)) ||
-        JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_SymbolToStringTag(NULL))) {
+    if (isInvalidQjsValue(self->m_head.m_qjsValue)) {
         delete self;
         return;
     }
@@ -2727,10 +2767,12 @@ V8Symbol::V8Symbol(const std::string& str) : V8String()
     m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Symbol;
     m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
 
-    if (str == "Symbol.iterator")
-        m_head.m_qjsValue =  JS_SymbolGetIterator(NULL);
-    else if (str == "Symbol.toStringTag") {
+    if (str == "Symbol.iterator") {
+        m_head.m_qjsValue = JS_SymbolGetIterator(NULL);
+    } else if (str == "Symbol.toStringTag") {
         m_head.m_qjsValue = JS_SymbolToStringTag(NULL);
+    } else if (str == "Symbol.unscopables") {
+        m_head.m_qjsValue = JS_SymbolUnscopables(NULL);
     } else {
         JSContext* ctx = V8Context::getEmptyJsCtx();
         m_head.m_qjsValue = JS_NewSymbolByStr(ctx, str.c_str(), str.size());
@@ -2759,13 +2801,10 @@ void V8Symbol::onV8HeadRefOrDerefOfV8Symbol(V8Head* head, bool ref)
 {
     miniv8ReleaseAssert(!ref, "V8Symbol::onV8HeadRefOrDerefOfV8Symbol fail\n");
     V8Symbol* self = (V8Symbol*)head;
-    if (ref) {
+    if (ref)
         return;
-    }
 
-    if (JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_NULL) ||
-        JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_SymbolGetIterator(NULL)) ||
-        JS_VALUE_IS_EQ(self->m_head.m_qjsValue, JS_SymbolToStringTag(NULL))) {
+    if (isInvalidQjsValue(self->m_head.m_qjsValue)) {
         delete self;
         return;
     }
@@ -2792,7 +2831,7 @@ V8External::~V8External()
 
 void V8External::onV8HeadRefOrDerefOfV8External(V8Head* head, bool ref)
 {
-    miniv8ReleaseAssert(!ref, "onV8HeadRefOrDerefOfV8External fail\n");
+    //miniv8ReleaseAssert(!ref, "onV8HeadRefOrDerefOfV8External fail\n");
     V8External* self = (V8External*)head;
     if (ref) {
         JSValue v = self->v(self);
@@ -2946,44 +2985,46 @@ void V8Resolver::onJsUserDataWeakFuncOfV8Resolver(JSValue obj, void* userdata, J
 
 void V8Resolver::onV8HeadRefOrDerefOfV8Resolver(V8Head* head, bool ref)
 {
-    miniv8ReleaseAssert(!ref, "onV8HeadRefOrDerefOfV8Resolver fail\n");
-    V8Resolver* self = (V8Resolver*)head;
-    miniv8::V8Context* context = miniv8::V8Context::getEmptyCtx();
-    JSContext* ctx = context->ctx();
-    if (ref) {
-        JSValue v = self->v(self);
-        JS_DupValue(nullptr, v);
-        return;
-    }
+    //miniv8ReleaseAssert(!ref, "onV8HeadRefOrDerefOfV8Resolver fail\n");
+    V8Promise::onV8HeadRefOrDerefOfV8Promise(head, ref);
 
-    //int count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
-    JS_DeletePropertyStr(ctx, self->m_head.m_qjsValue, "promise", 0);
-    //count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
-
-    JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
-    JS_FreeValueRT(rt, self->m_head.m_qjsValue);
+//     V8Resolver* self = (V8Resolver*)head;
+//     miniv8::V8Context* context = miniv8::V8Context::getEmptyCtx();
+//     JSContext* ctx = context->ctx();
+//     if (ref) {
+//         JSValue v = self->v(self);
+//         JS_DupValue(nullptr, v);
+//         return;
+//     }
+// 
+//     //int count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
+//     JS_DeletePropertyStr(ctx, self->m_head.m_qjsValue, "promise", 0);
+//     //count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
+// 
+//     JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
+//     JS_FreeValueRT(rt, self->m_head.m_qjsValue);
 }
 
 void V8Resolver::onV8HeadTraceOfV8Resolver(void* tracer, V8Head* ptr)
 {
     V8Resolver* self = (V8Resolver*)ptr;
-    V8Data::onV8HeadTraceOfV8Data(tracer, ptr);
+    V8Promise::onV8HeadTraceOfV8Promise(tracer, ptr);
 
-    if (self->m_promise)
-        V8Head::onTraceHelper(tracer, &(self->m_promise->m_head));
+//     if (self->m_promise)
+//         V8Head::onTraceHelper(tracer, &(self->m_promise->m_head));
 }
 
-V8Resolver::V8Resolver(V8Context* ctx, JSValue value)
-    : V8Object(ctx, JS_NULL)
+V8Resolver::V8Resolver(V8Context* ctx)
+    : V8Promise(ctx)
 {
     m_head.m_type = kOTResolver;
-    m_promise = nullptr;
-
+    //m_promise = nullptr;
+    
     m_head.m_refOrDeref = &V8Resolver::onV8HeadRefOrDerefOfV8Resolver;
     m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
     m_head.m_tracer = &V8Resolver::onV8HeadTraceOfV8Resolver;
-    m_head.m_qjsValue = value;
-    JS_DupValue(ctx->ctx(), m_head.m_qjsValue);
+    //m_head.m_qjsValue = value;
+    //JS_DupValue(ctx->ctx(), m_head.m_qjsValue);
     JS_SetUserdata(ctx->ctx(), m_head.m_qjsValue, &V8Resolver::onJsUserDataWeakFuncOfV8Resolver, this);
 }
 
@@ -2993,28 +3034,74 @@ V8Resolver::~V8Resolver()
     JSContext* ctx = context->ctx();
 }
 
-V8Promise* V8Promise::create(V8Context* ctx, JSValue value)
+V8Promise* V8Promise::create(V8Context* ctx)
 {
-    return new V8Promise(ctx, value);
+    return new V8Promise(ctx);
 }
 
-V8Promise::V8Promise(V8Context* ctx, JSValue value)
+V8Promise::V8Promise(V8Context* ctx)
     : V8Object(ctx, JS_NULL)
 {
     m_head.m_type = kOTPromise;
     m_resolvingFuncs[0] = JS_NULL;
     m_resolvingFuncs[1] = JS_NULL;
-    m_head.m_qjsValue = value;
+    m_prev = nullptr;
+    m_next = nullptr;
+    //m_head.m_qjsValue = value;
+    bindResolvingFuncs(ctx);
     JS_DupValue(ctx->ctx(), m_head.m_qjsValue);
     m_head.m_refOrDeref = &V8Promise::onV8HeadRefOrDerefOfV8Promise;
     m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
-    JS_SetUserdata(ctx->ctx(), m_head.m_qjsValue, &V8Promise::onJsUserDataWeakFuncOfV8Promise, this);
+    m_head.m_tracer = &V8Promise::onV8HeadTraceOfV8Promise;
+    //JS_SetUserdata(ctx->ctx(), m_head.m_qjsValue, &V8Promise::onJsUserDataWeakFuncOfV8Promise, this);
+
+    V8Isolate* isolate = V8Isolate::GetCurrent();
+    if (isolate->m_promises) {
+        isolate->m_promises->m_next = this;
+        m_prev = isolate->m_promises;
+    }
+    isolate->m_promises = this;
 }
 
 V8Promise::~V8Promise()
 {
+    V8Isolate* isolate = V8Isolate::GetCurrent();
+    if (isolate->m_promises == this)
+        isolate->m_promises = m_prev;
+
+    if (m_prev)
+        m_prev->m_next = m_next;
+
+    if (m_next)
+        m_next->m_prev = m_prev;
+
     JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
     miniv8ReleaseAssert(JS_VALUE_IS_EQ(m_resolvingFuncs[0], JS_NULL) && JS_VALUE_IS_EQ(m_resolvingFuncs[1], JS_NULL), "");
+}
+
+void V8Promise::bindResolvingFuncs(V8Context* context)
+{
+    JSContext* ctx = context->ctx();
+    if (!JS_VALUE_IS_EQ(m_resolvingFuncs[0], JS_NULL))
+        return;
+
+    m_head.m_qjsValue = JS_NewPromiseCapability(ctx, m_resolvingFuncs);
+    int count = JS_GetRefCount(ctx, m_head.m_qjsValue);
+    count = JS_GetRefCount(ctx, m_resolvingFuncs[0]);
+
+    JS_DupValue(ctx, m_resolvingFuncs[0]);
+    JS_DupValue(ctx, m_resolvingFuncs[1]);
+    count = JS_GetRefCount(ctx, m_head.m_qjsValue);
+}
+
+void V8Promise::onV8HeadTraceOfV8Promise(void* tracer, V8Head* ptr)
+{
+    onV8HeadTraceOfV8Object(tracer, ptr);
+    V8Promise* self = (V8Promise*)ptr;
+    // V8Head::onTraceHelper(tracer, &(val->m_head));
+    JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
+    JS_MarkUserdataObj(rt, self->m_resolvingFuncs[0], onMarkUserdataFunc, tracer);
+    JS_MarkUserdataObj(rt, self->m_resolvingFuncs[1], onMarkUserdataFunc, tracer);
 }
 
 void V8Promise::onV8HeadRefOrDerefOfV8Promise(V8Head* head, bool ref)
@@ -3031,19 +3118,25 @@ void V8Promise::onV8HeadRefOrDerefOfV8Promise(V8Head* head, bool ref)
 
     JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
 
+    int count = JS_GetRefCount(ctx, self->m_resolvingFuncs[0]);
+
     JS_FreeValueRT(rt, self->m_resolvingFuncs[0]);
     JS_FreeValueRT(rt, self->m_resolvingFuncs[1]);
 
-    self->m_resolvingFuncs[0] = JS_NULL;
-    self->m_resolvingFuncs[1] = JS_NULL;
+//     self->m_resolvingFuncs[0] = JS_NULL;
+//     self->m_resolvingFuncs[1] = JS_NULL;
 
-    int count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
+    count = JS_GetRefCount(ctx, self->m_head.m_qjsValue);
     JS_FreeValueRT(rt, self->m_head.m_qjsValue);
 }
 
 void V8Promise::onJsUserDataWeakFuncOfV8Promise(JSValue obj, void* userdata, JS_USER_DATA_WEAK_STEP step)
 {
     V8Promise* self = (V8Promise*)userdata;
+    JSRuntime* rt = V8Isolate::GetCurrent()->getRuntime();
+    int count = JS_GetRefCount(nullptr, self->m_resolvingFuncs[0]);
+    JS_FreeValueRT(rt, self->m_resolvingFuncs[0]);
+    JS_FreeValueRT(rt, self->m_resolvingFuncs[1]);
     delete self;
 }
 
@@ -3063,7 +3156,7 @@ V8Isolate::AutoCallReentry::AutoCallReentry(V8Isolate* isolate)
 
         int64_t milliseconds = (((int64_t)fileTime.dwHighDateTime) << 32) + fileTime.dwLowDateTime;
 
-        if (milliseconds - isolate->m_lastGcMilliseconds > 10 * 1000 * 1000) {
+        if (milliseconds - isolate->m_lastGcMilliseconds > 30 * 1000 * 1000) {
             isolate->runGC();
             isolate->m_lastGcMilliseconds = milliseconds;
             OutputDebugStringA("");
@@ -3086,6 +3179,7 @@ void V8Isolate::gcHandleScopeHandleItem(V8Head* head, void** validHead)
 {
     if (!(head->m_unGcType & miniv8::V8Head::kIsEscapeHandleScope)) {
         //printDebug("gcHandleScopeHandleItem: %p\n", head->m_isolatHandleScopeIndex);
+        miniv8ReleaseAssert(!validHead || head->m_isolatHandleScopeIndex == validHead, "V8Isolate::exitContext fail\n");
         *head->m_isolatHandleScopeIndex = nullptr; // TODO:2023.2.26，强制回收，应该没问题吧？
         head->m_isolatHandleScopeIndex = nullptr;
         head->m_isolatHandleScopeIndexHadClear = true;
@@ -3094,7 +3188,8 @@ void V8Isolate::gcHandleScopeHandleItem(V8Head* head, void** validHead)
     if (head->m_isolatGlobalScopeIndex || head->m_unGcType) // 有全局句柄\m_unGcType的不回收
         return;
 
-    miniv8ReleaseAssert(!validHead || head->m_isolatHandleScopeIndex == validHead, "V8Isolate::exitContext fail\n");
+    if (head->m_isolatHandleScopeIndex)
+        miniv8ReleaseAssert(!validHead || head->m_isolatHandleScopeIndex == validHead, "V8Isolate::exitContext fail\n");
 
     if (head->m_type == V8ObjectType::kOTContext)
         OutputDebugStringA("");
@@ -3341,6 +3436,13 @@ static void checkRepetitive(const std::vector<V8Head*>& needFreedHeads, V8Head* 
     }
 }
 
+static bool isPromisePending(V8Head* head)
+{
+    if (kOTPromise != head->m_type && kOTResolver != head->m_type)
+        return false;
+    return JS_IsPromisePending(head->m_qjsValue);
+}
+
 // 1，对每个gc对象，如果标记为被别人引用，则判断qjs value的引用计数，如果大于1，则减1，然后标记为弱引用对象
 // 2，对全局对象，如果被设置了弱引用回调，则标记为弱引用对象。同时判断qjs value的引用计数，如果大于1，则减1
 // 3，对每个弱引用对象，如果被记为没激活态，则引用计数减1，同时转成已完成弱引用状态，防止反复减1
@@ -3367,7 +3469,6 @@ void V8Isolate::runGC()
     runV8GcCallback(true);
 
     GcTracer trace;
-
     int domNodeCount = 0;
 
     // 从根对象开始遍历染色
@@ -3377,10 +3478,6 @@ void V8Isolate::runGC()
             continue;
 
         head = (V8Head*)v8::Utils::toHandle<V8Data>((uintptr_t)head);
-
-//         if (g_testHead == head || head->m_countId == 1138)
-//             OutputDebugStringA("");
-
         if (head->m_type == kOTObject) {
             V8Object* obj = (V8Object*)head;
             if (obj->m_alignedPointerInInternalFields[1])
@@ -3388,8 +3485,10 @@ void V8Isolate::runGC()
         }
 
         int32_t index = getGlobalizeCountHandlesIndex(head);
-        if (0 == m_globalizeCountHandles[index] || (head->m_weakCallback && m_globalizeCountHandles[index] <= 1)) // 外部已经没人引用了，或者有且仅有个弱引用的，就不trace了
-            continue;
+
+        bool forceTrace = isPromisePending(head); // V8Promise要单独处理，因为这货可以是pending状态，就算没人引用它也不能回收        
+        if (!forceTrace && (0 == m_globalizeCountHandles[index] || (head->m_weakCallback && m_globalizeCountHandles[index] <= 1)))
+            continue; // 外部已经没人引用了，或者有且仅有个弱引用的，就不trace了
 
         if (head->m_tracer)
             head->m_tracer(&trace, head); // into V8Data::onV8HeadTraceOfV8Data...
@@ -3403,12 +3502,19 @@ void V8Isolate::runGC()
             val->m_head.m_tracer(&trace, &val->m_head);
     }
 
+    // 单独tracer promise
+    V8Promise* promise = m_promises;
+    while (promise) {
+        if (isPromisePending(&promise->m_head)) {
+            if (promise->m_head.m_tracer)
+                promise->m_head.m_tracer(&trace, &promise->m_head);
+        }
+        promise = promise->m_prev;
+    }
+
     // 找出没被染色的
     V8Head* head = m_gcObjects;
     while (head) {
-        if (g_testFunc == head)
-            OutputDebugStringA("");
-
         if (checkNeedFreed(head)) {
             //checkRepetitive(m_needFreedHeads, head);
             m_needFreedHeads.push_back(head);
@@ -3422,7 +3528,7 @@ void V8Isolate::runGC()
 
     m_gcStep = kGcStepBeging;
     JSContext* ctx = V8Context::getEmptyJsCtx();
-    freedHeads(ctx, true);
+    freedHeads(ctx, true); // TODO: !!!!!!!!!!!!!!!!
     m_gcStep = kGcStepEnd;
 
     runV8GcCallback(false);

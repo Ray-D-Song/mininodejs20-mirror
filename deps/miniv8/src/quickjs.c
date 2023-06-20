@@ -55,8 +55,8 @@
 #include "libbf.h"
 #endif
 
-#pragma optimize("", off)
-#pragma clang optimize off
+// #pragma optimize("", off)
+// #pragma clang optimize off
 
 #pragma comment(linker, "/STACK:10485760")
 
@@ -514,6 +514,8 @@ struct JSContext {
     JSValue typed_arrays_constructor[JS_TYPED_ARRAY_COUNT]; // weolar: 缓存
     JSValue map_constructor[4]; // weolar: 缓存
     BOOL is_throwing_error;
+
+    BOOL is_empyt_ctx; // v8因为复用了function到其他的context的缘故，miniv8不得不先首先创建个专门用来做特殊用途的JSContext
 
     struct list_head loaded_modules; /* list of JSModuleDef.link */
 
@@ -1946,6 +1948,9 @@ int JS_EnqueueJob(JSContext *ctx, JSJobFunc *job_func,
     JSJobEntry *e;
     int i;
 
+    if (ctx->is_empyt_ctx)
+        DebugBreak();
+
     e = js_malloc(ctx, sizeof(*e) + argc * sizeof(JSValue));
     if (!e)
         return -1;
@@ -2033,11 +2038,11 @@ static JSString *js_alloc_string_rt(JSRuntime *rt, int max_len, int is_wide_char
 #ifdef DUMP_LEAKS
     list_add_tail(&str->link, &rt->string_list);
 #endif
-//     static int s_count = 0;
+    static int s_count = 0;
 //     qjsPrint("js_alloc_string_rt: %p, %d\n", str, s_count);
-//     if (s_count == 3211)
+//     if (s_count == 257311)
 //         g_testStr = str;
-//     s_count++;
+    s_count++;
 
     str->userptr = NULL;
 
@@ -2288,6 +2293,8 @@ JSContext *JS_NewContextRaw(JSRuntime *rt)
     if (!g_testCtx)
         g_testCtx = ctx;
 
+    ctx->is_empyt_ctx = FALSE;
+
     ctx->class_proto = js_malloc_rt(rt, sizeof(ctx->class_proto[0]) *
                                     rt->class_count);
     if (!ctx->class_proto) {
@@ -2335,6 +2342,11 @@ JSContext *JS_NewContext(JSRuntime *rt)
     JS_AddIntrinsicBigInt(ctx);
 #endif
     return ctx;
+}
+
+void JS_SetIsEmptyContext(JSContext* ctx)
+{
+    ctx->is_empyt_ctx = TRUE;
 }
 
 void *JS_GetContextOpaque(JSContext *ctx)
@@ -4738,17 +4750,17 @@ static void js_shape_hash_unlink(JSRuntime *rt, JSShape *sh)
 }
 
 JSContext* g_testctx = NULL;
-static JSContext* s_empty_ctx = NULL;
+//static JSContext* s_empty_ctx = NULL;
 
 void JS_SetTestCtx(JSContext* ctx)
 {
     g_testctx = ctx;
 }
 
-void JS_MarkCtxIsEmptyCtx(JSContext* ctx)
-{
-    s_empty_ctx = ctx;
-}
+// void JS_MarkCtxIsEmptyCtx(JSContext* ctx)
+// {
+//     s_empty_ctx = ctx;
+// }
 
 /* create a new empty shape with prototype 'proto' */
 static no_inline JSShape *js_new_shape2(JSContext *ctx, JSObject *proto,
@@ -5203,9 +5215,18 @@ static JSValue JS_NewObjectFromShape(JSContext *ctx, JSShape *sh, JSClassID clas
 //     if (2812 == p->testCount) // document
 //         g_testObjDoc = p;
 
-//     if (12093 == p->testCount)
+//     if (0x0000316c == p->testCount)
+//         OutputDebugStringA(""); // FileHandle::New
+// 
+//     if (104047 == p->testCount) // 
 //         g_testOxx = p;
-
+// 
+//     if (0x000031d7 == p->testCount) // 
+//         OutputDebugStringA("");
+// 
+//     if (0x000031d6 == p->testCount) // 
+//         OutputDebugStringA(""); // v8::Promise::Resolver::New
+    
     if (p->testCount < kTestObjCount)
         g_testObj[p->testCount] = p;
 
@@ -5513,6 +5534,7 @@ static JSValue JS_NewCFunction3(JSContext *ctx, JSCFunction *func,
         return func_obj;
     p = JS_VALUE_GET_OBJ(func_obj);
     p->u.cfunc.realm = JS_DupContext(ctx);
+    //qjsPrint("JS_NewCFunction3: %p %p\n", p, ctx);
     p->u.cfunc.c_function.generic = func;
     p->u.cfunc.length = length;
     p->u.cfunc.cproto = cproto;
@@ -5524,7 +5546,7 @@ static JSValue JS_NewCFunction3(JSContext *ctx, JSCFunction *func,
                          cproto == JS_CFUNC_constructor_or_func_magic);
     if (!name)
         name = "";
-    name_atom = JS_NewAtomWithSymbol(ctx, name);
+    name_atom = JS_NewAtomOrSymbol(ctx, name);
     js_function_set_properties(ctx, func_obj, name_atom, length);
     JS_FreeAtom(ctx, name_atom);
     return func_obj;
@@ -7643,7 +7665,7 @@ static int JS_SetPrototypeInternal(JSContext *ctx, JSValueConst obj, JSValueCons
         proto = JS_VALUE_GET_OBJ(proto_val);
     }
 
-    qjsReleaseAssert(!proto || proto->obj_ctx == ctx || proto->obj_ctx == s_empty_ctx);
+    qjsReleaseAssert(!proto || proto->obj_ctx == ctx || proto->obj_ctx->is_empyt_ctx);
 
     if (throw_flag && JS_VALUE_GET_TAG(obj) != JS_TAG_OBJECT)
         return TRUE;
@@ -8724,14 +8746,19 @@ JSAtom JS_ValueToAtom(JSContext *ctx, JSValueConst val)
     return atom;
 }
 
-JSAtom JS_NewAtomWithSymbol(JSContext* ctx, const char* str)
+JSAtom JS_NewAtomOrSymbol(JSContext* ctx, const char* str)
 {
     if (0 == strcmp(str, "Symbol.iterator"))
         return JS_ATOM_Symbol_iterator;
     if (0 == strcmp(str, "Symbol.toStringTag"))
         return JS_ATOM_Symbol_toStringTag;
+    if (0 == strcmp(str, "Symbol.unscopables"))
+        return JS_ATOM_Symbol_toStringTag;
 
     return JS_NewAtom(ctx, str);
+//     JSValue val = JS_NewSymbolByStr(ctx, str, -1);
+//     JSAtom ret = JS_ValueToAtom(ctx, val);
+//     return ret;
 }
 
 JSValue JS_SymbolGetIterator(JSContext* ctx)
@@ -8747,6 +8774,11 @@ JSValue JS_SymbolToStringTag(JSContext* ctx)
 JSAtom JS_SymbolGetIteratorAtom(JSContext* ctx)
 {
     return JS_ATOM_Symbol_iterator;
+}
+
+JSValue JS_SymbolUnscopables(JSContext* ctx)
+{
+    return JS_ATOM_Symbol_unscopables;
 }
 
 JSAtom JS_SymbolToStringTagAtom(JSContext* ctx)
@@ -9388,7 +9420,7 @@ int JS_SetPropertyInternal2(JSContext *ctx, JSValueConst this_obj, JSAtom prop, 
     uint32_t val_tag = JS_VALUE_GET_TAG(val);
     if (val_tag == JS_TAG_OBJECT) {
         JSObject* p_val = JS_VALUE_GET_OBJ(val);
-        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx == s_empty_ctx);
+        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
     }
 
 retry:
@@ -9422,10 +9454,15 @@ retry:
         } else {
             goto read_only_prop;
         }
-    } else if (!ignore_hook && p->prop_hook && p->prop_hook->name_property_set.name_property_set) { // weolar
-        JS_BOOL b = p->prop_hook->name_property_set.name_property_set(ctx, this_obj, prop, val, p->prop_hook->name_property_get_userdata); // TODO: JS_DupValue ?
-        if (TRUE == b)
-            return TRUE;
+    } else if (!ignore_hook && p->prop_hook && p->prop_hook->name_property_set.name_property_set && !__JS_AtomIsTaggedInt(prop)) { // weolar
+        JSValue prop_v = JS_AtomToValue(ctx, prop);
+        JS_BOOL is_sym = JS_IsSymbol(prop_v);
+        JS_FreeValue(ctx, prop_v);
+        if (!is_sym) {
+            JS_BOOL b = p->prop_hook->name_property_set.name_property_set(ctx, this_obj, prop, val, p->prop_hook->name_property_get_userdata); // TODO: JS_DupValue ?
+            if (TRUE == b)
+                return TRUE;
+        }
     }
 
     p1 = p;
@@ -9595,7 +9632,7 @@ static int JS_SetPropertyValue(JSContext *ctx, JSValueConst this_obj, JSValue pr
     uint32_t val_tag = JS_VALUE_GET_TAG(val);
     if (val_tag == JS_TAG_OBJECT) {
         JSObject* p_val = JS_VALUE_GET_OBJ(val);
-        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx == s_empty_ctx);
+        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
     }
 
     if (likely(JS_VALUE_GET_TAG(this_obj) == JS_TAG_OBJECT &&
@@ -9787,7 +9824,7 @@ static int JS_CreateProperty(JSContext *ctx, JSObject *p,
     uint32_t val_tag = JS_VALUE_GET_TAG(val);
     if (val_tag == JS_TAG_OBJECT) {
         JSObject* p_val = JS_VALUE_GET_OBJ(val);
-        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx == s_empty_ctx);
+        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
     }
 
     /* add a new property or modify an existing exotic one */
@@ -10008,7 +10045,7 @@ int JS_DefineProperty(JSContext *ctx, JSValueConst this_obj,
     uint32_t val_tag = JS_VALUE_GET_TAG(val);
     if (val_tag == JS_TAG_OBJECT) {
         JSObject* p_val = JS_VALUE_GET_OBJ(val);
-        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx == s_empty_ctx);
+        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
     }
 
  redo_prop_update:
@@ -10620,7 +10657,7 @@ static int JS_SetGlobalVar(JSContext *ctx, JSAtom prop, JSValue val, int flag)
     uint32_t val_tag = JS_VALUE_GET_TAG(val);
     if (val_tag == JS_TAG_OBJECT) {
         JSObject* p_val = JS_VALUE_GET_OBJ(val);
-        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx == s_empty_ctx);
+        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
     }
 
     /* no exotic behavior is possible in global_var_obj */
@@ -10697,6 +10734,16 @@ int JS_DeletePropertyInt64(JSContext *ctx, JSValueConst obj, int64_t idx, int fl
     res = JS_DeleteProperty(ctx, obj, prop, flags);
     JS_FreeAtom(ctx, prop);
     return res;
+}
+
+BOOL JS_IsAsyncFunction(JSContext* ctx, JSValueConst val)
+{
+    JSObject* p;
+    if (JS_VALUE_GET_TAG(val) != JS_TAG_OBJECT)
+        return FALSE;
+    p = JS_VALUE_GET_OBJ(val);
+    BOOL b = (p->class_id == JS_CLASS_ASYNC_FUNCTION) && ctx->rt->class_array[p->class_id].call != NULL;
+    return b;
 }
 
 BOOL JS_IsFunction(JSContext *ctx, JSValueConst val)
@@ -16815,7 +16862,7 @@ static __exception int JS_CloneDataProperties(JSContext* ctx, JSValueConst targe
     source_ptr = JS_VALUE_GET_OBJ(source);
     target_ptr = JS_VALUE_GET_OBJ(target);
     qjsReleaseAssert(!target_ptr->prop_hook && !target_ptr->weak_func && !target_ptr->userdata);
-    qjsReleaseAssert(source_ptr->obj_ctx == ctx || source_ptr->obj_ctx == s_empty_ctx);
+    qjsReleaseAssert(source_ptr->obj_ctx == ctx || source_ptr->obj_ctx->is_empyt_ctx);
 
     if (source_ptr->prop_hook) {
         //js_free(ctx, target_ptr->prop_hook);
@@ -17287,7 +17334,9 @@ static JSValue js_call_c_function(JSContext *ctx, JSValueConst func_obj,
     prev_sf = rt->current_stack_frame;
     sf->prev_frame = prev_sf;
     rt->current_stack_frame = sf;
-    ctx = p->u.cfunc.realm; /* change the current realm */
+
+    if (!p->u.cfunc.realm->is_empyt_ctx) // weolar
+        ctx = p->u.cfunc.realm; /* change the current realm */
     
 #ifdef CONFIG_BIGNUM
     /* we only propagate the bignum mode as some runtime functions
@@ -17754,9 +17803,9 @@ static JSValue JS_CallInternal(JSContext *caller_ctx, JSValueConst func_obj,
             sf = &s->frame;
             p = JS_VALUE_GET_OBJ(sf->cur_func);
             b = p->u.func.function_bytecode;
-//             if (ctx != b->realm)
-//                 DebugBreak();
             ctx = b->realm;
+            if (ctx->is_empyt_ctx)
+                ctx = caller_ctx;
             var_refs = p->u.func.var_refs;
             local_buf = arg_buf = sf->arg_buf;
             var_buf = sf->var_buf;
@@ -17830,7 +17879,7 @@ static JSValue JS_CallInternal(JSContext *caller_ctx, JSValueConst func_obj,
     sf->prev_frame = rt->current_stack_frame;
     rt->current_stack_frame = sf;
     ctx = b->realm; /* set the current realm */
-    if (ctx != caller_ctx && caller_ctx != s_empty_ctx)
+    if (ctx != caller_ctx && !caller_ctx->is_empyt_ctx)
         return JS_ThrowTypeError(caller_ctx, "ctx != caller_ctx");
 
  restart:
@@ -25873,6 +25922,30 @@ static void optional_chain_test(JSParseState *s, int *poptional_chaining_label,
     emit_label(s, label_next);
 }
 
+static int push_and_check_privatefield(JSParseState* s, BOOL* need_ret)
+{
+    *need_ret = TRUE;
+
+    int len = (int)(s->buf_ptr - s->token.ptr) - 1;
+    if (len <= 0)
+        return js_parse_error(s, "Unexpected private name identifier");
+
+    const char* pos = s->buf_ptr;
+    for (; ' ' == *pos && pos < s->buf_end - 4; ++pos) {
+    }
+
+    if ('i' != *pos || 'n' != *(pos + 1) || ' ' != *(pos + 2))
+        return js_parse_error(s, "Unexpected private name identifier");
+
+    if (emit_push_const(s, JS_NewStringLen(s->ctx, s->token.ptr + 1, len), 1))
+        return -1;
+    if (next_token(s))
+        return -1;
+
+    *need_ret = FALSE;
+    return -1;
+}
+
 /* allowed parse_flags: PF_POSTFIX_CALL, PF_ARROW_FUNC */
 static __exception int js_parse_postfix_expr(JSParseState *s, int parse_flags)
 {
@@ -25928,6 +26001,15 @@ static __exception int js_parse_postfix_expr(JSParseState *s, int parse_flags)
     case TOK_TEMPLATE:
         if (js_parse_template(s, 0, NULL))
             return -1;
+        break;
+    case TOK_PRIVATE_NAME:
+        {
+            BOOL need_ret;
+            int ret = push_and_check_privatefield(s, &need_ret);
+            if (need_ret)
+                return ret;
+            break;
+        }
         break;
     case TOK_STRING:
         if (emit_push_const(s, s->token.u.str.str, 1))
@@ -39592,6 +39674,137 @@ static JSValue js_error_constructor(JSContext *ctx, JSValueConst new_target,
     return JS_EXCEPTION;
 }
 
+static JSValue js_v8_backtrace_getFunctionName(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, void* userdata, JS_BOOL is_constructor)
+{
+    return JS_GetProperty(ctx, this_val, JS_ATOM_funcionName);
+}
+
+static JSValue js_v8_backtrace_getFileName(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, void* userdata, JS_BOOL is_constructor)
+{
+    return JS_GetProperty(ctx, this_val, JS_ATOM_fileName);
+}
+
+static JSValue js_v8_backtrace_getLineNumber(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, void* userdata, JS_BOOL is_constructor)
+{
+    return JS_GetProperty(ctx, this_val, JS_ATOM_lineNumber);
+}
+
+static JSValue js_v8_backtrace_getColumnNumber(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, void* userdata, JS_BOOL is_constructor)
+{
+    return JS_GetProperty(ctx, this_val, JS_ATOM_columnNumber);
+}
+
+static JSValue js_v8_backtrace_getEvalOrigin(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, void* userdata, JS_BOOL is_constructor)
+{
+    return JS_NewString(ctx, "<null>");
+}
+
+static JSValue js_v8_backtrace_isEval(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, void* userdata, JS_BOOL is_constructor)
+{
+    return JS_FALSE;
+}
+
+static const JSCFunctionListEntry js_v8_backtrace[] = {
+    //JS_CGETSET_DEF("[Symbol.species]", js_get_this, NULL),
+    JS_CFUNC_DEF("getFunctionName", 2, js_v8_backtrace_getFunctionName),
+    JS_CFUNC_DEF("getFileName", 2, js_v8_backtrace_getFileName),
+    JS_CFUNC_DEF("getLineNumber", 2, js_v8_backtrace_getLineNumber),
+    JS_CFUNC_DEF("getColumnNumber", 2, js_v8_backtrace_getColumnNumber),
+    JS_CFUNC_DEF("getEvalOrigin", 2, js_v8_backtrace_getEvalOrigin),
+    JS_CFUNC_DEF("isEval", 2, js_v8_backtrace_isEval),
+};
+
+static JSValue build_v8_backtrace(JSContext* ctx)
+{
+    JSStackFrame* sf;
+    JSValue str;
+    //DynBuf dbuf;
+    const char* func_name_str;
+    const char* str1;
+    JSObject* p;
+    BOOL backtrace_barrier;
+    JSValue filename_val;
+    int i = 0;
+
+    JSValue err_objs = JS_NewArray(ctx);
+
+    for (i = 0, sf = ctx->rt->current_stack_frame; sf != NULL; sf = sf->prev_frame, ++i) {
+        JSValue err_obj = JS_NewObject(ctx);
+        JS_SetPropertyFunctionList(ctx, err_obj, js_v8_backtrace, countof(js_v8_backtrace));
+        
+        JSValueConst func_name_val;
+        func_name_str = get_func_name(ctx, sf->cur_func, &func_name_val);
+        if (!func_name_str || func_name_str[0] == '\0')
+            str1 = "<anonymous>";
+        else
+            str1 = func_name_str;
+
+        JS_DefinePropertyValue(ctx, err_obj, JS_ATOM_funcionName, JS_NewString(ctx, str1), JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+        JS_FreeCString(ctx, func_name_val, func_name_str);
+
+        p = JS_VALUE_GET_OBJ(sf->cur_func);
+        backtrace_barrier = FALSE;
+        if (js_class_has_bytecode(p->class_id)) {
+            JSFunctionBytecode* b;
+            const char* atom_str;
+            int line_num1;
+
+            b = p->u.func.function_bytecode;
+            backtrace_barrier = b->backtrace_barrier;
+            if (b->has_debug) {
+                line_num1 = find_line_num(ctx, b, sf->cur_pc - b->byte_code_buf - 1);
+                atom_str = JS_AtomToCString(ctx, b->debug.filename);
+                filename_val = JS_NewString(ctx, atom_str ? atom_str : "<null>");
+                JS_DefinePropertyValue(ctx, err_obj, JS_ATOM_fileName, filename_val, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+                JS_FreeAtomCString(ctx, b->debug.filename, atom_str);
+                JS_DefinePropertyValue(ctx, err_obj, JS_ATOM_lineNumber, line_num1 != -1 ? line_num1 : 0, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+            }
+        } else {
+            filename_val = JS_NewString(ctx, "(native)");
+            JS_DefinePropertyValue(ctx, err_obj, JS_ATOM_fileName, filename_val, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+            JS_DefinePropertyValue(ctx, err_obj, JS_ATOM_lineNumber, 0, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+        }
+
+        JS_DefinePropertyValue(ctx, err_obj, JS_ATOM_columnNumber, 0, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+        JS_CreateDataPropertyUint32(ctx, err_objs, i, err_obj, JS_PROP_THROW);
+        /* stop backtrace if JS_EVAL_FLAG_BACKTRACE_BARRIER was used */
+        if (backtrace_barrier)
+            break;
+    }
+    //JS_DefinePropertyValue(ctx, error_obj, JS_ATOM_stack, err_objs, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+    return err_objs;
+}
+
+JSValue js_error_prepareStackTrace(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, void* userdata, JS_BOOL is_constructor)
+{
+    JSValue exception_val = JS_NewObjectProtoClass(ctx, ctx->native_error_proto[JS_SYNTAX_ERROR], JS_CLASS_ERROR);
+    build_backtrace(ctx, exception_val, NULL, 0, 0);
+    JSValue val = JS_GetPropertyStr(ctx, exception_val, "stack");
+    JS_FreeValue(ctx, exception_val);
+    return val;
+}
+
+JSValue js_error_captureStackTrace(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, void* userdata, JS_BOOL is_constructor)
+{
+    if (argc == 0 || !JS_IsObject(argv[0]))
+        return JS_UNDEFINED;
+
+    //JSValue exception_val = JS_NewObjectProtoClass(ctx, ctx->native_error_proto[JS_SYNTAX_ERROR], JS_CLASS_ERROR);
+    JSValue exception_val = build_v8_backtrace(ctx);
+
+    JSValueConst prepare_func_argv[2] = { this_val, exception_val };
+    JSValue prepare_func = JS_GetPropertyStr(ctx, this_val, "prepareStackTrace");
+    JSValue exception_prepared_val = JS_Call(ctx, prepare_func, JS_NULL, 2, prepare_func_argv);
+
+    //JSValue val = JS_GetProperty(ctx, exception_val, JS_ATOM_stack);
+    int count = JS_GetRefCount(ctx, exception_prepared_val);
+    JS_DefinePropertyValue(ctx, argv[0], JS_ATOM_stack, exception_prepared_val, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+    count = JS_GetRefCount(ctx, exception_prepared_val);
+    //JS_FreeValue(ctx, exception_val);
+
+    return JS_UNDEFINED;
+}
+
 static JSValue js_error_toString(JSContext *ctx, JSValueConst this_val,
                                  int argc, JSValueConst *argv)
 {
@@ -43956,7 +44169,7 @@ JS_BOOL JS_IsArrayBufferView(JSValueConst v)
     if (tag != JS_TAG_OBJECT)
         return FALSE;
     JSObject* p = JS_VALUE_GET_OBJ(v);
-    return JS_CLASS_ARRAY_BUFFER <= p->class_id && p->class_id <= JS_CLASS_DATAVIEW;
+    return JS_CLASS_UINT8C_ARRAY <= p->class_id && p->class_id <= JS_CLASS_DATAVIEW;
 }
 
 JS_BOOL JS_IsWhatTypedArray(JSValueConst v, JS_TYPED_ARRAY type)
@@ -48171,6 +48384,28 @@ static JSValue promise_reaction_job(JSContext *ctx, int argc,
     JS_FreeValue(ctx, res);
 
     return res2;
+}
+
+JS_BOOL JS_IsPromisePending(JSValue val)
+{
+    if (!JS_VALUE_HAS_REF_COUNT(val))
+        return FALSE;
+    uint32_t tag = JS_VALUE_GET_TAG(val);
+    if (tag != JS_TAG_OBJECT && tag != JS_TAG_FUNCTION_BYTECODE)
+        return FALSE;
+
+    JSGCObjectHeader* gp = JS_VALUE_GET_PTR(val);
+    if (gp->gc_obj_type != JS_GC_OBJ_TYPE_JS_OBJECT)
+        return FALSE;
+    JSObject* p = (JSObject*)gp;
+    if (p->class_id != JS_CLASS_PROMISE)
+        return FALSE;
+
+    JSPromiseData* s = JS_GetOpaque(val, JS_CLASS_PROMISE);
+    if (!s)
+        return FALSE;
+
+    return s->promise_state == JS_PROMISE_PENDING;
 }
 
 void JS_SetHostPromiseRejectionTracker(JSRuntime *rt,
@@ -52775,10 +53010,18 @@ void JS_AddIntrinsicBaseObjects(JSContext *ctx)
                               ctx->function_proto);
 
     /* Error */
-    obj1 = JS_NewCFunctionMagic(ctx, js_error_constructor,
-                                "Error", 1, JS_CFUNC_constructor_or_func_magic, -1);
-    JS_NewGlobalCConstructor2(ctx, obj1,
-                              "Error", ctx->class_proto[JS_CLASS_ERROR]);
+    obj1 = JS_NewCFunctionMagic(ctx, js_error_constructor, "Error", 1, JS_CFUNC_constructor_or_func_magic, -1);
+    JS_NewGlobalCConstructor2(ctx, obj1, "Error", ctx->class_proto[JS_CLASS_ERROR]);
+
+    JSAtom prop = JS_NewAtom(ctx, "captureStackTrace"); // weolar
+    JSValue func = JS_NewCFunction(ctx, js_error_captureStackTrace, "captureStackTrace", 2);
+    JS_DefinePropertyValue(ctx, obj1, prop, func, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+    JS_FreeAtom(ctx, prop);
+
+    prop = JS_NewAtom(ctx, "prepareStackTrace"); // weolar
+    func = JS_NewCFunction(ctx, js_error_prepareStackTrace, "prepareStackTrace", 2);
+    JS_DefinePropertyValue(ctx, obj1, prop, func, JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+    JS_FreeAtom(ctx, prop);
 
     for(i = 0; i < JS_NATIVE_ERROR_COUNT; i++) {
         JSValue func_obj;

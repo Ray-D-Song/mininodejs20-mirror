@@ -2,8 +2,8 @@
 #include "MiniV8Api.h"
 #include <windows.h>
 
-#pragma optimize("", off)
-#pragma clang optimize off
+// #pragma optimize("", off)
+// #pragma clang optimize off
 
 unsigned int g_v8MemSize = 0;
 extern "C" void* g_stack_point;
@@ -36,11 +36,16 @@ static JSValue jsTestNode(JSContext* ctx, JSValueConst this_val, int argc, JSVal
 {
     JSValueConst v = argv[0];
     miniv8::V8Object* obj = (miniv8::V8Object*)JS_GetUserdata(v);
+    int id = JS_GetObjId(v);
+
+    const char* str = JS_ToCString(ctx, argv[1]);
 
     char* output = (char*)malloc(0x100);
-    sprintf_s(output, 0x99, "jsTestNode: %p\n", obj);
+    sprintf_s(output, 0x99, "jsTestNode: %lld, %p, id:%x, %s\n", v, obj, id, str);
     OutputDebugStringA(output);
     free(output);
+
+    JS_FreeCString(ctx, argv[1], str);
 
     return JS_UNDEFINED;
 }
@@ -62,8 +67,8 @@ static JSValue jsPrint(JSContext* ctx, JSValueConst this_val, int argc, JSValueC
         if (!str)
             return JS_EXCEPTION;
 
-//         if (strstr(str, "createServerHandle 1:"))
-//             OutputDebugStringA("");
+        if (strstr(str, "MessageFileLoader"))
+            OutputDebugStringA("");
 
         OutputDebugStringA(str);
         JS_FreeCString(ctx, argv[i], str);
@@ -132,10 +137,10 @@ V8Context::V8Context(V8Isolate* isolate, JSContext* ctx)
 
     V8Isolate::GetCurrent()->regContext(this);
 
-    printDebug("V8Context::V8Context 1: %p %p\n", this, ctx);
     static int s_count = 0;
     if (1 == s_count)
         JS_SetTestCtx(ctx);
+    printDebug("V8Context::V8Context 1: %p ctx:%p, %d\n", this, ctx, s_count);
     s_count++;
 }
 
@@ -158,7 +163,7 @@ V8Context::V8Context(const V8Context& other)
 
 V8Context::~V8Context()
 {
-    printDebug("V8Context::~~V8Context: %p %p\n", this, m_ctx);
+    printDebug("V8Context::~~V8Context: %p JSContext* m_ctx:%p\n", this, m_ctx);
 
     if (m_microtaskQueue)
         delete m_microtaskQueue;
@@ -901,7 +906,7 @@ v8::MaybeLocal<v8::Value> v8::Object::Get(v8::Local<v8::Context> context, v8::Lo
     miniv8::V8Context* ctx = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
     miniv8::V8Object* self = v8::Utils::openHandle<v8::Object, miniv8::V8Object>(this);
     miniv8::V8String* key = v8::Utils::openHandle<v8::Value, miniv8::V8String>(*keyVal);
-    if (key->m_head.m_type != miniv8::kOTString && key->m_head.m_type != miniv8::kOTPrivate)
+    if (key->m_head.m_type != miniv8::kOTString && key->m_head.m_type != miniv8::kOTPrivate && key->m_head.m_type != miniv8::kOTSymbol)
         return v8::MaybeLocal<v8::Value>();
 
     miniv8::V8Isolate* isolate = miniv8::V8Isolate::GetCurrent();
@@ -1101,9 +1106,12 @@ void v8::Object::SetAccessorProperty(v8::Local<v8::Name>, v8::Local<v8::Function
     printEmptyFuncInfo(__FUNCTION__, false, false);
 }
 
-v8::MaybeLocal<v8::Array> v8::Object::GetOwnPropertyNames(v8::Local<v8::Context> context)
+v8::MaybeLocal<v8::Array> v8::Object::GetPropertyNames(v8::Local<v8::Context> context, v8::KeyCollectionMode mode, v8::PropertyFilter, v8::IndexFilter, v8::KeyConversionMode)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
+
+    miniv8ReleaseAssert(KeyCollectionMode::kOwnOnly == mode, "v8::Object::GetPropertyNames, mode must be kOwnOnly\n");
+
     v8::Isolate* isolate = v8::Isolate::GetCurrent();
     miniv8::V8Object* self = v8::Utils::openHandle<v8::Object, miniv8::V8Object>(this);
     miniv8::V8Context* v8Context = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
@@ -1124,10 +1132,14 @@ v8::MaybeLocal<v8::Array> v8::Object::GetOwnPropertyNames(v8::Local<v8::Context>
         ret->Set(i, propStr);
         JS_FreeAtomCString(ctx, tab[i].atom, prop);
     }
-
     JS_FreePropEnum(ctx, tab, len);
-    JS_FreeValue(ctx, val);
     return ret;
+}
+
+v8::MaybeLocal<v8::Array> v8::Object::GetOwnPropertyNames(v8::Local<v8::Context> context)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    return GetPropertyNames(context, v8::KeyCollectionMode::kOwnOnly, v8::ALL_PROPERTIES, v8::IndexFilter::kIncludeIndices, v8::KeyConversionMode::kConvertToString);
 }
 
 v8::MaybeLocal<v8::Array> v8::Object::GetOwnPropertyNames(v8::Local<v8::Context> context, v8::PropertyFilter)
@@ -1507,6 +1519,26 @@ bool v8::String::CanMakeExternal(void)
     return false;
 }
 
+v8::Local<v8::String> v8::String::Concat(v8::Isolate* isolate, v8::Local<v8::String> left, v8::Local<v8::String> right)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8String* leftStr = v8::Utils::openHandle<v8::String, miniv8::V8String>(*left);
+    std::string leftString = leftStr->getStr();
+    miniv8::V8String* rightStr = v8::Utils::openHandle<v8::String, miniv8::V8String>(*right);
+    std::string rightString = rightStr->getStr();
+
+    std::vector<char> data(leftString.size() + rightString.size() + 1);
+
+    if (0 != leftString.size())
+        memcpy(data.data(), leftString.c_str(), leftString.size());
+    if (0 != rightString.size())
+        memcpy(data.data() + leftString.size(), rightString.c_str(), rightString.size());
+    data[leftString.size() + rightString.size()] = '\0';
+
+    v8::Local<v8::String> ret = v8::Utils::convert<miniv8::V8String, v8::String>(new miniv8::V8String(data.data(), data.size()));
+    return ret;
+}
+
 bool v8::String::ContainsOnlyOneByte(void) const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
@@ -1615,12 +1647,17 @@ int v8::String::Utf8Length(void) const
     return str.size();
 }
 
+int v8::String::Write(v8::Isolate* isolate, uint16_t* buffer, int start, int length, int options)const
+{
+    return Write(buffer, start, length, options);
+}
+
 int v8::String::Write(uint16_t* buffer, int start, int length, int options) const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8String* self = v8::Utils::openHandle<v8::String, miniv8::V8String>(this);
 
-    miniv8ReleaseAssert(0 == start, "v8::String::Write fail\n");
+    miniv8ReleaseAssert(0 == start && (options == v8::String::NO_NULL_TERMINATION), "v8::String::Write fail\n");
 
     const std::string& str = self->getStr();
     std::wstring wstr = miniv8::utf8ToUtf16(str);
@@ -1743,10 +1780,11 @@ v8::MaybeLocal<v8::String> v8::String::NewExternalTwoByte(v8::Isolate*, v8::Stri
     return ret;
 }
 
-v8::Local<v8::String> v8::String::NewFromOneByte(v8::Isolate* isolate, unsigned char const* data, v8::String::NewStringType, int length)
+v8::Local<v8::String> v8::String::NewFromOneByte(v8::Isolate* isolate, unsigned char const* data, v8::String::NewStringType type, int length)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     // TODO: 没考虑编码
+    miniv8ReleaseAssert(type == v8::String::kNormalString, "");
 
     if (length == -1)
         length = strlen((const char*)data);
@@ -1757,10 +1795,11 @@ v8::Local<v8::String> v8::String::NewFromOneByte(v8::Isolate* isolate, unsigned 
     return ret;
 }
 
-v8::MaybeLocal<v8::String> v8::String::NewFromOneByte(v8::Isolate* isolate, unsigned char const* data, v8::NewStringType, int length)
+v8::MaybeLocal<v8::String> v8::String::NewFromOneByte(v8::Isolate* isolate, unsigned char const* data, v8::NewStringType type, int length)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     // TODO: 没考虑编码
+    //miniv8ReleaseAssert(type == v8::NewStringType::kNormal, "");
 
     if (length == -1)
         length = strlen((const char*)data);
@@ -1771,11 +1810,18 @@ v8::MaybeLocal<v8::String> v8::String::NewFromOneByte(v8::Isolate* isolate, unsi
     return ret;
 }
 
-v8::MaybeLocal<v8::String> v8::String::NewFromTwoByte(v8::Isolate* isolate, unsigned short const*, v8::NewStringType, int)
+v8::MaybeLocal<v8::String> v8::String::NewFromTwoByte(v8::Isolate* isolate, unsigned short const* str, v8::NewStringType type, int length)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return v8::MaybeLocal<v8::String>();
+    miniv8ReleaseAssert(type == v8::NewStringType::kNormal, "");
+
+    if (length == -1)
+        length = wcslen((const WCHAR*)str);
+    std::string utf8 = miniv8::utf16ToChar((const WCHAR*)str, length, CP_UTF8);
+
+    miniv8::V8Isolate* iso = (miniv8::V8Isolate*)isolate;
+    v8::Local<v8::String> ret = v8::Utils::convert<miniv8::V8String, v8::String>(new miniv8::V8String(utf8)); // TODO free
+    return ret;
 }
 
 v8::String::Utf8Value::Utf8Value(v8::Local<v8::Value> str)
@@ -1969,6 +2015,8 @@ bool v8::Value::IsArrayBuffer(void) const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8Value* self = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(this);
+    if (miniv8::kOTArrayBuffer == self->m_head.m_type)
+        return true;
     int ret = JS_IsArrayBuffer(self->v(self));
     return ret == TRUE;
 }
@@ -1977,6 +2025,8 @@ bool v8::Value::IsArrayBufferView(void) const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8Value* self = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(this);
+    if (miniv8::kOTArrayBufferView <= self->m_head.m_type && self->m_head.m_type <= miniv8::kOTFloat64Array)
+        return true;
     int ret = JS_IsArrayBufferView(self->v(self));
     return ret == TRUE;
 }
@@ -2041,28 +2091,29 @@ bool v8::Value::IsInt16Array(void) const
     return false;
 }
 
-bool v8::Value::IsInt32(void) const
+bool v8::Value::IsInt32() const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8Value* self = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(this);
-    return JS_IsInteger(self->v(self)) == TRUE;
+    JSValue v = self->v(self);
+    return JS_IsInteger(v) == TRUE || JS_IsNumber(v) == TRUE;
 }
 
-bool v8::Value::IsMap(void) const
+bool v8::Value::IsMap() const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8Value* self = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(this);
     return JS_IsMap(self->v(self)) == TRUE;
 }
 
-bool v8::Value::IsMapIterator(void) const
+bool v8::Value::IsMapIterator() const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8Value* self = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(this);
     return JS_IsMapIterator(self->v(self)) == TRUE;
 }
 
-bool v8::Value::IsName(void) const
+bool v8::Value::IsName() const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     DebugBreak();
@@ -2309,7 +2360,9 @@ bool v8::Value::StrictEquals(v8::Local<v8::Value> other) const
 
     if (JS_VALUE_IS_EQ(self->v(self), otherVal->v(otherVal)))
         return true;
-    return false;
+
+    JSContext* ctx = miniv8::V8Context::getCurrentOrEmptyJsCtx();
+    return JS_IsValueEq(ctx, self->v(self), otherVal->v(otherVal), TRUE);
 }
 
 double v8::Date::ValueOf(void) const
@@ -2747,12 +2800,6 @@ v8::HeapProfiler* v8::Isolate::GetHeapProfiler(void)
     return nullptr;
 }
 
-v8::HeapSnapshot const* v8::HeapProfiler::TakeHeapSnapshot(v8::ActivityControl*, v8::HeapProfiler::ObjectNameResolver*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return nullptr;
-}
-
 v8::HeapSpaceStatistics::HeapSpaceStatistics(void)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
@@ -2943,6 +2990,7 @@ public:
         m_data = data;
         m_len = byte_length;
         m_deleter = deleter;
+        m_deleterData = deleter_data;
     }
 
     ~BackingStoreImpl()
@@ -2970,9 +3018,9 @@ public:
         return new BackingStoreImpl();
     }
 
-    static void internalizedDeleterCallback(void* data, size_t length, void* deleter_data)
+    static void internalizedDeleterCallback(void* data, size_t length, void* deleterData)
     {
-        BackingStoreImpl* self = (BackingStoreImpl*)deleter_data;
+        BackingStoreImpl* self = (BackingStoreImpl*)deleterData;
         self->m_arrayBufferAllocator->Free(data, length);
     }
 
@@ -3178,7 +3226,7 @@ size_t v8::ArrayBufferView::CopyContents(void* data, size_t byte_length)
 
 bool v8::ArrayBufferView::HasBuffer(void)const
 {
-    printEmptyFuncInfo(__FUNCTION__, false, true);
+    printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8ArrayBufferView* self = v8::Utils::openHandle<v8::ArrayBufferView, miniv8::V8ArrayBufferView>(this);
     return self->hasBuffer();
 }
@@ -3402,7 +3450,13 @@ v8::MaybeLocal<v8::Object> v8::Function::NewInstance(v8::Local<Context> context,
     }
 
     JS_DupValue(ctx, funVal);
-    JS_SetPropertyStr(ctx, instVal, "funVal", funVal);
+
+    // 让funVal和instVal关联，这样可以让instVal销毁的时候自动销毁funVal
+    //JSAtom funValSymbol = JS_NewAtomWithSymbol(ctx, "funVal");
+    JSValue funValSymbolVal = JS_NewSymbolByStr(ctx, "funVal", -1);
+    JSAtom funValSymbol = JS_ValueToAtom(ctx, funValSymbolVal);
+    JS_SetProperty(ctx, instVal, funValSymbol, funVal);
+    //JS_SetPropertyStr(ctx, instVal, "funVal", funVal);
 
 #if 0 // 放到onConstructorCallback里去了。不然如果是js new出来的就调用不到
     inst->setTemplId(self->getTemplId());
@@ -3542,6 +3596,8 @@ v8::Local<v8::ObjectTemplate> v8::FunctionTemplate::InstanceTemplate(void)
         self->m_instanceTemplate = templ;
         JS_DupValue(ctx, templ->v(templ));
         JS_SetPropertyStr(ctx, self->v(self), "instanceTemplate", templ->v(templ));
+
+        //printDebug("FunctionTemplate::InstanceTemplate: self: %p, instanceTemplate:%p\n", self, templ);
     }
 
     ret = v8::Utils::convert<miniv8::V8ObjectTemplate, v8::ObjectTemplate>(self->m_instanceTemplate);
@@ -3566,6 +3622,8 @@ v8::Local<v8::ObjectTemplate> v8::FunctionTemplate::PrototypeTemplate(void)
         self->m_prototypeTemplate = templ;
         JS_DupValue(ctx, templ->v(templ));
         JS_SetPropertyStr(ctx, self->v(self), "prototypeTemplate", templ->v(templ));
+
+        //printDebug("FunctionTemplate::PrototypeTemplate: self: %p, prototype:%p\n", self, self->m_prototypeTemplate);
     }
 
     ret = v8::Utils::convert<miniv8::V8ObjectTemplate, v8::ObjectTemplate>(self->m_prototypeTemplate);
@@ -3952,15 +4010,46 @@ v8::MaybeLocal<v8::Object> v8::ObjectTemplate::NewInstance(v8::Local<v8::Context
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8ObjectTemplate* self = v8::Utils::openHandle<v8::ObjectTemplate, miniv8::V8ObjectTemplate>(this);
-    miniv8::V8Context* ctx = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
+    miniv8::V8Context* jsCtx = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
+    JSContext* ctx = jsCtx->ctx();
 
-    JSValue v = JS_NewObject(ctx->ctx());
-    miniv8::V8Object* obj = new miniv8::V8Object(ctx, v);
-    JS_FreeValue(ctx->ctx(), v);
+    JSValue v = JS_NewObject(ctx);
+    miniv8::V8Object* obj = new miniv8::V8Object(jsCtx, v);
+    JS_FreeValue(ctx, v);
     self->newTemplateInstance(obj, false);
 
     v8::Local<v8::Object> ret = v8::Utils::convert<miniv8::V8Object, v8::Object>(obj);
-    return v8::MaybeLocal<v8::Object>(ret);
+
+    // 有可能本ObjectTemplate是FunctionTemplate的InstanceTemplate，所以调用本函数的时候，需要把FunctionTemplate的原型链搞过来
+    JSValue parentTemplateV = JS_NULL;
+    JSValue prototypeTemplateV = JS_NULL;
+    do {
+        parentTemplateV = JS_GetPropertyStr(ctx, self->v(self), "parentTemplate");
+        miniv8::V8FunctionTemplate* parentTemplate = (miniv8::V8FunctionTemplate*)JS_GetUserdata(parentTemplateV);
+        if (!parentTemplate || parentTemplate->m_head.m_type != miniv8::kOTFunctionTemplate)
+            break;
+
+        prototypeTemplateV = JS_GetPropertyStr(ctx, parentTemplateV, "prototypeTemplate");
+        miniv8::V8ObjectTemplate* prototypeTemplate = (miniv8::V8ObjectTemplate*)JS_GetUserdata(prototypeTemplateV);
+        if (!prototypeTemplate || prototypeTemplate->m_head.m_type != miniv8::kOTObjectTemplate)
+            break;
+        if (prototypeTemplate == self)
+            break;
+
+        miniv8ReleaseAssert(self->m_parentTemplate == parentTemplate && parentTemplate->m_prototypeTemplate == prototypeTemplate, "");
+        v8::Local<v8::ObjectTemplate> prototypeTemplateV8 = v8::Utils::convert<miniv8::V8ObjectTemplate, v8::ObjectTemplate>(prototypeTemplate);
+        v8::MaybeLocal<v8::Object> prototype = prototypeTemplateV8->NewInstance(context); // 这句里面会调用m_prototypeTemplate->newTemplateInstance(fun, true);
+        if (!prototype.IsEmpty()) {
+            miniv8::V8Object* prototypeObject = v8::Utils::openHandle<v8::Object, miniv8::V8Object>(*(prototype.ToLocalChecked()));
+            JS_SetPrototype(ctx, obj->v(obj), prototypeObject->v(prototypeObject));
+
+            obj->setTemplId(self->getRegisterId());
+        }
+    } while (false);
+
+    JS_FreeValue(ctx, prototypeTemplateV);
+    JS_FreeValue(ctx, parentTemplateV);
+    return ret;
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -4376,7 +4465,7 @@ v8::Maybe<bool> v8::Value::Equals(v8::Local<v8::Context> context, v8::Local<v8::
     if (self->m_head.m_type != v8other->m_head.m_type)
         return v8::Just<bool>(false);
 
-    if (JS_IsValueEq(v8ctx->ctx(), self->m_head.m_qjsValue, v8other->m_head.m_qjsValue))
+    if (JS_IsValueEq(v8ctx->ctx(), self->m_head.m_qjsValue, v8other->m_head.m_qjsValue, TRUE))
         return v8::Just<bool>(true);
 
     return v8::Nothing<bool>();
@@ -4509,6 +4598,14 @@ v8::Local<v8::Symbol> v8::Symbol::GetIterator(v8::Isolate*)
     return ret;
 }
 
+v8::Local<v8::Symbol> v8::Symbol::GetUnscopables(v8::Isolate*)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Symbol* self = new miniv8::V8Symbol("Symbol.unscopables");
+    v8::Local<v8::Symbol> ret = v8::Utils::convert<miniv8::V8Symbol, v8::Symbol>(self);
+    return ret;
+}
+
 v8::Local<v8::Symbol> v8::Symbol::GetToStringTag(v8::Isolate*)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
@@ -4523,12 +4620,6 @@ v8::Local<v8::Value> v8::Symbol::Description(v8::Isolate* v8isolate) const
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8Symbol* self = v8::Utils::openHandle<v8::Symbol, miniv8::V8Symbol>(this);
     return v8::String::NewFromUtf8(v8isolate, self->getStr().c_str());
-}
-
-v8::Local<v8::Symbol> v8::Symbol::GetUnscopables(v8::Isolate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, true, false);
-    return v8::Local<v8::Symbol>();
 }
 
 v8::Local<v8::Symbol> v8::Symbol::New(v8::Isolate* isolate, v8::Local<v8::String> str)
@@ -4546,13 +4637,13 @@ v8::Local<v8::Symbol> v8::Symbol::New(v8::Isolate* isolate, v8::Local<v8::String
 
 v8::Local<v8::Value> v8::Symbol::Name(void) const
 {
-    printEmptyFuncInfo(__FUNCTION__, false, false);
+    printEmptyFuncInfo(__FUNCTION__, true, false);
     return v8::Local<v8::Value>();
 }
 
 v8::Local<v8::Symbol> v8::SymbolObject::ValueOf(void) const
 {
-    printEmptyFuncInfo(__FUNCTION__, false, false);
+    printEmptyFuncInfo(__FUNCTION__, true, false);
     DebugBreak();
     return v8::Local<v8::Symbol>();
 }
@@ -4781,22 +4872,28 @@ v8::Local<v8::Promise> v8::Promise::Resolver::GetPromise(void)
     miniv8::V8Context* context = miniv8::V8Context::getEmptyCtx();
     JSContext* ctx = context->ctx();
 
-    if (!self->m_promise) {
-        JSValue resolvingFuncs[2];
-        JSValue promiseVal = JS_NewPromiseCapability(ctx, resolvingFuncs);
-        int count = JS_GetRefCount(ctx, promiseVal);
+    self->bindResolvingFuncs(context);
+    return v8::Utils::convert<miniv8::V8Promise, v8::Promise>(self);
 
-        self->m_promise = new miniv8::V8Promise(context, promiseVal);
-        self->m_promise->m_resolvingFuncs[0] = resolvingFuncs[0];
-        self->m_promise->m_resolvingFuncs[1] = resolvingFuncs[1];
-        count = JS_GetRefCount(ctx, promiseVal);
-
-        JS_SetPropertyStr(ctx, self->v(self), "promise", promiseVal);
-        //JS_FreeValue(ctx, promiseVal);
-        count = JS_GetRefCount(ctx, promiseVal);
-        count = count;
-    }
-    return v8::Utils::convert<miniv8::V8Promise, v8::Promise>(self->m_promise);
+//     if (!self->m_promise) {
+//         JSValue resolvingFuncs[2];
+//         JSValue promiseVal = JS_NewPromiseCapability(ctx, resolvingFuncs);
+//         int count = JS_GetRefCount(ctx, promiseVal);
+//         count = JS_GetRefCount(ctx, resolvingFuncs[0]);
+// 
+//         self->m_promise = new miniv8::V8Promise(context, promiseVal);
+//         self->m_promise->m_resolvingFuncs[0] = resolvingFuncs[0];
+//         self->m_promise->m_resolvingFuncs[1] = resolvingFuncs[1];
+//         JS_DupValue(ctx, resolvingFuncs[0]);
+//         JS_DupValue(ctx, resolvingFuncs[1]);
+//         count = JS_GetRefCount(ctx, promiseVal);
+// 
+//         JS_SetPropertyStr(ctx, self->v(self), "promise", promiseVal);
+//         //JS_FreeValue(ctx, promiseVal);
+//         count = JS_GetRefCount(ctx, promiseVal);
+//         count = count;
+//     }
+//     return v8::Utils::convert<miniv8::V8Promise, v8::Promise>(self->m_promise);
 }
 
 v8::MaybeLocal<v8::Promise::Resolver> v8::Promise::Resolver::New(v8::Local<v8::Context> context)
@@ -4806,11 +4903,33 @@ v8::MaybeLocal<v8::Promise::Resolver> v8::Promise::Resolver::New(v8::Local<v8::C
     v8::MaybeLocal<v8::Promise::Resolver> ret;
     miniv8::V8Context* ctx = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
 
-    JSValue val = JS_NewObject(ctx->ctx());
-    miniv8::V8Resolver* resolver = new miniv8::V8Resolver(ctx, val);
-    JS_FreeValue(ctx->ctx(), val);
+    //JSValue val = JS_NewObject(ctx->ctx());
+    miniv8::V8Resolver* resolver = new miniv8::V8Resolver(ctx/*, val*/);
+    //JS_FreeValue(ctx->ctx(), val);
 
     return v8::Utils::convert<miniv8::V8Resolver, v8::Promise::Resolver>(resolver);
+}
+
+v8::Maybe<bool> v8::Promise::Resolver::Resolve(v8::Local<v8::Context> context, v8::Local<v8::Value> value)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    v8::Maybe<bool> ret = v8::Just(true);
+
+    miniv8::V8Context* jsCtx = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
+    JSContext* ctx = jsCtx->ctx();
+    miniv8::V8Resolver* resolver = v8::Utils::openHandle<v8::Promise::Resolver, miniv8::V8Resolver>(this);
+    miniv8::V8Value* val = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(*value);
+
+    JSValue resolverVal = resolver->m_resolvingFuncs[0];
+    JSValue jsVal = val->v(val);
+
+    JSValue retVal = JS_Call(ctx, resolverVal, JS_UNDEFINED, 1, &jsVal);
+    if (JS_IsException(retVal)) {
+        JS_PrintStack(ctx);
+    }
+    JS_FreeValue(ctx, retVal);
+
+    return ret;
 }
 
 v8::Maybe<bool> v8::Promise::Resolver::Reject(v8::Local<v8::Context> context, v8::Local<v8::Value> value)
@@ -4819,28 +4938,10 @@ v8::Maybe<bool> v8::Promise::Resolver::Reject(v8::Local<v8::Context> context, v8
     v8::Maybe<bool> ret = v8::Just(true);
 
     miniv8::V8Context* ctx = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
-    miniv8::V8Resolver* resolver = v8::Utils::openHandle<v8::Promise::Resolver, miniv8::V8Resolver>(this);
+    miniv8::V8Resolver* reject = v8::Utils::openHandle<v8::Promise::Resolver, miniv8::V8Resolver>(this);
     miniv8::V8Value* val = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(*value);
 
-    JSValue rejectVal = resolver->m_promise->m_resolvingFuncs[1];
-    JSValue jsVal = val->v(val);
-
-    JSValue retVal = JS_Call(ctx->ctx(), rejectVal, JS_UNDEFINED, 1, &jsVal);
-    JS_FreeValue(ctx->ctx(), retVal);
-
-    return ret;
-}
-
-v8::Maybe<bool> v8::Promise::Resolver::Resolve(v8::Local<v8::Context> context, v8::Local<v8::Value> value)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<bool> ret = v8::Just(true);
-
-    miniv8::V8Context* ctx = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
-    miniv8::V8Resolver* resolver = v8::Utils::openHandle<v8::Promise::Resolver, miniv8::V8Resolver>(this);
-    miniv8::V8Value* val = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(*value);
-
-    JSValue rejectVal = resolver->m_promise->m_resolvingFuncs[0];
+    JSValue rejectVal = reject->m_resolvingFuncs[1];
     JSValue jsVal = val->v(val);
 
     JSValue retVal = JS_Call(ctx->ctx(), rejectVal, JS_UNDEFINED, 1, &jsVal);
@@ -4930,16 +5031,16 @@ void readFile(const wchar_t* path, std::vector<char>* buffer)
 
 static std::string getHookedSrc(const std::string& srcName, miniv8::V8String* sourceStr)
 {
-    std::vector<char> buffer;
-    if (srcName == "node:net") {
-        readFile(L"G:\\test\\nodejs_test\\nodejs\\lib\\net.js", &buffer);
-        buffer.push_back(0);
-        return buffer.data();
-    } else if (srcName == "node:_http_server") {
-        readFile(L"G:\\test\\nodejs_test\\nodejs\\lib\\_http_server.js", &buffer);
-        buffer.push_back(0);
-        return buffer.data();
-    }
+//     std::vector<char> buffer;
+//     if (srcName == "node:net") {
+//         readFile(L"G:\\test\\nodejs_test\\nodejs\\lib\\net.js", &buffer);
+//         buffer.push_back(0);
+//         return buffer.data();
+//     } else if (srcName == "node:_http_server") {
+//         readFile(L"G:\\test\\nodejs_test\\nodejs\\lib\\_http_server.js", &buffer);
+//         buffer.push_back(0);
+//         return buffer.data();
+//     }
     return sourceStr->getStr();
 }
 
@@ -5537,6 +5638,12 @@ void v8::Context::Exit(void)
     miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
     miniv8::V8Isolate* isolate = miniv8::V8Isolate::GetCurrent();
     isolate->exitContext();
+}
+
+void v8::Context::TestPrintCallStack()
+{
+    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
+    JS_PrintStack(self->ctx());
 }
 
 void v8::Context::SetErrorMessageForCodeGenerationFromStrings(v8::Local<v8::String>)
@@ -6366,11 +6473,11 @@ void v8::ValueSerializer::SetTreatArrayBufferViewsAsHostObjects(bool)
     DebugBreak();
 }
 
-bool v8::Value::IsAsyncFunction(void)const
+bool v8::Value::IsAsyncFunction(void) const
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return false;
+    miniv8::V8Value* self = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(this);
+    return JS_IsAsyncFunction(miniv8::V8Context::getEmptyJsCtx(), self->v(self));
 }
 
 v8::Local<v8::Value> v8::Promise::Result(void)
@@ -6583,17 +6690,17 @@ v8::Maybe<bool> v8::Object::DefineProperty(v8::Local<v8::Context>, v8::Local<v8:
 
 v8::PropertyDescriptor::PropertyDescriptor(v8::Local<v8::Value>, v8::Local<v8::Value>)
 {
-    printEmptyFuncInfo(__FUNCTION__, false, false);
+    printEmptyFuncInfo(__FUNCTION__, true, false);
 }
 
 v8::PropertyDescriptor::~PropertyDescriptor()
 {
-    printEmptyFuncInfo(__FUNCTION__, false, false);
+    printEmptyFuncInfo(__FUNCTION__, true, false);
 }
 
 v8::PropertyDescriptor::PropertyDescriptor(v8::Local<v8::Value>, bool)
 {
-    printEmptyFuncInfo(__FUNCTION__, false, false);
+    printEmptyFuncInfo(__FUNCTION__, true, false);
 }
 
 // static
@@ -7021,13 +7128,35 @@ class Miniv8StringBuffer : public v8_inspector::StringBuffer {
 public:
     Miniv8StringBuffer(const v8_inspector::StringView& str)
     {
-        m_str = str;
+        m_str = nullptr;
+        if (str.length() == 0)
+            return;
+
+        if (str.is8Bit()) {
+            uint8_t* buf8 = (uint8_t*)malloc(str.length() + 1);
+            memcpy(buf8, str.characters8(), str.length());
+            buf8[str.length()] = 0;
+            m_str = new v8_inspector::StringView(buf8, str.length());
+        } else {
+            uint16_t* buf16 = (uint16_t*)malloc((str.length() + 1) * sizeof(uint16_t));
+            memcpy(buf16, str.characters16(), str.length() * sizeof(uint16_t));
+            buf16[str.length()] = 0;
+            m_str = new v8_inspector::StringView(buf16, str.length());
+        }
     }
 
-    virtual ~Miniv8StringBuffer() override {}
-    virtual const v8_inspector::StringView& string() override
-    {
-        return m_str;
+    ~Miniv8StringBuffer() override 
+    { 
+        if (m_str) {
+            free((void*)m_str->characters8());
+            delete m_str;
+        }
+    }
+    const v8_inspector::StringView& string() override 
+    { 
+        if (m_str)
+            return *m_str;
+        return v8_inspector::StringView();
     }
     static std::unique_ptr<v8_inspector::StringBuffer> create(const v8_inspector::StringView& str)
     {
@@ -7035,7 +7164,7 @@ public:
         return std::move(ret);
     }
 private:
-    v8_inspector::StringView m_str;
+    v8_inspector::StringView* m_str;
 };
 
 std::unique_ptr<v8_inspector::StringBuffer> v8_inspector::StringBuffer::create(const v8_inspector::StringView& str)

@@ -388,6 +388,7 @@ void JS_MarkUserdataObjByGP(JSRuntime* rt, JSGCObjectHeader* gp, JS_MarkFunc* ma
 JSContext *JS_NewContext(JSRuntime *rt);
 void JS_FreeContext(JSContext *s);
 JSContext *JS_DupContext(JSContext *ctx);
+void JS_SetIsEmptyContext(JSContext* ctx);
 void *JS_GetContextOpaque(JSContext *ctx);
 void JS_SetContextOpaque(JSContext *ctx, void *opaque);
 JSRuntime *JS_GetRuntime(JSContext *ctx);
@@ -467,11 +468,13 @@ JSValue JS_AtomToString(JSContext *ctx, JSAtom atom);
 const char *JS_AtomToCString(JSContext *ctx, JSAtom atom);
 JSAtom JS_ValueToAtom(JSContext *ctx, JSValueConst val);
 
-JSAtom JS_NewAtomWithSymbol(JSContext *ctx, const char *str);
+JSAtom JS_NewAtomOrSymbol(JSContext *ctx, const char *str);
 JSValue JS_SymbolGetIterator(JSContext *ctx);
 JSValue JS_SymbolToStringTag(JSContext* ctx);
+JSValue JS_SymbolUnscopables(JSContext* ctx);
 JSAtom JS_SymbolGetIteratorAtom(JSContext* ctx);
 JSAtom JS_SymbolToStringTagAtom(JSContext* ctx);
+
 /* object class support */
 
 typedef struct JSPropertyEnum {
@@ -707,7 +710,7 @@ JS_BOOL JS_IsTypedArray(JSValueConst v);
 JS_BOOL JS_IsWeakSet(JSValueConst v);
 JS_BOOL JS_IsWeakMap(JSValueConst v);
 
-JS_BOOL JS_IsValueEq(JSContext* ctx, JSValue a, JSValue b);
+JS_BOOL JS_IsValueEq(JSContext* ctx, JSValue a, JSValue b, JS_BOOL is_strict);
 
 const char* JS_GetConstructorName(JSContext* ctx, JSValue fun);
 
@@ -782,6 +785,7 @@ JSValue JS_NewObjectClass(JSContext *ctx, int class_id);
 JSValue JS_NewObjectProto(JSContext *ctx, JSValueConst proto);
 JSValue JS_NewObject(JSContext *ctx);
 
+JS_BOOL JS_IsAsyncFunction(JSContext* ctx, JSValueConst val);
 JS_BOOL JS_IsFunction(JSContext* ctx, JSValueConst val);
 JS_BOOL JS_IsBytecodeFunction(JSContext* ctx, JSValueConst val);
 JS_BOOL JS_IsConstructor(JSContext* ctx, JSValueConst val);
@@ -913,6 +917,8 @@ JSValue JS_NewTypedArray(JSContext *ctx, JS_TYPED_ARRAY type, JSValue array_buff
 JSValue JS_NewArrayBufferCopy(JSContext* ctx, const uint8_t* buf, size_t len);
 
 JSValue JS_NewPromiseCapability(JSContext *ctx, JSValue *resolving_funcs);
+
+JS_BOOL JS_IsPromisePending(JSValue val);
 
 /* is_handled = TRUE means that the rejection is handled */
 typedef void JSHostPromiseRejectionTracker(JSContext *ctx, JSValueConst promise, JSValueConst reason, JS_BOOL is_handled, void *opaque);
