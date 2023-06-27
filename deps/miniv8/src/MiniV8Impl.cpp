@@ -922,6 +922,7 @@ void V8Isolate::init(const v8::Isolate::CreateParams& params)
     m_isExiting = false;
     m_gcPrologueCallback = nullptr;
     m_gcEpilogueCallback = nullptr;
+    m_promises = nullptr;
     m_globalHandleIndex = 0;
     m_scopeHandleIndex = 0;
     m_callReentryCount = 0;

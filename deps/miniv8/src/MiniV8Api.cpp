@@ -1657,7 +1657,7 @@ int v8::String::Write(uint16_t* buffer, int start, int length, int options) cons
     printEmptyFuncInfo(__FUNCTION__, false, false);
     miniv8::V8String* self = v8::Utils::openHandle<v8::String, miniv8::V8String>(this);
 
-    miniv8ReleaseAssert(0 == start && (options == v8::String::NO_NULL_TERMINATION), "v8::String::Write fail\n");
+    miniv8ReleaseAssert(0 == start && (v8::String::NO_NULL_TERMINATION == options|| NO_OPTIONS == options), "v8::String::Write fail\n");
 
     const std::string& str = self->getStr();
     std::wstring wstr = miniv8::utf8ToUtf16(str);
@@ -5424,7 +5424,7 @@ v8::MaybeLocal<v8::String> v8::Value::ToString(v8::Local<v8::Context> context) c
 
     if (JS_TAG_IS_FLOAT64(tag)) {
         double d = JS_VALUE_GET_FLOAT64(v);
-        sprintf_s(strbuf, "%f\n", d);
+        sprintf(strbuf, "%f", d);
 
         str = new miniv8::V8String(strbuf);
         return v8::Utils::convert<miniv8::V8String, v8::String>(str);
@@ -5433,7 +5433,7 @@ v8::MaybeLocal<v8::String> v8::Value::ToString(v8::Local<v8::Context> context) c
     switch (tag) {
     case JS_TAG_INT: {
         int32_t int32Val = JS_VALUE_GET_INT(v);
-        sprintf_s(strbuf, "%d\n", int32Val);
+        sprintf(strbuf, "%d", int32Val);
         str = new miniv8::V8String(strbuf);
         return v8::Utils::convert<miniv8::V8String, v8::String>(str);
     }
@@ -5654,11 +5654,11 @@ void v8::Context::Exit(void)
     isolate->exitContext();
 }
 
-void v8::Context::TestPrintCallStack()
-{
-    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
-    JS_PrintStack(self->ctx());
-}
+// void v8::Context::TestPrintCallStack()
+// {
+//     miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
+//     JS_PrintStack(self->ctx());
+// }
 
 void v8::Context::SetErrorMessageForCodeGenerationFromStrings(v8::Local<v8::String>)
 {
@@ -5727,6 +5727,28 @@ void v8::Isolate::CancelTerminateExecution(void)
     printEmptyFuncInfo(__FUNCTION__, false, false);
 }
 
+void v8::Isolate::EnqueueMicrotask(v8::MicrotaskCallback microtask, void* data)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Isolate* isolate = (miniv8::V8Isolate*)this;
+
+    std::pair<void*, void*>* task = new std::pair<void*, void*>(microtask, data);
+    isolate->m_microtasks.push_back(task);
+}
+
+void v8::Isolate::RunMicrotasks(void)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Isolate* isolate = (miniv8::V8Isolate*)this;
+    isolate->runMicrotasks();
+}
+
+void v8::Isolate::LowMemoryNotification(void)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Isolate::GetCurrent()->runGC();
+}
+
 void v8::Isolate::Dispose(void)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
@@ -5777,309 +5799,6 @@ void v8::Isolate::PrintCallStack()
     JSContext* ctx = isolate->getCurrentJsCtx();
     if (ctx)
         JS_PrintStack(ctx);
-}
-
-void v8::Isolate::GetCodeRange(void**, size_t*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::GetHeapStatistics(v8::HeapStatistics*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::LowMemoryNotification(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    miniv8::V8Isolate::GetCurrent()->runGC();
-}
-
-void v8::Isolate::RemoveCallCompletedCallback(void(__cdecl*)(void))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::RequestInterrupt(void(__cdecl*)(v8::Isolate*, void*), void*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::EnqueueMicrotask(v8::MicrotaskCallback microtask, void* data)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    miniv8::V8Isolate* isolate = (miniv8::V8Isolate*)this;
-
-    std::pair<void*, void*>* task = new std::pair<void*, void*>(microtask, data);
-    isolate->m_microtasks.push_back(task);
-}
-
-void v8::Isolate::RunMicrotasks(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    miniv8::V8Isolate* isolate = (miniv8::V8Isolate*)this;
-    isolate->runMicrotasks();
-}
-
-void v8::Isolate::SetAllowCodeGenerationFromStringsCallback(v8::AllowCodeGenerationFromStringsCallback callback)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::SetAutorunMicrotasks(bool)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::SetCaptureStackTraceForUncaughtExceptions(bool, int, v8::StackTrace::StackTraceOptions)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::SetEventLogger(void(__cdecl*)(char const*, int))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::SetFailedAccessCheckCallbackFunction(void(__cdecl*)(v8::Local<v8::Object>, v8::AccessType, v8::Local<v8::Value>))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::SetFatalErrorHandler(void(__cdecl*)(char const*, char const*))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::SetPromiseRejectCallback(void(__cdecl*)(v8::PromiseRejectMessage))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::SetStackLimit(size_t)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::SetUseCounterCallback(void(__cdecl*)(v8::Isolate*, v8::Isolate::UseCounterFeature))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Isolate::TerminateExecution(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::NativeWeakMap::Set(v8::Local<v8::Value>, v8::Local<v8::Value>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::RegisterExtension(v8::Extension*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::ResourceConstraints::ConfigureDefaults(unsigned __int64, unsigned __int64)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::V8::InitializePlatform(v8::Platform*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-// void v8::V8::SetAllowCodeGenerationFromStringsCallback(bool(__cdecl*)(v8::Local<v8::Context>, v8::Local<v8::String>))
-// {
-//     printEmptyFuncInfo(__FUNCTION__, false, false);
-// }
-
-// void v8::V8::SetCaptureStackTraceForUncaughtExceptions(bool, int, v8::StackTrace::StackTraceOptions)
-// {
-//     printEmptyFuncInfo(__FUNCTION__, false, false);
-// }
-
-void v8::V8::SetEntropySource(bool(__cdecl*)(unsigned char*, size_t))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-// void v8::V8::SetFailedAccessCheckCallbackFunction(void(__cdecl*)(v8::Local<v8::Object>, v8::AccessType, v8::Local<v8::Value>))
-// {
-//     printEmptyFuncInfo(__FUNCTION__, false, false);
-// }
-
-// void v8::V8::SetFatalErrorHandler(void(__cdecl*)(char const*, char const*))
-// {
-//     printEmptyFuncInfo(__FUNCTION__, false, false);
-// }
-
-void v8::V8::SetFlagsFromCommandLine(int* argc, char**, bool remove)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    if (remove && argc) {
-        *argc = 0;
-    }
-}
-
-void v8::V8::SetFlagsFromString(char const*, int)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-// void v8::V8::TerminateExecution(v8::Isolate*)
-// {
-//     printEmptyFuncInfo(__FUNCTION__, false, false);
-// }
-
-__int64 v8::CpuProfile::GetEndTime(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-__int64 v8::CpuProfile::GetSampleTimestamp(int) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-__int64 v8::CpuProfile::GetStartTime(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-void v8::CpuProfile::Delete(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::CpuProfiler::SetIdle(bool)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::CpuProfiler::SetSamplingInterval(int)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::CpuProfiler::StartProfiling(v8::Local<v8::String>, bool)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Debug::CancelDebugBreak(v8::Isolate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Debug::DebugBreak(v8::Isolate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Debug::ProcessDebugMessages(v8::Isolate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Debug::SendCommand(v8::Isolate*, unsigned short const*, int, v8::Debug::ClientData*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Debug::SetLiveEditEnabled(v8::Isolate*, bool)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::Debug::SetMessageHandler(v8::Isolate*, void(__cdecl*)(v8::Debug::Message const&))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-bool v8::Debug::CheckDebugBreak(v8::Isolate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return true;
-}
-
-bool v8::Debug::SetDebugEventListener(v8::Isolate*, void(__cdecl*)(v8::Debug::EventDetails const&), v8::Local<v8::Value>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return true;
-}
-
-int v8::CpuProfile::GetSamplesCount(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-int v8::CpuProfileNode::GetChildrenCount(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-int v8::CpuProfileNode::GetColumnNumber(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-int v8::CpuProfileNode::GetLineNumber(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-int v8::CpuProfileNode::GetScriptId(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-char const* v8::CpuProfileNode::GetBailoutReason(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return nullptr;
-}
-
-v8::Local<v8::Context> v8::Debug::GetDebugContext(v8::Isolate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return v8::Local<v8::Context>();
-}
-
-v8::MaybeLocal<v8::Array> v8::Debug::GetInternalProperties(v8::Isolate*, v8::Local<v8::Value>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    ::DebugBreak();
-    return v8::MaybeLocal<v8::Array>();
-}
-
-v8::MaybeLocal<v8::Value> v8::Debug::Call(v8::Local<v8::Context>, v8::Local<v8::Function>, v8::Local<v8::Value>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return v8::MaybeLocal<v8::Value>();
-}
-
-#if V8_MINOR_VERSION < 8
-v8::MaybeLocal<v8::Value> v8::Debug::GetMirror(v8::Local<v8::Context>, v8::Local<v8::Value>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return v8::MaybeLocal<v8::Value>();
-}
-#endif
-
-bool v8::CpuProfileNode::GetLineTicks(struct v8::CpuProfileNode::LineTick*, unsigned int) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return false;
 }
 
 // int v8::internal::Internals::GetInstanceType(const v8::internal::Object* obj)
@@ -6201,6 +5920,13 @@ v8::Local<v8::String> v8::String::Empty(Isolate* isolate)
     I::CheckInitialized(isolate);
     S* slot = I::GetRoot(isolate, I::kEmptyStringRootIndex);
     return Local<String>(reinterpret_cast<String*>(slot));
+}
+
+bool v8::Value::IsAsyncFunction(void) const
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Value* self = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(this);
+    return JS_IsAsyncFunction(miniv8::V8Context::getEmptyJsCtx(), self->v(self));
 }
 
 bool v8::Value::IsUndefined() const
@@ -6476,609 +6202,6 @@ v8::ValueSerializer::ValueSerializer(v8::Isolate*, v8::ValueSerializer::Delegate
 
 } // v8
 
-void v8::Isolate::SetAbortOnUncaughtExceptionCallback(bool (__cdecl*)(v8::Isolate *))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::ValueSerializer::SetTreatArrayBufferViewsAsHostObjects(bool)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-bool v8::Value::IsAsyncFunction(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    miniv8::V8Value* self = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(this);
-    return JS_IsAsyncFunction(miniv8::V8Context::getEmptyJsCtx(), self->v(self));
-}
-
-v8::Local<v8::Value> v8::Promise::Result(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return v8::Local<v8::Value>();
-}
-
-v8::Promise::PromiseState v8::Promise::State(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return v8::Promise::kRejected;
-}
-
-uint32_t v8::ScriptCompiler::CachedDataVersionTag(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return 0;
-}
-
-void v8::Isolate::SetPromiseHook(void(__cdecl*)(v8::PromiseHookType, v8::Local<v8::Promise>, v8::Local<v8::Value>))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    OutputDebugStringA("v8::Isolate::SetPromiseHook is not impl\n");
-}
-
-v8::Maybe<uint32_t> v8::ValueSerializer::Delegate::GetSharedArrayBufferId(v8::Isolate*, v8::Local<v8::SharedArrayBuffer>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<uint32_t> ret = v8::Just<uint32_t>(0);
-    DebugBreak();
-    return ret;
-}
-
-v8::Maybe<bool> v8::ValueSerializer::Delegate::WriteHostObject(v8::Isolate*, v8::Local<v8::Object>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<bool> ret = v8::Just(false);
-    DebugBreak();
-    return ret;
-}
-
-void v8::ValueSerializer::WriteHeader()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-v8::Maybe<bool> v8::ValueSerializer::WriteValue(v8::Local<v8::Context>, v8::Local<v8::Value>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<bool> ret = v8::Just(false);
-    DebugBreak();
-    return ret;
-}
-
-// void v8::ValueSerializer::SetTreatArrayBufferViewsAsHostObjects(bool)
-// {
-//     printEmptyFuncInfo(__FUNCTION__, false, false);
-// }
-
-std::pair<uint8_t*, size_t> v8::ValueSerializer::Release()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return std::make_pair(nullptr, 0);
-}
-
-void v8::ValueSerializer::TransferArrayBuffer(unsigned int, v8::Local<v8::ArrayBuffer>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::ValueSerializer::WriteUint32(unsigned int)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::ValueSerializer::WriteUint64(uint64_t value)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::ValueSerializer::WriteDouble(double)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::ValueSerializer::WriteRawBytes(void const*, size_t)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-v8::ValueDeserializer::ValueDeserializer(v8::Isolate*, unsigned char const*, size_t, v8::ValueDeserializer::Delegate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-v8::ValueDeserializer::~ValueDeserializer()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-v8::MaybeLocal<v8::Object> v8::ValueDeserializer::Delegate::ReadHostObject(v8::Isolate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return MaybeLocal<Object>();
-}
-
-v8::Maybe<bool> v8::ValueDeserializer::ReadHeader(v8::Local<v8::Context>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    v8::Maybe<bool> ret = v8::Just(false);
-    return ret;
-}
-
-v8::MaybeLocal<v8::Value> v8::ValueDeserializer::ReadValue(v8::Local<v8::Context>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return v8::MaybeLocal<Value>();
-}
-
-void v8::ValueDeserializer::TransferArrayBuffer(unsigned int, v8::Local<v8::ArrayBuffer>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::ValueDeserializer::TransferSharedArrayBuffer(unsigned int, v8::Local<v8::SharedArrayBuffer>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-uint32_t v8::ValueDeserializer::GetWireFormatVersion() const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return 0;
-}
-
-bool v8::ValueDeserializer::ReadUint32(uint32_t* value)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return false;
-}
-
-bool v8::ValueDeserializer::ReadUint64(uint64_t* value)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return false;
-}
-
-bool v8::ValueDeserializer::ReadDouble(double*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return false;
-}
-
-bool v8::ValueDeserializer::ReadRawBytes(size_t, void const**)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return false;
-}
-
-v8::Maybe<uint32_t> v8::ValueSerializer::Delegate::GetWasmModuleTransferId(v8::Isolate*, v8::Local<v8::WasmModuleObject>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<uint32_t> ret = v8::Just<uint32_t>(0);
-    return ret;
-}
-
-void* v8::ValueSerializer::Delegate::ReallocateBufferMemory(void*, size_t, size_t*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return nullptr;
-}
-
-void v8::ValueSerializer::Delegate::FreeBufferMemory(void*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::PropertyDescriptor::set_configurable(bool)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::PropertyDescriptor::set_enumerable(bool)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-v8::Maybe<bool> v8::Object::DefineProperty(v8::Local<v8::Context>, v8::Local<v8::Name>, v8::PropertyDescriptor&)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<bool> ret = v8::Just(false);
-    return ret;
-}
-
-v8::PropertyDescriptor::PropertyDescriptor(v8::Local<v8::Value>, v8::Local<v8::Value>)
-{
-    printEmptyFuncInfo(__FUNCTION__, true, false);
-}
-
-v8::PropertyDescriptor::~PropertyDescriptor()
-{
-    printEmptyFuncInfo(__FUNCTION__, true, false);
-}
-
-v8::PropertyDescriptor::PropertyDescriptor(v8::Local<v8::Value>, bool)
-{
-    printEmptyFuncInfo(__FUNCTION__, true, false);
-}
-
-// static
-const char* v8::V8::GetVersion()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return "5.7";
-}
-
-v8::SealHandleScope::SealHandleScope(v8::Isolate*) : isolate_(nullptr)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-v8::SealHandleScope::~SealHandleScope()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-bool v8::V8::Dispose()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return false;
-}
-
-
-v8::MicrotasksScope::MicrotasksScope(Isolate* isolate, Type type)
-    : isolate_((v8::internal::Isolate* const)isolate)
-    // , microtask_queue_(nullptr)
-    , run_(false)
-{
-
-}
-
-v8::MicrotasksScope::~MicrotasksScope()
-{
-
-}
-
-v8::Maybe<bool> v8::Object::SetIntegrityLevel(v8::Local<v8::Context>, v8::IntegrityLevel)
-{
-    OutputDebugStringA("v8::Object::SetIntegrityLevel is not impl\n");
-    return v8::Just<bool>(true);
-}
-
-void v8::Object::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void v8::ArrayBufferView::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-v8::MaybeLocal<v8::String> v8::Value::ToDetailString(v8::Local<v8::Context>)const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return v8::MaybeLocal<v8::String>();
-}
-
-void v8::Boolean::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Name::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::String::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    // DebugBreak();
-}
-
-void v8::Symbol::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Number::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Integer::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Int32::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Uint32::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Map::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Set::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Function::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Promise::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::Proxy::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::WasmCompiledModule::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::ArrayBuffer::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::TypedArray::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Uint8Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Uint8ClampedArray::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Int8Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Uint16Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Int16Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Uint32Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    // DebugBreak();
-}
-void v8::Int32Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Float32Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Float64Array::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::DataView::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::SharedArrayBuffer::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::Date::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-void v8::NumberObject::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::BooleanObject::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::StringObject::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::SymbolObject::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::RegExp::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-void v8::External::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    //DebugBreak();
-}
-
-// void v8::Isolate::RemoveGCPrologueCallback(void(__cdecl*)(v8::Isolate*, v8::GCType, v8::GCCallbackFlags))
-// {
-//     printEmptyFuncInfo(__FUNCTION__, false, false);
-//     DebugBreak();
-// }
-// 
-// void v8::Isolate::RemoveGCEpilogueCallback(void(__cdecl*)(v8::Isolate*, enum v8::GCType, enum v8::GCCallbackFlags))
-// {
-//     printEmptyFuncInfo(__FUNCTION__, false, false);
-//     DebugBreak();
-// }
-
-void v8::Isolate::RemoveMessageListeners(void(__cdecl*)(v8::Local<v8::Message>, v8::Local<v8::Value>))
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::Isolate::VisitExternalResources(v8::ExternalResourceVisitor*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-v8::SnapshotCreator::SnapshotCreator(intptr_t*, v8::StartupData*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::Unlocker::Initialize(v8::Isolate*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::Isolate::VisitHandlesForPartialDependence(v8::PersistentHandleVisitor*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-void v8::Promise::Resolver::CheckCast(v8::Value*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-}
-
-v8::Local<v8::Module> v8::Module::CreateSyntheticModule(v8::Isolate*, v8::Local<v8::String>, std::vector<v8::Local<v8::String>, std::allocator<v8::Local<v8::String> > > const&, v8::MaybeLocal<v8::Value>(__cdecl*)(v8::Local<v8::Context>, v8::Local<v8::Module>))
-{
-    printEmptyFuncInfo(__FUNCTION__, true, true);
-    JS_PrintStack(miniv8::V8Context::getCurrentJsCtx());
-    return v8::Local<v8::Module>();
-}
-
-namespace v8 {
-namespace platform {
-namespace tracing {
-
-TracingController::TracingController()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-TracingController::~TracingController()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-
-void TraceBufferChunk::Reset(unsigned int)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-TraceBufferChunk::TraceBufferChunk(unsigned int)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-TraceObject* TraceBufferChunk::AddTraceEvent(size_t*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return nullptr;
-}
-TraceObject::~TraceObject()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-// static
-TraceWriter* TraceWriter::CreateJSONTraceWriter(std::ostream&)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    return nullptr;
-}
-void TraceConfig::AddIncludedCategory(char const*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-void TracingController::Initialize(v8::platform::tracing::TraceBuffer*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-void TracingController::StartTracing(v8::platform::tracing::TraceConfig*)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-void TracingController::StopTracing()
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-}
-}  // namespace tracing
-}  // namespace platform
-}  // namespace v8
-
 class Miniv8Inspector : public v8_inspector::V8Inspector {
 public:
     static std::unique_ptr<v8_inspector::V8Inspector> create(v8::Isolate*, v8_inspector::V8InspectorClient*)
@@ -7142,9 +6265,10 @@ class Miniv8StringBuffer : public v8_inspector::StringBuffer {
 public:
     Miniv8StringBuffer(const v8_inspector::StringView& str)
     {
-        m_str = nullptr;
-        if (str.length() == 0)
+        if (str.length() == 0) {
+            m_str = new v8_inspector::StringView();
             return;
+        }
 
         if (str.is8Bit()) {
             uint8_t* buf8 = (uint8_t*)malloc(str.length() + 1);
@@ -7160,23 +6284,19 @@ public:
     }
 
     ~Miniv8StringBuffer() override 
-    { 
-        if (m_str) {
-            free((void*)m_str->characters8());
-            delete m_str;
-        }
+    {
+        free((void*)m_str->characters8());
+        delete m_str;
     }
-    const v8_inspector::StringView& string() override 
-    { 
-        if (m_str)
-            return *m_str;
-        return v8_inspector::StringView();
-    }
+
+    const v8_inspector::StringView& string() override  { return *m_str; }
+
     static std::unique_ptr<v8_inspector::StringBuffer> create(const v8_inspector::StringView& str)
     {
         std::unique_ptr<v8_inspector::StringBuffer> ret(new Miniv8StringBuffer(str));
         return std::move(ret);
     }
+
 private:
     v8_inspector::StringView* m_str;
 };

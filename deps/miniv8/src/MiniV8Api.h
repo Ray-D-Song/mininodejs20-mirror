@@ -20,8 +20,8 @@
 #include <set>
 #include <string>
 
-#pragma optimize("", off)
-#pragma clang optimize off
+// #pragma optimize("", off)
+// #pragma clang optimize off
 
 void printEmptyFuncInfo(const char* fun, bool isBreak, bool isPrint);
 void miniv8ReleaseAssert(bool b, const char* info);
