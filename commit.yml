@@ -3,18 +3,27 @@ branches: {
   }
 fileChange:
   /deps:
-    newFile: !uuid '1950284c06c6b14eb060dbdfdf8dab5dbaedb95f'
-    oldFile: !uuid '9d0fcad6225c85fa8f6df6dceb268ef098cefba7'
+    newFile: !uuid 'a597f3428d7337780596469cbecceb214b3e8686'
+    oldFile: !uuid '1950284c06c6b14eb060dbdfdf8dab5dbaedb95f'
   /deps/miniv8:
-    newFile: !uuid '8e8c6756a93118d251bcb34b319b993a4fb55b4b'
-    oldFile: !uuid '371eb693c83ae8b81da9c4a639b76f45c1efa836'
+    newFile: !uuid '31add43fafa065ac4776724dff4eb2468dba9090'
+    oldFile: !uuid '8e8c6756a93118d251bcb34b319b993a4fb55b4b'
   /deps/miniv8/src:
-    newFile: !uuid '0a78399574fd76cee56cc7c8ba511af858eba4f3'
-    oldFile: !uuid '5931f3524bbcb40d85b7e42f63d4ef2753c4e698'
+    newFile: !uuid 'c399f0a6ce60ad5eb78c8fcc55420fa92edd0b12'
+    oldFile: !uuid '0a78399574fd76cee56cc7c8ba511af858eba4f3'
+  /deps/miniv8/src/EmptyCFun.cpp:
+    newFile: !uuid 'c72987763dacb0dfdcac88a204c20525e91a339e'
+    oldFile: !uuid 'e7150414e598a1eef4f60deeb14eb7c48e5e1c3a'
   /deps/miniv8/src/MiniV8Api.cpp:
-    newFile: !uuid '0e0ace5adfa226c5ec0a1dfac339e7e2740789b4'
-    oldFile: !uuid '3eae19e22f4ee0cb6a46196f94a8eae7401b6880'
-gitCommitId: !uuid 'd1e45dd7e1389a07115961534c1c044925984e48'
+    newFile: !uuid '5c54bcfa72ed8761ea7ddc430c82500107effc20'
+    oldFile: !uuid '0e0ace5adfa226c5ec0a1dfac339e7e2740789b4'
+  /deps/miniv8/src/MiniV8Api.h:
+    newFile: !uuid 'da477b358360c53a92530229397a656ef7a52ac9'
+    oldFile: !uuid 'c47e209c9a1fe2d6838616069d3c8de56b9c3d7d'
+  /deps/miniv8/src/MiniV8Impl.cpp:
+    newFile: !uuid '545dd093663cf6b984927f8cd515491b49ed3428'
+    oldFile: !uuid 'a1183040e1611eaf85eb7d29604f5ce256f8d081'
+gitCommitId: !uuid '45d8c6a56614637af0d30b3c15d760a9b798fdcc'
 renames: {
   }
-revisionId: 9
+revisionId: 10
