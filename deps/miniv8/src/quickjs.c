@@ -7956,7 +7956,12 @@ static JSValue JS_GetPropertyHook(JSContext* ctx, JSObject* p, JSAtom prop)
     return JS_UNDEFINED;
 }
 
-JSValue JS_GetPropertyInternal(JSContext *ctx, JSValueConst obj, JSAtom prop, JSValueConst this_obj, BOOL throw_ref_error)
+JSValue JS_GetPropertyInternal(JSContext* ctx, JSValueConst obj, JSAtom prop, JSValueConst this_obj, BOOL throw_ref_error)
+{
+    return JS_GetPropertyImpl(ctx, obj, prop, this_obj, throw_ref_error, TRUE);
+}
+
+JSValue JS_GetPropertyImpl(JSContext *ctx, JSValueConst obj, JSAtom prop, JSValueConst this_obj, BOOL throw_ref_error, BOOL call_hook)
 {
     JSObject *p;
     JSProperty *pr;
@@ -8029,7 +8034,7 @@ JSValue JS_GetPropertyInternal(JSContext *ctx, JSValueConst obj, JSAtom prop, JS
             } else {
                 return JS_DupValue(ctx, pr->u.value);
             }
-        } else if (JS_TAG_OBJECT == tag) { // weolar: for v8 index callback
+        } else if (JS_TAG_OBJECT == tag && call_hook) { // weolar: for v8 index callback
             JSValue v = JS_GetPropertyHook(ctx, p, prop);
             if (!JS_VALUE_IS_EQ(JS_UNDEFINED, v))
                 return v;
@@ -9823,8 +9828,8 @@ static int JS_CreateProperty(JSContext *ctx, JSObject *p,
 
     uint32_t val_tag = JS_VALUE_GET_TAG(val);
     if (val_tag == JS_TAG_OBJECT) {
-        JSObject* p_val = JS_VALUE_GET_OBJ(val);
-        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
+        //JSObject* p_val = JS_VALUE_GET_OBJ(val);
+        //qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
     }
 
     /* add a new property or modify an existing exotic one */
@@ -10045,7 +10050,9 @@ int JS_DefineProperty(JSContext *ctx, JSValueConst this_obj,
     uint32_t val_tag = JS_VALUE_GET_TAG(val);
     if (val_tag == JS_TAG_OBJECT) {
         JSObject* p_val = JS_VALUE_GET_OBJ(val);
-        qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
+        //if (!(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx))
+        //    JS_PrintStack(ctx);
+        //qjsReleaseAssert(p_val->obj_ctx == ctx || p_val->obj_ctx->is_empyt_ctx);
     }
 
  redo_prop_update:

@@ -798,6 +798,7 @@ JSValue JS_NewMap(JSContext* ctx);
 
 int JS_GetObjId(JSValue val);
 
+JSValue JS_GetPropertyImpl(JSContext* ctx, JSValueConst obj, JSAtom prop, JSValueConst this_obj, BOOL throw_ref_error, BOOL call_hook);
 JSValue JS_GetPropertyInternal(JSContext *ctx, JSValueConst obj, JSAtom prop, JSValueConst receiver, JS_BOOL throw_ref_error);
 static js_force_inline JSValue JS_GetProperty(JSContext *ctx, JSValueConst this_obj, JSAtom prop)
 {

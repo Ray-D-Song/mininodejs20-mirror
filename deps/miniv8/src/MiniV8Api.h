@@ -51,6 +51,12 @@ public:
 
 namespace miniv8 {
 
+template <class MapT, class Key, class Value>
+static void stdMapInsert(MapT* mapPtr, const Key key, const Value val)
+{
+    (*mapPtr)[key] = val;
+}
+
 uint32_t hash(const char* arKey, size_t nKeyLength);
 size_t getUtf8Length(const char* str, size_t clen);
 std::string utf16ToUtf8(const std::wstring& u16str);
@@ -1492,7 +1498,7 @@ class V8Promise : public V8Object {
 public:
     ~V8Promise();
     static V8Promise* create(V8Context* ctx);
-
+    static V8Promise* getOrCreate(V8Context* ctx, JSValue value);
 protected:
     void bindResolvingFuncs(V8Context* context);
     JSValue m_resolvingFuncs[2];
@@ -1503,6 +1509,8 @@ protected:
     friend class V8Isolate;
 
     V8Promise(V8Context* ctx);
+    V8Promise(V8Context* ctx, JSValue value);
+
     static void onJsUserDataWeakFuncOfV8Promise(JSValue obj, void* userdata, JS_USER_DATA_WEAK_STEP step);
     static void onV8HeadRefOrDerefOfV8Promise(V8Head* head, bool ref);
     static void onV8HeadTraceOfV8Promise(void* tracer, V8Head* self);

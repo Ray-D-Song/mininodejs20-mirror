@@ -1454,8 +1454,7 @@ V8Value* V8Value::create(V8Context* context, JSValue value)
     } else if (JS_IsWhatTypedArray(value, JS_FLOAT64_TYPED_ARRAY)) {
         ret = V8Float64Array::create(context, value);
     } else if (JS_IsPromise(value)) {
-        //ret = V8Promise::create(context, value);
-        DebugBreak(); // TODO: 以后再做从quickjs里取出的值转成v8promise
+        ret = V8Promise::getOrCreate(context, value); // TODO: 以后再做从quickjs里取出的值转成v8promise
     } else if (JS_IsObject(value)) {
         ret = V8Object::create(context, value);
     } else {// TODO: num等其他类型
@@ -2284,7 +2283,7 @@ static void insertProps(JSContext* ctx, std::map<std::string, JSValue>* props, c
         JS_FreeValue(ctx, it->second);
         props->erase(it);
     }
-    props->insert(std::make_pair(name, val));
+    stdMapInsert(props, name, val);
 }
 
 void V8Template::Set(v8::Local<v8::Name> name, v8::Local<v8::Data> value, v8::PropertyAttribute attr)
@@ -2538,7 +2537,7 @@ void V8Template::inherit(const V8Template* parent)
     for (std::map<std::string, miniv8::V8Template::Accessor>::const_iterator parentIt = parent->m_accessors.begin(); parentIt != parent->m_accessors.end(); ++parentIt) {
         std::map<std::string, miniv8::V8Template::Accessor>::iterator it = m_accessors.find(parentIt->first);
         if (it == m_accessors.end())
-            m_accessors.insert(std::make_pair(parentIt->first, parentIt->second));
+            stdMapInsert(&m_accessors, parentIt->first, parentIt->second);
     }
 
     for (std::map<std::string, JSValue>::const_iterator parentIt = parent->m_props.begin(); parentIt != parent->m_props.end(); ++parentIt) {
@@ -2546,7 +2545,7 @@ void V8Template::inherit(const V8Template* parent)
         if (it == m_props.end()) {
             JSValue v = parentIt->second;
             JS_DupValue(nullptr, v);
-            m_props.insert(std::make_pair(parentIt->first, v));
+            stdMapInsert(&m_props, parentIt->first, v);
         }
     }
 
@@ -3038,6 +3037,41 @@ V8Resolver::~V8Resolver()
 V8Promise* V8Promise::create(V8Context* ctx)
 {
     return new V8Promise(ctx);
+}
+
+V8Promise* V8Promise::getOrCreate(V8Context* ctx, JSValue value)
+{
+    V8Promise* ret = (V8Promise*)JS_GetUserdata(value);
+    if (ret) {
+        miniv8ReleaseAssert(ret && ret->m_head.m_type == kOTPromise, "");
+        return ret;
+    }
+    ret = new V8Promise(ctx, value);
+    return ret;
+}
+
+V8Promise::V8Promise(V8Context* ctx, JSValue value)
+    : V8Object(ctx, JS_NULL)
+{
+    m_head.m_type = kOTPromise;
+    m_resolvingFuncs[0] = JS_NULL;
+    m_resolvingFuncs[1] = JS_NULL;
+    m_prev = nullptr;
+    m_next = nullptr;
+    m_head.m_qjsValue = value;
+    //bindResolvingFuncs(ctx);
+    JS_DupValue(ctx->ctx(), m_head.m_qjsValue);
+    m_head.m_refOrDeref = &V8Promise::onV8HeadRefOrDerefOfV8Promise;
+    m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
+    m_head.m_tracer = &V8Promise::onV8HeadTraceOfV8Promise;
+    JS_SetUserdata(ctx->ctx(), m_head.m_qjsValue, &V8Promise::onJsUserDataWeakFuncOfV8Promise, this);
+
+    V8Isolate* isolate = V8Isolate::GetCurrent();
+    if (isolate->m_promises) {
+        isolate->m_promises->m_next = this;
+        m_prev = isolate->m_promises;
+    }
+    isolate->m_promises = this;
 }
 
 V8Promise::V8Promise(V8Context* ctx)

@@ -601,8 +601,8 @@ v8::Maybe<bool> v8::Object::SetAccessor(
     accessorData->nameGetter = getter;
     accessorData->nameSetter = setter;
     accessorData->data = data.IsEmpty() ? nullptr : v8::Utils::openHandle<v8::Value, miniv8::V8Value>(*(data.ToLocalChecked()));
+    miniv8::stdMapInsert(&self->m_accessorMap, hashVal, accessorData);
 
-    self->m_accessorMap.insert(std::make_pair(hashVal, accessorData));
     JS_SetPropertyFunctionList(ctx, self->v(self), self->m_props->data(), self->m_props->size());
 
     if (accessorData->data) {
@@ -679,8 +679,7 @@ bool v8::Object::SetAccessor(
     accessorData->getter = getter;
     accessorData->setter = setter;
     accessorData->data = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(*data);
-
-    self->m_accessorMap.insert(std::make_pair(hashVal, accessorData));
+    miniv8::stdMapInsert(&self->m_accessorMap, hashVal, accessorData);
 
     JS_SetPropertyFunctionList(ctx, self->v(self), self->m_props->data(), self->m_props->size());
     JS_FreeCString(ctx, nameVal, nameStr);
@@ -910,7 +909,6 @@ v8::MaybeLocal<v8::Value> v8::Object::Get(v8::Local<v8::Context> context, v8::Lo
         return v8::MaybeLocal<v8::Value>();
 
     miniv8::V8Isolate* isolate = miniv8::V8Isolate::GetCurrent();
-    //isolate->enterContext(ctx);
 
     JSContext* jsCtx = ctx->ctx();
 
@@ -930,21 +928,39 @@ v8::MaybeLocal<v8::Value> v8::Object::Get(v8::Local<v8::Context> context, v8::Lo
     v8::Local<v8::Value> ret = v8::Utils::convert<miniv8::V8Value, v8::Value>(v);
     JS_FreeValue(jsCtx, val);
 
-    //isolate->exitContext();
-
     return ret;
 }
 
 v8::MaybeLocal<v8::Value> v8::Object::GetOwnPropertyDescriptor(v8::Local<v8::Context>, v8::Local<v8::Name>)
 {
-    printEmptyFuncInfo(__FUNCTION__, false, false);
+    printEmptyFuncInfo(__FUNCTION__, true, false);
     return v8::MaybeLocal<v8::Value>();
 }
 
-v8::MaybeLocal<v8::Value> v8::Object::GetRealNamedProperty(v8::Local<v8::Context>, v8::Local<v8::Name>)
+v8::MaybeLocal<v8::Value> v8::Object::GetRealNamedProperty(v8::Local<v8::Context> context, v8::Local<v8::Name> keyVal)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
-    return v8::MaybeLocal<v8::Value>();
+
+    miniv8::V8Context* ctx = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(*context);
+    miniv8::V8Object* self = v8::Utils::openHandle<v8::Object, miniv8::V8Object>(this);
+    miniv8::V8Name* key = v8::Utils::openHandle<v8::Value, miniv8::V8Name>(*keyVal);
+    if (key->m_head.m_type != miniv8::kOTString && key->m_head.m_type != miniv8::kOTPrivate && key->m_head.m_type != miniv8::kOTSymbol)
+        return v8::MaybeLocal<v8::Value>();
+
+    miniv8::V8Isolate* isolate = miniv8::V8Isolate::GetCurrent();
+
+    JSContext* jsCtx = ctx->ctx();
+    JSValue selfV = self->v(self);
+
+    JSAtom prop = JS_ValueToAtom(jsCtx, key->v(key));
+    JSValue val = JS_GetPropertyImpl(jsCtx, selfV, prop, selfV, 0, FALSE);
+    JS_FreeAtom(jsCtx, prop);
+    
+    miniv8::V8Value* v = miniv8::V8Value::create(ctx, val);
+    v8::Local<v8::Value> ret = v8::Utils::convert<miniv8::V8Value, v8::Value>(v);
+    JS_FreeValue(jsCtx, val);
+
+    return ret;
 }
 
 bool v8::Object::Delete(v8::Local<v8::Value> key)
@@ -3760,7 +3776,7 @@ void v8::Template::SetAccessorProperty(v8::Local<v8::Name> name, v8::Local<v8::F
     accessor.setterFunc = setterTempl ? setterTempl->m_constructor : nullptr;
     accessor.data = getterTempl ? getterTempl->m_userdata : setterTempl->m_userdata;
     accessor.name = nameString;
-    self->m_accessors.insert(std::make_pair(nameString, accessor));
+    miniv8::stdMapInsert(&self->m_accessors, nameString, accessor);
 }
 
 void v8::Template::SetNativeDataProperty(
@@ -3790,8 +3806,7 @@ void v8::Template::SetNativeDataProperty(
     accessor.nameSetter = setter;
     accessor.data = external ? external->getUserdata() : nullptr;
     accessor.name = nameString;
-
-    self->m_accessors.insert(std::make_pair(nameString, accessor));
+    miniv8::stdMapInsert(&self->m_accessors, nameString, accessor);
 }
 
 void v8::ObjectTemplate::SetAccessor2(
@@ -3860,8 +3875,7 @@ void v8::ObjectTemplate::SetAccessor(
     accessor.nameSetter = setter;
     accessor.data = external->getUserdata();
     accessor.name = nameString;
-
-    self->m_accessors.insert(std::make_pair(nameString, accessor));
+    miniv8::stdMapInsert(&self->m_accessors, nameString, accessor);
 }
 
 void v8::ObjectTemplate::SetAccessor(
@@ -3892,8 +3906,7 @@ void v8::ObjectTemplate::SetAccessor(
     accessor.getter = getter;
     accessor.setter = setter;
     accessor.data = external ? external->getUserdata() : nullptr;
-
-    self->m_accessors.insert(std::make_pair(nameString, accessor));
+    miniv8::stdMapInsert(&self->m_accessors, nameString, accessor);
 }
 
 void v8::ObjectTemplate::SetCallAsFunctionHandler(v8::FunctionCallback cb, v8::Local<v8::Value>)
@@ -5587,9 +5600,91 @@ void v8::Context::DetachGlobal(void)
 // //     v8::V8::DisposeGlobal((v8::internal::Object **)(*globalV8));
 //     JS_FreeValue(self->ctx(), val);
 
-    JS_DetachGlobalObject(self->ctx());
+    for (std::map<int, void*>::iterator it = self->m_embedderDatas.begin(); it != self->m_embedderDatas.end(); ++it) {
+        miniv8::V8Value* val = (miniv8::V8Value*)(it->second);
+        if (!val)
+            continue;
+        JS_FreeValue(self->ctx(), val->v(val));
+    }
 
+    JS_DetachGlobalObject(self->ctx());
     self->m_isDetachGlobal = true;
+}
+
+unsigned int v8::Context::GetNumberOfEmbedderDataFields(void)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
+    return self->m_maxEmbedderDataIndex + 1;
+}
+
+void v8::Context::SetAlignedPointerInEmbedderData(int index, void* data)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
+
+    if (self->m_maxEmbedderDataIndex < index)
+        self->m_maxEmbedderDataIndex = index;
+    miniv8::stdMapInsert(&self->m_alignedPointerInEmbedderDatas, index, data);
+}
+
+void v8::Context::SetEmbedderData(int index, v8::Local<v8::Value> value)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8ReleaseAssert(!value.IsEmpty(), "");
+    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
+    miniv8::V8Value* val = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(*value);
+    JSContext* ctx = self->ctx();
+
+    JS_DupValue(ctx, val->v(val));
+    val->m_head.m_unGcType |= miniv8::V8Head::kIsEmbedderData;
+
+    if (self->m_maxEmbedderDataIndex < index)
+        self->m_maxEmbedderDataIndex = index;
+
+    std::map<int, void*>::iterator it = self->m_embedderDatas.find(index);
+    if (it != self->m_embedderDatas.end()) {
+        miniv8::V8Value* oldVal = (miniv8::V8Value*)(it->second);
+        if (oldVal)
+            JS_FreeValue(ctx, oldVal->v(oldVal));
+    }
+    miniv8::stdMapInsert(&self->m_embedderDatas, index, val);
+}
+
+v8::Local<v8::Value> v8::Context::SlowGetEmbedderData(int index)
+{
+    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
+    std::map<int, void*>::const_iterator it = self->m_embedderDatas.find(index);
+    if (it == self->m_embedderDatas.end())
+        return v8::Local<v8::Value>();
+    miniv8::V8Value* val = (miniv8::V8Value*)(it->second);
+    if (!val)
+        return v8::Local<v8::Value>();
+
+    v8::Local<v8::Value> ret = v8::Utils::convert<miniv8::V8Value, v8::Value>(val);
+    return ret;
+}
+
+v8::Local<v8::Value> v8::Context::GetEmbedderData(int index)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    return SlowGetEmbedderData(index);
+}
+
+void* v8::Context::SlowGetAlignedPointerFromEmbedderData(int index)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
+
+    std::map<int, void*>::const_iterator it = self->m_alignedPointerInEmbedderDatas.find(index);
+    if (it == self->m_alignedPointerInEmbedderDatas.end())
+        return nullptr;
+    return it->second;
+}
+
+void* v8::Context::GetAlignedPointerFromEmbedderData(int index)
+{
+    return SlowGetAlignedPointerFromEmbedderData(index);
 }
 
 v8::Local<v8::Context> v8::Context::New(
@@ -6010,12 +6105,6 @@ void* v8::ArrayBuffer::Allocator::Reserve(size_t length)
 }
 #endif
 
-v8::Local<v8::Value> v8::Context::SlowGetEmbedderData(int)
-{
-    DebugBreak();
-    return v8::Local<v8::Value>();
-}
-
 v8::internal::MicrotaskQueue::MicrotaskQueue()
 {
 
@@ -6098,60 +6187,6 @@ v8::MicrotaskQueue* v8::Context::GetMicrotaskQueue()
 
     self->m_microtaskQueue = new v8::internal::MicrotaskQueue();
     return self->m_microtaskQueue;
-}
-
-unsigned int v8::Context::GetNumberOfEmbedderDataFields(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
-    return self->m_maxEmbedderDataIndex + 1;
-}
-
-void v8::Context::SetAlignedPointerInEmbedderData(int index, void* data)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
-
-    if (self->m_maxEmbedderDataIndex < index)
-        self->m_maxEmbedderDataIndex = index;
-    self->m_alignedPointerInEmbedderDatas.insert(std::make_pair(index, data));
-}
-
-void v8::Context::SetEmbedderData(int index, v8::Local<v8::Value> value)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
-    miniv8::V8Value* val = v8::Utils::openHandle<v8::Value, miniv8::V8Value>(*value);
-
-    JS_DupValue(self->ctx(), val->v(val));
-    val->m_head.m_unGcType |= miniv8::V8Head::kIsEmbedderData;
-
-    if (self->m_maxEmbedderDataIndex < index)
-        self->m_maxEmbedderDataIndex = index;
-    self->m_embedderDatas.insert(std::make_pair(index, val));
-}
-
-v8::Local<v8::Value> v8::Context::GetEmbedderData(int index)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return v8::Local<v8::Value>();
-}
-
-void* v8::Context::SlowGetAlignedPointerFromEmbedderData(int index)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    miniv8::V8Context* self = v8::Utils::openHandle<v8::Context, miniv8::V8Context>(this);
-
-    std::map<int, void *>::const_iterator it = self->m_alignedPointerInEmbedderDatas.find(index);
-    if (it == self->m_alignedPointerInEmbedderDatas.end())
-        return nullptr;
-    return it->second;
-}
-
-void* v8::Context::GetAlignedPointerFromEmbedderData(int index)
-{
-    return SlowGetAlignedPointerFromEmbedderData(index);
 }
 
 namespace v8 {
