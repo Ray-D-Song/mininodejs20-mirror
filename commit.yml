@@ -3,27 +3,33 @@ branches: {
   }
 fileChange:
   /deps:
-    newFile: !uuid 'a597f3428d7337780596469cbecceb214b3e8686'
-    oldFile: !uuid '1950284c06c6b14eb060dbdfdf8dab5dbaedb95f'
+    newFile: !uuid '3753e850a363c2ad3c6ce296193b26ef9049f7e2'
+    oldFile: !uuid 'a597f3428d7337780596469cbecceb214b3e8686'
   /deps/miniv8:
-    newFile: !uuid '31add43fafa065ac4776724dff4eb2468dba9090'
-    oldFile: !uuid '8e8c6756a93118d251bcb34b319b993a4fb55b4b'
+    newFile: !uuid '073d1fe0cf7972cb7bf23de7694a92917c8b73cc'
+    oldFile: !uuid '31add43fafa065ac4776724dff4eb2468dba9090'
   /deps/miniv8/src:
-    newFile: !uuid 'c399f0a6ce60ad5eb78c8fcc55420fa92edd0b12'
-    oldFile: !uuid '0a78399574fd76cee56cc7c8ba511af858eba4f3'
-  /deps/miniv8/src/EmptyCFun.cpp:
-    newFile: !uuid 'c72987763dacb0dfdcac88a204c20525e91a339e'
-    oldFile: !uuid 'e7150414e598a1eef4f60deeb14eb7c48e5e1c3a'
+    newFile: !uuid 'e24eaf248087eb812edf0227812d8c4b5f1b5d3e'
+    oldFile: !uuid 'c399f0a6ce60ad5eb78c8fcc55420fa92edd0b12'
   /deps/miniv8/src/MiniV8Api.cpp:
-    newFile: !uuid '5c54bcfa72ed8761ea7ddc430c82500107effc20'
-    oldFile: !uuid '0e0ace5adfa226c5ec0a1dfac339e7e2740789b4'
+    newFile: !uuid '8c00d4343fabd00b3b8f6f5a1fcf917e5e32024d'
+    oldFile: !uuid '5c54bcfa72ed8761ea7ddc430c82500107effc20'
   /deps/miniv8/src/MiniV8Api.h:
-    newFile: !uuid 'da477b358360c53a92530229397a656ef7a52ac9'
-    oldFile: !uuid 'c47e209c9a1fe2d6838616069d3c8de56b9c3d7d'
+    newFile: !uuid '8f4525a7e2109ac7c17c9932681019932818b49b'
+    oldFile: !uuid 'da477b358360c53a92530229397a656ef7a52ac9'
   /deps/miniv8/src/MiniV8Impl.cpp:
-    newFile: !uuid '545dd093663cf6b984927f8cd515491b49ed3428'
-    oldFile: !uuid 'a1183040e1611eaf85eb7d29604f5ce256f8d081'
-gitCommitId: !uuid '45d8c6a56614637af0d30b3c15d760a9b798fdcc'
+    newFile: !uuid '314e0059cf741994c1b6203456784ef45a7a2272'
+    oldFile: !uuid '545dd093663cf6b984927f8cd515491b49ed3428'
+  /deps/miniv8/src/miniv8.rar:
+    newFile: null
+    oldFile: !uuid 'ac109765149f403de782f14c2b3893e7b47d6fd0'
+  /deps/miniv8/src/quickjs.c:
+    newFile: !uuid '49bbf3c5e7fa279da5a499f79b85df1c7bc34e95'
+    oldFile: !uuid '9f29f94f5252cdc884cf14ea0165dda6d5133211'
+  /deps/miniv8/src/quickjs.h:
+    newFile: !uuid 'dd88a71e38a32caf911a6cce3d6a3b454818128f'
+    oldFile: !uuid '9a80247ad237640a327b7f5fe5f7a1a0d1b3b31b'
+gitCommitId: !uuid '417b7c4fe5edd09181347417cd219f287acfaffb'
 renames: {
   }
-revisionId: 10
+revisionId: 11
