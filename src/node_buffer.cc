@@ -1179,7 +1179,7 @@ static void EncodeUtf8String(const FunctionCallbackInfo<Value>& args) {
 
     str->WriteUtf8(isolate,
                    static_cast<char*>(bs->Data()),
-                   -1,  // We are certain that `data` is sufficiently large
+                   length,  // We are certain that `data` is sufficiently large
                    nullptr,
                    String::NO_NULL_TERMINATION | String::REPLACE_INVALID_UTF8);
 
