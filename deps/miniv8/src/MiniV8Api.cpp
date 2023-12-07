@@ -3151,6 +3151,7 @@ v8::Local<v8::ArrayBuffer> v8::ArrayBuffer::New(v8::Isolate* v8Isolate, size_t b
 //     return v8::Utils::convert<miniv8::V8ArrayBuffer, v8::ArrayBuffer>(ret);
 
     void* buf = isolate->getCreateParams().array_buffer_allocator->AllocateUninitialized(byteLength);
+    memset(buf, 0, byteLength);
     return New(v8Isolate, buf, byteLength, v8::ArrayBufferCreationMode::kInternalized);
 }
 
