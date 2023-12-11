@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "test": "test262-harness",
+    "testall": "test262-harness --threads 12 --hostType node --hostPath ../build/out/debug/nodeall.exe ./test/built-ins/**/*.js"
+  },
+  "dependencies": {
+    "test262-harness": "^10.0.0"
+  }
+}

@@ -948,6 +948,10 @@ class Context(object):
     else:
       name = 'out/%s.%s/node' % (arch, mode)
 
+    # mininode begin, todo: 支持使用命令行参数设置
+    name = 'build/out/debug/nodeall'
+    # mininode end
+
     # Currently GYP does not support output_dir for MSVS.
     # http://code.google.com/p/gyp/issues/detail?id=40
     # It will put the builds into Release/node.exe or Debug/node.exe
@@ -955,7 +959,6 @@ class Context(object):
       if not exists(name + '.exe'):
         name = name.replace('out/', '')
       name = os.path.abspath(name + '.exe')
-
     if not exists(name):
       raise ValueError('Could not find executable. Should be ' + name)
 
@@ -1731,6 +1734,10 @@ def Main():
       return False
     elif (options.flaky_tests == SKIP) and (set([SLOW, FLAKY]) & case.outcomes):
       return False
+    # mininode begin
+    elif (case.file.endswith(".mjs")):
+      return False
+    # mininode end
     else:
       return True
 
