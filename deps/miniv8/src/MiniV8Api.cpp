@@ -1848,13 +1848,16 @@ v8::String::Utf8Value::Utf8Value(v8::Local<v8::Value> str)
     miniv8::V8String* v8string = v8::Utils::openHandle<v8::String, miniv8::V8String>(*(str.As<v8::String>()));
     const std::string& strv8 = v8string->getStr();
 
-    this->str_ = (char*)strv8.c_str();
     this->length_ = (int)strv8.size();
+    this->str_ = new char[this->length_ + 1];
+    std::strncpy(this->str_, strv8.c_str(), this->length_ + 1);
+    this->str_[this->length_] = '\0';
 }
 
 v8::String::Utf8Value::~Utf8Value(void)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
+    delete[] str_;
 }
 
 #if V8_MINOR_VERSION < 8
