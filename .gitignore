@@ -1,0 +1,16 @@
+.vs
+.idea
+.vscode
+
+__pycache__
+Debug/
+build/openssl/x64/
+build/out/
+build/x64/
+node_modules/
+
+package-lock.json
+yarn.lock
+
+*.fail
+*.pass
