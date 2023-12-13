@@ -563,17 +563,17 @@ v8::Local<v8::BigInt64Array> v8::BigInt64Array::New(v8::Local<v8::ArrayBuffer>, 
     return v8::Local<v8::BigInt64Array>();
 }
 
-v8::Isolate* v8::Message::GetIsolate(void)const
-{
-    printEmptyFuncInfo(__FUNCTION__, true, true);
-    return nullptr;
-}
-
-int v8::Message::ErrorLevel(void)const
-{
-    printEmptyFuncInfo(__FUNCTION__, true, true);
-    return 0;
-}
+//v8::Isolate* v8::Message::GetIsolate(void)const
+//{
+//    printEmptyFuncInfo(__FUNCTION__, true, true);
+//    return nullptr;
+//}
+//
+//int v8::Message::ErrorLevel(void)const
+//{
+//    printEmptyFuncInfo(__FUNCTION__, true, true);
+//    return 0;
+//}
 
 v8::Local<v8::Value> v8::PropertyDescriptor::value(void)const
 {
@@ -979,10 +979,10 @@ void v8::Isolate::SetHostCreateShadowRealmContextCallback(v8::MaybeLocal<v8::Con
     printEmptyFuncInfo(__FUNCTION__, false, true);
 }
 
-void v8::Isolate::DumpAndResetStats(void)
-{
-    printEmptyFuncInfo(__FUNCTION__, true, true);
-}
+//void v8::Isolate::DumpAndResetStats(void)
+//{
+//    printEmptyFuncInfo(__FUNCTION__, true, true);
+//}
 
 void v8::Isolate::SetMicrotasksPolicy(enum v8::MicrotasksPolicy)
 {
@@ -994,11 +994,11 @@ void v8::Isolate::SetOOMErrorHandler(void(__cdecl*)(char const*, v8::OOMDetails 
     printEmptyFuncInfo(__FUNCTION__, false, true);
 }
 
-bool v8::Isolate::AddMessageListenerWithErrorLevel(void(__cdecl*)(v8::Local<v8::Message>, v8::Local<v8::Value>), int, v8::Local<v8::Value>)
-{
-    printEmptyFuncInfo(__FUNCTION__, false, true);
-    return false;
-}
+//bool v8::Isolate::AddMessageListenerWithErrorLevel(void(__cdecl*)(v8::Local<v8::Message>, v8::Local<v8::Value>), int, v8::Local<v8::Value>)
+//{
+//    printEmptyFuncInfo(__FUNCTION__, false, true);
+//    return false;
+//}
 
 void v8::CpuProfiler::UseDetailedSourcePositionsForProfiling(v8::Isolate*)
 {
