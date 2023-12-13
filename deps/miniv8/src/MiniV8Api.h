@@ -25,7 +25,6 @@
 
 void printEmptyFuncInfo(const char* fun, bool isBreak, bool isPrint);
 void miniv8ReleaseAssert(bool b, const char* info);
-void miniv8PrintWhenError(JSContext* ctx);
 extern "C" void printDebug(const char* format, ...);
 #define V8CALL 
 
@@ -148,6 +147,9 @@ enum V8ObjectType : intptr_t {
     kOTObjectTemplate,
     kOTFunctionTemplate,
     kOTSignature,
+
+    kOTMessage,
+
     kOTMax
 };
 
@@ -289,6 +291,9 @@ public:
     
     const v8::Isolate::CreateParams& getCreateParams() const { return m_v8CreateParams; }
 
+    void setErrorMessageCallback(v8::MessageCallback cb) { m_errorMessageCallback = cb; }
+    v8::MessageCallback getErrorMessageCallback() const { return m_errorMessageCallback; }
+
     static const int kSlotSize = 64 * 10;
     void* m_apiPointer[kSlotSize]; // 这个必须放最前面，v8的机制如此
     void* m_eternals[kSlotSize]; // 这个好像是存放固定的v8::Value
@@ -392,6 +397,8 @@ private:
     std::set<intptr_t> m_activedObjectGroupId; // 哪些group是激活态
 
     static TlsIndexType m_inst;
+
+    v8::MessageCallback m_errorMessageCallback;
 };
 
 class V8StackTrace {
@@ -415,6 +422,51 @@ public:
         return 0;
     }
     V8Head m_head;
+};
+
+class V8Message {
+public:
+    V8Message()
+    {
+        m_head.m_type = kOTMessage;
+        m_head.m_refOrDeref = onV8HeadRefOrDerefOfV8Message;
+        m_head.m_refOrDerefCopy = m_head.m_refOrDeref;
+        // 目前只管 error 的情况, 也就是默认输出 stderr 并且退出的情况, warn 等暂时不考虑
+        m_errorLevel = v8::Isolate::MessageErrorLevel::kMessageError;
+        m_isolate = nullptr;
+    }
+
+    static void onV8HeadRefOrDerefOfV8Message(V8Head* head, bool ref)
+    {
+        V8StackTrace* self = (V8StackTrace*)head;
+        if (!ref)
+            delete self;
+    }
+
+    v8::Isolate::MessageErrorLevel getErrorLevel() const { return m_errorLevel; }
+
+    void setIsolate(V8Isolate* isolate) { m_isolate = isolate; }
+    V8Isolate* getIsolate() const { return m_isolate; }
+
+    void setMessageStr(std::string&& str) {
+        m_messageStr = std::move(str);
+        str.clear();
+    }
+    std::string getMessageStr() const { return m_messageStr; }
+
+    void setStackStr(std::string&& str) {
+        m_stackStr = std::move(str);
+        str.clear();
+    }
+    std::string getStackStr() const { return m_stackStr; }
+
+private:
+
+    V8Head m_head;
+    v8::Isolate::MessageErrorLevel m_errorLevel;
+    V8Isolate* m_isolate;
+    std::string m_messageStr;
+    std::string m_stackStr;
 };
 
 class V8Object;
@@ -1670,3 +1722,5 @@ public:
 };
 
 } // v8
+
+void miniv8HandleError(miniv8::V8Isolate* isolate, JSContext* ctx);

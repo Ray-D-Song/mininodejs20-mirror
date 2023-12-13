@@ -78,17 +78,26 @@ static JSValue jsPrint(JSContext* ctx, JSValueConst this_val, int argc, JSValueC
     return JS_UNDEFINED;
 }
 
-void miniv8PrintWhenError(JSContext* ctx)
+static v8::Local<v8::Value> newError(v8::Local<v8::String> errorString, const char* type);
+
+void miniv8HandleError(miniv8::V8Isolate* isolate, JSContext* ctx)
 {
     JSValue exceptionVal = JS_GetException(ctx);
     BOOL isError = JS_IsError(ctx, exceptionVal);
 
-    jsPrint(ctx, JS_NULL, 1, &exceptionVal, nullptr, FALSE);
+    //jsPrint(ctx, JS_NULL, 1, &exceptionVal, nullptr, FALSE);
+    const char* error = JS_ToCString(ctx, exceptionVal);
+    OutputDebugStringA(error);
+    OutputDebugStringA("\n");
+    std::string errorStr = error;
+    JS_FreeCString(ctx, exceptionVal, error);
 
+    std::string stackStr = "";
     if (isError) {
         JSValue val = JS_GetPropertyStr(ctx, exceptionVal, "stack");
         if (!JS_IsUndefined(val)) {
             const char* stack = JS_ToCString(ctx, val);
+            stackStr = stack;
             OutputDebugStringA(stack);
             OutputDebugStringA("\n");
             JS_FreeCString(ctx, val, stack);
@@ -96,6 +105,21 @@ void miniv8PrintWhenError(JSContext* ctx)
         JS_FreeValue(ctx, val);
     }
     JS_FreeValue(ctx, exceptionVal);
+
+    const v8::MessageCallback errorCb = isolate->getErrorMessageCallback();
+    if (!errorCb) {
+        return;
+    }
+
+    const v8::HandleScope handle_scope((v8::Isolate*)isolate);
+
+    miniv8::V8Message* msg = new miniv8::V8Message();
+    msg->setIsolate(isolate);
+    msg->setMessageStr(std::move(errorStr));
+    msg->setStackStr(std::move(stackStr));
+
+    errorCb(v8::Utils::convert<miniv8::V8Message, v8::Message>(msg), 
+        newError(v8::String::NewFromUtf8((v8::Isolate*)isolate, "error", v8::NewStringType::kNormal, -1).ToLocalChecked(), ""));
 }
 
 void miniv8ReleaseAssert(bool b, const char* info)
@@ -3377,7 +3401,7 @@ v8::MaybeLocal<v8::Value> v8::Function::Call(v8::Local<v8::Context> context, v8:
         retV = JS_Call(ctx, self->v(self), funcObj ? funcObj->v(funcObj) : JS_NULL, argc, 0 != argc ? &argvWrap[0] : nullptr);
 
     if (JS_IsException(retV)) {
-        miniv8PrintWhenError(ctx);
+        miniv8HandleError(v8isolate, ctx);
         JS_FreeValue(ctx, retV);
         return v8::Undefined(isolate);
     }
@@ -4760,13 +4784,6 @@ v8::Local<v8::Value> v8::Isolate::ThrowException(v8::Local<v8::Value> val)
     return v8::Utils::convert<miniv8::V8Value, v8::Value>(new miniv8::V8Value(context, v));
 }
 
-v8::Local<v8::Value> v8::Message::GetScriptResourceName(void) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    DebugBreak();
-    return v8::Local<v8::Value>();
-}
-
 v8::Local<v8::Value> v8::NativeWeakMap::Get(v8::Local<v8::Value>)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
@@ -4852,30 +4869,6 @@ v8::Maybe<double> v8::Value::NumberValue(v8::Local<v8::Context> context) const
     if (0 == JS_ToFloat64(ctx->ctx(), &res, v))
         return v8::Just<double>(res);
     return v8::Just<double>(0);
-}
-
-v8::Maybe<int> v8::Message::GetEndColumn(v8::Local<v8::Context>) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<int> ret = v8::Just(0);
-    DebugBreak();
-    return ret;
-}
-
-v8::Maybe<int> v8::Message::GetLineNumber(v8::Local<v8::Context>) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<int> ret = v8::Just(0);
-    DebugBreak();
-    return ret;
-}
-
-v8::Maybe<int> v8::Message::GetStartColumn(v8::Local<v8::Context>) const
-{
-    printEmptyFuncInfo(__FUNCTION__, false, false);
-    v8::Maybe<int> ret = v8::Just(0);
-    DebugBreak();
-    return ret;
 }
 
 v8::Local<v8::Promise> v8::Promise::Resolver::GetPromise(void)
@@ -5026,6 +5019,14 @@ v8::MaybeLocal<v8::Script> v8::ScriptCompiler::Compile(v8::Local<v8::Context> co
     return ret;
 }
 
+bool v8::Isolate::AddMessageListenerWithErrorLevel(v8::MessageCallback listener, int, v8::Local<v8::Value>)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Isolate* isolate = (miniv8::V8Isolate*)this;
+    isolate->setErrorMessageCallback(listener);
+    return false;
+}
+
 void readFile(const wchar_t* path, std::vector<char>* buffer)
 {
     HANDLE hFile = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
@@ -5164,7 +5165,7 @@ v8::MaybeLocal<v8::Function> v8::ScriptCompiler::CompileFunction(
 
     miniv8::V8Value* retVal = nullptr;
     if (JS_IsException(ret)) {
-        miniv8PrintWhenError(ctx->ctx());
+        miniv8HandleError(isolate, ctx->ctx());
     } else
         retVal = miniv8::V8Value::create(ctx, ret);
     JS_FreeValue(ctx->ctx(), ret);
@@ -5392,7 +5393,7 @@ v8::MaybeLocal<v8::Value> v8::Script::Run(v8::Local<v8::Context> context)
     isolate->exitContext();
 
     if (JS_IsException(ret)) {
-        miniv8PrintWhenError(ctx->ctx());
+        miniv8HandleError(isolate, ctx->ctx());
     }
 
     miniv8::V8Value* retVal = miniv8::V8Value::create(ctx, ret);
@@ -6397,6 +6398,54 @@ void v8::Isolate::VisitWeakHandles(v8::PersistentHandleVisitor* visitor)
 }
 
 void v8::internal::Internals::CheckInitializedImpl(v8::Isolate*)
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+}
+
+v8::Isolate* v8::Message::GetIsolate(void)const
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Message* msg = v8::Utils::openHandle<v8::Message, miniv8::V8Message>(this);
+    return (v8::Isolate*)(msg->getIsolate());
+}
+
+int v8::Message::ErrorLevel(void)const
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Message* msg = v8::Utils::openHandle<v8::Message, miniv8::V8Message>(this);
+    return msg->getErrorLevel();
+}
+
+v8::Local<v8::Value> v8::Message::GetScriptResourceName(void) const
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    miniv8::V8Message* msg = v8::Utils::openHandle<v8::Message, miniv8::V8Message>(this);
+    
+    return v8::String::NewFromUtf8((v8::Isolate*)msg->getIsolate(), (msg->getMessageStr() + msg->getStackStr()).c_str());
+}
+
+v8::Maybe<int> v8::Message::GetEndColumn(v8::Local<v8::Context>) const
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    v8::Maybe<int> ret = v8::Just(0);
+    return ret;
+}
+
+v8::Maybe<int> v8::Message::GetLineNumber(v8::Local<v8::Context>) const
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    v8::Maybe<int> ret = v8::Just(0);
+    return ret;
+}
+
+v8::Maybe<int> v8::Message::GetStartColumn(v8::Local<v8::Context>) const
+{
+    printEmptyFuncInfo(__FUNCTION__, false, false);
+    v8::Maybe<int> ret = v8::Just(0);
+    return ret;
+}
+
+void v8::Isolate::DumpAndResetStats(void)
 {
     printEmptyFuncInfo(__FUNCTION__, false, false);
 }

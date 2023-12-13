@@ -927,6 +927,7 @@ void V8Isolate::init(const v8::Isolate::CreateParams& params)
     m_scopeHandleIndex = 0;
     m_callReentryCount = 0;
     m_lastGcMilliseconds = 0;
+    m_errorMessageCallback = nullptr;
     m_globalizeHandles.resize(kHandlesSize);
     m_globalizeCountHandles.resize(kHandlesSize);
     m_scopeHandles.resize(kHandlesSize);
@@ -1764,7 +1765,7 @@ bool V8Object::SetPrototype(JSContext* ctx, miniv8::V8Value* protoVal)
     //printDebug("v8::Object::SetPrototype: %x, selfV:%I64u, protoVal:%p, %I64u\n", ret, selfV, protoVal, protoV);
 
     if (-1 == ret) { // -1有可能是protoV的原型链上，已经有v了。一般出现在global.prototype再设置prototype的时候
-        miniv8PrintWhenError(ctx);
+        miniv8HandleError(V8Isolate::GetCurrent(), ctx);
         DebugBreak();
 //         JSValue global = JS_GetGlobalObject(ctx);
 //         JSValue globalPrototype = JS_GetPrototypeFree(ctx, global);
